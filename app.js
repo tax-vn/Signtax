@@ -513,7 +513,7 @@ function initUnifiedQuoteHub(toastApi) {
       items.length > 0 ? `TỔNG CHI PHÍ DỰ KIẾN: ${formatVnd(summary.total)}` : "",
       data.note ? `Ghi chú: ${data.note}` : "",
       "",
-      `SignTax · Hotline: ${SIGNTAX_CONFIG.hotlineDisplay} · Email: ${SIGNTAX_CONFIG.email}`,
+      `SignTax (HỘ KINH DOANH DỊCH VỤ KASPER) · Hotline: ${SIGNTAX_CONFIG.hotlineDisplay} · Email: ${SIGNTAX_CONFIG.email}`,
     ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
 
     return lines.join("\n");
