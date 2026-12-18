@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="SignTax – Chữ Ký Số FastCA &amp; Hệ Sinh Thái xCyber Bill" />
     <meta
       name="twitter:description"
-      content="Phân phối Chữ ký số FastCA và giải pháp doanh nghiệp số xCyber.vn. Dự toán Combo tự động, giỏ báo giá trực tuyến, cấp nhanh trong ngày."
+      content="Phân phối Chữ ký số FastCA và giải pháp doanh nghiệp số xCyber.vn. Báo phí minh bạch, xuất hóa đơn VAT nhanh, cấp dịch vụ trong ngày."
     />
     <meta name="twitter:image" content="https://SignTax.com.vn/og-image.jpg" />
 
@@ -384,21 +384,14 @@
           <span class="text-xl font-bold tracking-tight text-[#0F2A5F]">SignTax</span>
         </a>
 
-        <!-- Zone 2: Desktop Primary Navigation (5 concise single-line links) -->
-        <nav aria-label="Điều hướng chính" class="hidden items-center gap-6 md:flex lg:gap-7">
+        <!-- Zone 2: Desktop Primary Navigation (4 concise single-line links) -->
+        <nav aria-label="Điều hướng chính" class="hidden items-center gap-6 md:flex lg:gap-8">
           <a
             href="#chu-ky-so"
             data-nav-link
             class="nav-link shrink-0 whitespace-nowrap text-sm font-semibold text-slate-700 transition-colors hover:text-[#0F2A5F]"
           >
             Bảng giá
-          </a>
-          <a
-            href="#combo-uu-dai"
-            data-nav-link
-            class="nav-link shrink-0 whitespace-nowrap text-sm font-semibold text-slate-700 transition-colors hover:text-[#0F2A5F]"
-          >
-            Dự toán Combo
           </a>
           <a
             href="#so-sanh"
@@ -423,7 +416,7 @@
           </a>
         </nav>
 
-        <!-- Zone 3: Hotline + Giỏ báo giá CTA / Mobile Menu Trigger -->
+        <!-- Zone 3: Hotline + Single Báo phí CTA / Mobile Menu Trigger -->
         <div class="flex shrink-0 items-center gap-3">
           <a
             href="tel:0787778066"
@@ -436,23 +429,14 @@
             <span class="font-numeric">0787 778 066</span>
           </a>
 
-          <!-- Quote Cart Drawer Trigger -->
-          <button
-            id="cart-open-btn"
-            type="button"
-            aria-label="Mở giỏ báo giá"
-            aria-controls="cart-drawer"
-            aria-expanded="false"
-            class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] sm:px-4"
+          <!-- Single Unified Fee Quote CTA -->
+          <a
+            href="#bao-gia"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="9" cy="21" r="1" />
-              <circle cx="20" cy="21" r="1" />
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-            <span>Giỏ báo giá</span>
-            <span id="header-cart-count" class="font-numeric rounded bg-white/20 px-1.5 py-0.5 text-xs font-bold text-white">0</span>
-          </button>
+            <span>Nhận báo phí</span>
+            <span id="header-quote-count" class="font-numeric hidden rounded bg-white/20 px-1.5 py-0.5 text-xs font-bold text-white">0</span>
+          </a>
 
           <!-- Mobile Drawer Trigger (44x44px) -->
           <button
@@ -500,7 +484,6 @@
       <nav aria-label="Điều hướng di động" class="flex-1 overflow-y-auto px-4 py-5">
         <ul class="space-y-1">
           <li><a href="#chu-ky-so" data-drawer-link class="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#2563EB]">Bảng giá FastCA &amp; xCyber</a></li>
-          <li><a href="#combo-uu-dai" data-drawer-link class="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#2563EB]">Bộ dự toán Combo</a></li>
           <li><a href="#so-sanh" data-drawer-link class="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#2563EB]">So sánh USB vs Remote Signing</a></li>
           <li><a href="#quy-trinh" data-drawer-link class="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#2563EB]">Quy trình 4 bước</a></li>
           <li><a href="#hoi-dap" data-drawer-link class="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#2563EB]">Câu hỏi thường gặp</a></li>
@@ -508,7 +491,7 @@
 
         <div class="mt-6 space-y-3 border-t border-slate-200 pt-5">
           <a href="#bao-gia" data-drawer-link class="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-3 text-base font-semibold text-white hover:bg-[#1D4ED8]">
-            Nhận báo giá nhanh
+            Khu vực Báo phí
           </a>
           <a href="tel:0787778066" class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-[#0F2A5F] hover:bg-slate-50">
             <span>Gọi:</span>
@@ -524,11 +507,11 @@
     <!-- ====================================================================
          MAIN CONTENT
          ==================================================================== -->
-    <main id="noi-dung-chinh" class="no-print">
+    <main id="noi-dung-chinh">
       <!-- ==================================================================
            2. HERO SECTION (Single H1 + 3 Core Benefits + 2 CTAs + 3 Audience Cards)
            ================================================================== -->
-      <section id="dau-trang" class="border-b border-slate-200 bg-slate-50/75">
+      <section id="dau-trang" class="no-print border-b border-slate-200 bg-slate-50/75">
         <div class="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
           <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <!-- Left Column -->
@@ -694,19 +677,19 @@
       <!-- ==================================================================
            3. BẢNG GIÁ FASTCA & HỆ SINH THÁI XCYBER.VN (5 Interactive Tabs)
            ================================================================== -->
-      <section id="chu-ky-so" class="bg-white py-16 md:py-22">
+      <section id="chu-ky-so" class="no-print bg-white py-16 md:py-22">
         <div id="hoa-don-dien-tu" class="sr-only" aria-hidden="true"></div>
         <div id="he-sinh-thai-xcyber" class="sr-only" aria-hidden="true"></div>
 
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
-              <p class="text-sm font-semibold text-[#2563EB]">Bảng giá niêm yết &amp; Giỏ báo giá trực tuyến</p>
+              <p class="text-sm font-semibold text-[#2563EB]">Bảng giá niêm yết công khai</p>
               <h2 class="mt-2 text-[clamp(1.65rem,3vw,2.35rem)] leading-tight font-bold text-[#0F2A5F]">
                 Bảng giá Chữ Ký Số FastCA &amp; Sản phẩm xCyber.vn
               </h2>
               <p class="mt-3 text-base text-slate-600">
-                Thêm nhiều gói vào <strong>Giỏ báo giá</strong> để tự động áp dụng chiết khấu Combo, hoặc bấm <strong>Báo giá ngay</strong> để gửi yêu cầu nhanh qua Email/Zalo.
+                Chọn gói phù hợp để đưa vào <strong>Khu vực Báo phí</strong> bên dưới — tự động tính chiết khấu Combo 10% khi ghép FastCA cùng xCyber Bill/POS.
               </p>
             </div>
             <p class="text-xs font-medium text-slate-500 md:text-right">
@@ -796,25 +779,17 @@
                   <li>Miễn phí nộp tờ khai 01/ĐKTĐ-HĐĐT</li>
                   <li>Hỗ trợ cài đặt &amp; xuất HĐ đầu tiên</li>
                 </ul>
-                <div class="mt-6 space-y-2">
+                <div class="mt-6">
                   <button
                     type="button"
-                    data-add-cart
+                    data-pick-item
                     data-item-id="combo-startup"
                     data-item-category="combo"
                     data-item-name="Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)"
                     data-item-price="1290000"
                     class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0A1D44]"
                   >
-                    + Thêm vào giỏ báo giá
-                  </button>
-                  <button
-                    type="button"
-                    data-select-package="Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)"
-                    data-package-price="1.290.000 đ"
-                    class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
-                  >
-                    Gửi form báo giá nhanh
+                    Chọn báo phí
                   </button>
                 </div>
               </article>
@@ -835,25 +810,17 @@
                   <li>Tặng khởi tạo mẫu hóa đơn &amp; đấu nối CQT</li>
                   <li>Ưu tiên hỗ trợ kỹ thuật mùa quyết toán 24/7</li>
                 </ul>
-                <div class="mt-6 space-y-2">
+                <div class="mt-6">
                   <button
                     type="button"
-                    data-add-cart
+                    data-pick-item
                     data-item-id="combo-standard"
                     data-item-category="combo"
                     data-item-name="Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)"
                     data-item-price="2490000"
                     class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                   >
-                    + Thêm vào giỏ báo giá
-                  </button>
-                  <button
-                    type="button"
-                    data-select-package="Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)"
-                    data-package-price="2.490.000 đ"
-                    class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
-                  >
-                    Gửi form báo giá nhanh
+                    Chọn báo phí
                   </button>
                 </div>
               </article>
@@ -874,25 +841,17 @@
                   <li>Tặng 1 năm xCyber Care BHXH (&lt;20 LĐ)</li>
                   <li>Phân quyền duyệt ký trên điện thoại &amp; web</li>
                 </ul>
-                <div class="mt-6 space-y-2">
+                <div class="mt-6">
                   <button
                     type="button"
-                    data-add-cart
+                    data-pick-item
                     data-item-id="combo-digital"
                     data-item-category="combo"
                     data-item-name="Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)"
                     data-item-price="2290000"
                     class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0A1D44]"
                   >
-                    + Thêm vào giỏ báo giá
-                  </button>
-                  <button
-                    type="button"
-                    data-select-package="Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)"
-                    data-package-price="2.290.000 đ"
-                    class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
-                  >
-                    Gửi form báo giá nhanh
+                    Chọn báo phí
                   </button>
                 </div>
               </article>
@@ -913,25 +872,17 @@
                   <li>Kết nối KiotViet, Sapo, máy in bill nhiệt</li>
                   <li>Cầm tay chỉ việc phát hành qua điện thoại</li>
                 </ul>
-                <div class="mt-6 space-y-2">
+                <div class="mt-6">
                   <button
                     type="button"
-                    data-add-cart
+                    data-pick-item
                     data-item-id="combo-hkd"
                     data-item-category="combo"
                     data-item-name="Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)"
                     data-item-price="1190000"
                     class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
                   >
-                    + Thêm vào giỏ báo giá
-                  </button>
-                  <button
-                    type="button"
-                    data-select-package="Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)"
-                    data-package-price="1.190.000 đ"
-                    class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
-                  >
-                    Gửi form báo giá nhanh
+                    Chọn báo phí
                   </button>
                 </div>
               </article>
@@ -1010,9 +961,8 @@
                   <li>Kê khai Thuế, BHXH, Hải quan, xCyber Bill</li>
                   <li>Sẵn sàng chuẩn ký số XAdES mới nhất</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-new-1" data-item-category="cks" data-item-name="FastCA USB Token 1 Năm (Mua mới)" data-item-price="1190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA USB Token 1 Năm (Mua mới)" data-package-price="1.190.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-new-1" data-item-category="cks" data-item-name="FastCA USB Token 1 Năm (Mua mới)" data-item-price="1190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1030,9 +980,8 @@
                   <li>Cài đặt HTKK, iTaxViewer, xCyber miễn phí</li>
                   <li>Bảo hành thiết bị trọn thời hạn gói</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-new-2" data-item-category="cks" data-item-name="FastCA USB Token 2 Năm (Mua mới)" data-item-price="1790000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA USB Token 2 Năm (Mua mới)" data-package-price="1.790.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-new-2" data-item-category="cks" data-item-name="FastCA USB Token 2 Năm (Mua mới)" data-item-price="1790000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1050,9 +999,8 @@
                   <li>Miễn phí cập nhật thông tin thay đổi GPKD</li>
                   <li>Ưu tiên hỗ trợ kỹ thuật mùa quyết toán 24/7</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-new-3" data-item-category="cks" data-item-name="FastCA USB Token 3 Năm (Mua mới)" data-item-price="2190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA USB Token 3 Năm (Mua mới)" data-package-price="2.190.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-new-3" data-item-category="cks" data-item-name="FastCA USB Token 3 Năm (Mua mới)" data-item-price="2190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1070,9 +1018,8 @@
                   <li>Không lo hỏng, quên hoặc thất lạc thiết bị USB</li>
                   <li>Tích hợp trực tiếp xCyber Bill &amp; xCyber Contract</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-new-1" data-item-category="cks" data-item-name="FastCA Remote Signing 1 Năm (Mua mới)" data-item-price="890000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA Remote Signing 1 Năm (Mua mới)" data-package-price="890.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-new-1" data-item-category="cks" data-item-name="FastCA Remote Signing 1 Năm (Mua mới)" data-item-price="890000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1090,9 +1037,8 @@
                   <li>Ký hàng loạt hóa đơn xCyber Bill cực nhanh</li>
                   <li>Hỗ trợ kỹ thuật trực tuyến 24/7</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-new-2" data-item-category="cks" data-item-name="FastCA Remote Signing 2 Năm (Mua mới)" data-item-price="1350000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA Remote Signing 2 Năm (Mua mới)" data-package-price="1.350.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-new-2" data-item-category="cks" data-item-name="FastCA Remote Signing 2 Năm (Mua mới)" data-item-price="1350000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1110,9 +1056,8 @@
                   <li>Đồng bộ hoàn hảo xCyber Bill, Care, Contract</li>
                   <li>Cập nhật bảo mật &amp; chuẩn XAdES tự động</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-new-3" data-item-category="cks" data-item-name="FastCA Remote Signing 3 Năm (Mua mới)" data-item-price="1690000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="FastCA Remote Signing 3 Năm (Mua mới)" data-package-price="1.690.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-new-3" data-item-category="cks" data-item-name="FastCA Remote Signing 3 Năm (Mua mới)" data-item-price="1690000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1130,9 +1075,8 @@
                   <li>Cập nhật serial mới lên Thuế, BHXH, Hải quan</li>
                   <li>Hỗ trợ mở khóa PIN &amp; xử lý lỗi ký số miễn phí</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-renew-1" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 1 Năm" data-item-price="950000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA USB Token 1 Năm" data-package-price="950.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-renew-1" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 1 Năm" data-item-price="950000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1150,9 +1094,8 @@
                   <li>Cập nhật ngay lên chuẩn ký số XAdES</li>
                   <li>Nhắc gia hạn trước 30 ngày tránh gián đoạn</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-renew-2" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 2 Năm" data-item-price="1150000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA USB Token 2 Năm" data-package-price="1.150.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-renew-2" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 2 Năm" data-item-price="1150000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1170,9 +1113,8 @@
                   <li>Cộng dồn hạn cũ tối đa 36 tháng theo NĐ 23/2025</li>
                   <li>Hỗ trợ đổi USB mới ưu đãi nếu thiết bị cũ bị lỗi</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-usb-renew-3" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 3 Năm" data-item-price="1290000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA USB Token 3 Năm" data-package-price="1.290.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-usb-renew-3" data-item-category="cks" data-item-name="Gia hạn FastCA USB Token 3 Năm" data-item-price="1290000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1190,9 +1132,8 @@
                   <li>Kích hoạt online nhanh qua eKYC trong 15 phút</li>
                   <li>Tương thích chuẩn XAdES &amp; xCyber Bill</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-renew-1" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 1 Năm" data-item-price="750000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA Remote Signing 1 Năm" data-package-price="750.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-renew-1" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 1 Năm" data-item-price="750000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1210,9 +1151,8 @@
                   <li>Ký hóa đơn, hợp đồng trực tiếp trên smartphone</li>
                   <li>Miễn phí hỗ trợ kỹ thuật 24/7</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-renew-2" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 2 Năm" data-item-price="1150000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA Remote Signing 2 Năm" data-package-price="1.150.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-renew-2" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 2 Năm" data-item-price="1150000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1230,9 +1170,8 @@
                   <li>Phân quyền đa nhân sự cho doanh nghiệp nhiều chi nhánh</li>
                   <li>Ưu tiên hỗ trợ kỹ thuật trực tiếp qua Hotline/Zalo</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="fastca-rs-renew-3" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 3 Năm" data-item-price="1450000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="Gia hạn FastCA Remote Signing 3 Năm" data-package-price="1.450.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="fastca-rs-renew-3" data-item-category="cks" data-item-name="Gia hạn FastCA Remote Signing 3 Năm" data-item-price="1450000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
             </div>
@@ -1258,9 +1197,8 @@
                   <li>Lập, ký &amp; tra cứu hóa đơn trên Web và Mobile</li>
                   <li>Hỗ trợ đăng ký tờ khai 01/ĐKTĐ-HĐĐT</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-bill-300" data-item-category="invoice" data-item-name="xCyber Bill – Gói 300 Hóa đơn điện tử" data-item-price="360000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill – Gói 300 Hóa đơn điện tử" data-package-price="360.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-bill-300" data-item-category="invoice" data-item-name="xCyber Bill – Gói 300 Hóa đơn điện tử" data-item-price="360000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1277,9 +1215,8 @@
                   <li>Hỗ trợ đầy đủ nghiệp vụ điều chỉnh, thay thế</li>
                   <li>Xuất bảng kê bán ra tương thích HTKK</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-bill-500" data-item-category="invoice" data-item-name="xCyber Bill – Gói 500 Hóa đơn điện tử" data-item-price="540000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill – Gói 500 Hóa đơn điện tử" data-package-price="540.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-bill-500" data-item-category="invoice" data-item-name="xCyber Bill – Gói 500 Hóa đơn điện tử" data-item-price="540000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1296,9 +1233,8 @@
                   <li>Ký trực tiếp bằng FastCA Token hoặc Remote Signing</li>
                   <li>Tích hợp MISA, FAST, SmartPro &amp; xCyber Books</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-bill-1000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 1.000 Hóa đơn điện tử" data-item-price="850000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill – Gói 1.000 Hóa đơn điện tử" data-package-price="850.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-bill-1000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 1.000 Hóa đơn điện tử" data-item-price="850000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1315,9 +1251,8 @@
                   <li>Phân quyền nhiều kế toán viên &amp; chi nhánh</li>
                   <li>Lưu trữ dự phòng đám mây 10 năm miễn phí</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-bill-3000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 3.000 Hóa đơn điện tử" data-item-price="1950000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill – Gói 3.000 Hóa đơn điện tử" data-package-price="1.950.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-bill-3000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 3.000 Hóa đơn điện tử" data-item-price="1950000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1340,9 +1275,8 @@
                   <div class="shrink-0 border-t border-slate-100 pt-4 md:w-56 md:border-t-0 md:border-l md:pt-0 md:pl-6">
                     <p class="font-numeric text-2xl font-bold text-[#0F2A5F]">2.750.000 <span class="text-sm font-semibold text-slate-500">đ</span></p>
                     <p class="mt-1 text-xs text-slate-500">Không chịu thuế GTGT · Giảm thêm khi ghép Combo</p>
-                    <div class="mt-4 space-y-2">
-                      <button type="button" data-add-cart data-item-id="xcyber-bill-5000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 5.000 Hóa đơn điện tử" data-item-price="2750000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                      <button type="button" data-select-package="xCyber Bill – Gói 5.000 Hóa đơn điện tử" data-package-price="2.750.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                    <div class="mt-4">
+                      <button type="button" data-pick-item data-item-id="xcyber-bill-5000" data-item-category="invoice" data-item-name="xCyber Bill – Gói 5.000 Hóa đơn điện tử" data-item-price="2750000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                     </div>
                   </div>
                 </div>
@@ -1369,9 +1303,8 @@
                   <li>Chuyển dữ liệu tự động lên cơ quan thuế</li>
                   <li>Lưu trữ hóa đơn miễn phí 10 năm</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-pos-500" data-item-category="pos" data-item-name="xCyber Bill POS-500 HĐ Máy tính tiền" data-item-price="320000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill POS-500 HĐ Máy tính tiền" data-package-price="320.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-pos-500" data-item-category="pos" data-item-name="xCyber Bill POS-500 HĐ Máy tính tiền" data-item-price="320000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1387,9 +1320,8 @@
                   <li>Không bắt buộc CKS khi xuất tại quầy</li>
                   <li>Miễn phí đăng ký mẫu &amp; hướng dẫn thu ngân</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-pos-1000" data-item-category="pos" data-item-name="xCyber Bill POS-1.000 HĐ Máy tính tiền" data-item-price="550000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill POS-1.000 HĐ Máy tính tiền" data-package-price="550.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-pos-1000" data-item-category="pos" data-item-name="xCyber Bill POS-1.000 HĐ Máy tính tiền" data-item-price="550000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1405,9 +1337,8 @@
                   <li>Báo cáo doanh thu theo ca làm việc</li>
                   <li>Không hết hạn số lượng hóa đơn theo năm</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-pos-3000" data-item-category="pos" data-item-name="xCyber Bill POS-3.000 HĐ Máy tính tiền" data-item-price="1190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill POS-3.000 HĐ Máy tính tiền" data-package-price="1.190.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-pos-3000" data-item-category="pos" data-item-name="xCyber Bill POS-3.000 HĐ Máy tính tiền" data-item-price="1190000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1423,9 +1354,8 @@
                   <li>Kết nối API đa nền tảng bán hàng POS</li>
                   <li>Hỗ trợ kỹ thuật trực tuyến ưu tiên 24/7</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-pos-10000" data-item-category="pos" data-item-name="xCyber Bill POS-10.000 HĐ Máy tính tiền" data-item-price="2690000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Bill POS-10.000 HĐ Máy tính tiền" data-package-price="2.690.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-pos-10000" data-item-category="pos" data-item-name="xCyber Bill POS-10.000 HĐ Máy tính tiền" data-item-price="2690000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Chọn báo phí</button>
                 </div>
               </article>
             </div>
@@ -1452,9 +1382,8 @@
                   <li>Tra cứu kết quả giải quyết BHXH tức thì</li>
                   <li>Không chịu thuế GTGT</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-care-1y" data-item-category="addon" data-item-name="xCyber Care – BHXH điện tử (1 năm, <20 lao động)" data-item-price="200000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Care – BHXH điện tử (<20 lao động / 1 năm)" data-package-price="200.000 đ/năm" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-care-1y" data-item-category="addon" data-item-name="xCyber Care – BHXH điện tử (1 năm, <20 lao động)" data-item-price="200000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1472,9 +1401,8 @@
                   <li>Kiểm tra chữ ký số hợp lệ trên file XML</li>
                   <li>Xuất bảng kê mua vào chuẩn HTKK &amp; MISA</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-billstore-1y" data-item-category="addon" data-item-name="xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)" data-item-price="490000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)" data-package-price="490.000 đ/năm" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-billstore-1y" data-item-category="addon" data-item-name="xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)" data-item-price="490000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1492,9 +1420,8 @@
                   <li>Lưu trữ bảo mật 10 năm, dung lượng 5GB</li>
                   <li>Có sẵn gói 300 / 500 / 1.000 hợp đồng</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-contract-100" data-item-category="addon" data-item-name="xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)" data-item-price="650000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)" data-package-price="650.000 đ" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-contract-100" data-item-category="addon" data-item-name="xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)" data-item-price="650000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
 
@@ -1512,9 +1439,8 @@
                   <li>Lập báo cáo tài chính &amp; tờ khai thuế tự động</li>
                   <li>Tư vấn lộ trình chuyển đổi dữ liệu miễn phí</li>
                 </ul>
-                <div class="mt-6 space-y-2">
-                  <button type="button" data-add-cart data-item-id="xcyber-books-1y" data-item-category="addon" data-item-name="xCyber Books – Phần mềm kế toán trực tuyến (1 năm)" data-item-price="1450000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">+ Thêm vào giỏ báo giá</button>
-                  <button type="button" data-select-package="xCyber Books – Phần mềm kế toán trực tuyến (1 năm)" data-package-price="1.450.000 đ/năm" class="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-blue-50">Chọn gửi form báo giá</button>
+                <div class="mt-6">
+                  <button type="button" data-pick-item data-item-id="xcyber-books-1y" data-item-category="addon" data-item-name="xCyber Books – Phần mềm kế toán trực tuyến (1 năm)" data-item-price="1450000" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D44]">Chọn báo phí</button>
                 </div>
               </article>
             </div>
@@ -1523,178 +1449,9 @@
       </section>
 
       <!-- ==================================================================
-           4. BỘ DỰ TOÁN COMBO NHANH (FastCA + xCyber Ecosystem Real-Time)
+           4. SO SÁNH FASTCA USB TOKEN VS REMOTE SIGNING
            ================================================================== -->
-      <section id="combo-uu-dai" class="border-y border-slate-200 bg-slate-50 py-16 md:py-22">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <div class="max-w-2xl">
-            <p class="text-sm font-semibold text-[#2563EB]">Tự động chiết khấu Combo 12% khi ghép FastCA + xCyber Bill</p>
-            <h2 class="mt-2 text-[clamp(1.65rem,3vw,2.35rem)] leading-tight font-bold text-[#0F2A5F]">
-              Bộ dự toán chi phí Combo FastCA &amp; xCyber
-            </h2>
-            <p class="mt-3 text-base text-slate-600">
-              Tùy chỉnh đối tượng, hình thức Chữ ký số FastCA, số lượng hóa đơn xCyber Bill và các phần mềm mở rộng xCyber.vn để xem tổng chi phí ngay lập tức.
-            </p>
-          </div>
-
-          <div class="reveal-on-scroll mt-8 grid gap-8 lg:grid-cols-12">
-            <!-- Left Controls -->
-            <div class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
-              <!-- Row 1: Đối tượng & Tình trạng -->
-              <div class="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <span class="block text-sm font-semibold text-[#0F2A5F]">1. Đối tượng sử dụng</span>
-                  <div class="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Đối tượng sử dụng">
-                    <button type="button" role="radio" aria-checked="true" data-est-target="business" class="est-btn min-h-[44px] rounded-lg bg-[#0F2A5F] px-3 py-2 text-sm font-semibold text-white transition-colors">
-                      Doanh nghiệp
-                    </button>
-                    <button type="button" role="radio" aria-checked="false" data-est-target="hkd" class="est-btn min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#2563EB]">
-                      Hộ kinh doanh
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <span class="block text-sm font-semibold text-[#0F2A5F]">2. Tình trạng FastCA</span>
-                  <div class="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Tình trạng chữ ký số">
-                    <button type="button" role="radio" aria-checked="true" data-est-status="new" class="est-btn min-h-[44px] rounded-lg bg-[#2563EB] px-3 py-2 text-sm font-semibold text-white transition-colors">
-                      Đăng ký mới
-                    </button>
-                    <button type="button" role="radio" aria-checked="false" data-est-status="renew" class="est-btn min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#2563EB]">
-                      Gia hạn
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Row 2: Chữ ký số FastCA -->
-              <div>
-                <span class="block text-sm font-semibold text-[#0F2A5F]">3. Chữ ký số FastCA (Tối đa 3 năm theo NĐ 23/2025)</span>
-                <div class="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Hình thức FastCA">
-                  <button type="button" role="radio" aria-checked="false" data-est-cks="none" class="est-btn min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 sm:text-sm">
-                    Không chọn
-                  </button>
-                  <button type="button" role="radio" aria-checked="true" data-est-cks="usb" class="est-btn min-h-[44px] rounded-lg bg-[#0F2A5F] px-3 py-2 text-xs font-semibold text-white sm:text-sm">
-                    USB Token
-                  </button>
-                  <button type="button" role="radio" aria-checked="false" data-est-cks="remote" class="est-btn min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 sm:text-sm">
-                    Remote Signing
-                  </button>
-                </div>
-
-                <div id="est-years-wrap" class="mt-2.5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Thời hạn FastCA">
-                  <button type="button" role="radio" aria-checked="false" data-est-year="1" class="est-btn min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-                    1 năm
-                  </button>
-                  <button type="button" role="radio" aria-checked="false" data-est-year="2" class="est-btn min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-                    2 năm
-                  </button>
-                  <button type="button" role="radio" aria-checked="true" data-est-year="3" class="est-btn min-h-[40px] rounded-lg border border-[#2563EB] bg-blue-50 px-3 py-1.5 text-xs font-bold text-[#2563EB]">
-                    3 năm (Tối ưu)
-                  </button>
-                </div>
-              </div>
-
-              <!-- Row 3: Hóa đơn điện tử xCyber Bill -->
-              <div>
-                <span class="block text-sm font-semibold text-[#0F2A5F]">4. Gói Hóa đơn điện tử xCyber Bill</span>
-                <div class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Số lượng hóa đơn xCyber Bill">
-                  <button type="button" role="radio" aria-checked="false" data-est-inv="0" class="est-btn min-h-[44px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700">Bỏ qua</button>
-                  <button type="button" role="radio" aria-checked="false" data-est-inv="300" class="est-btn font-numeric min-h-[44px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700">300</button>
-                  <button type="button" role="radio" aria-checked="false" data-est-inv="500" class="est-btn font-numeric min-h-[44px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700">500</button>
-                  <button type="button" role="radio" aria-checked="true" data-est-inv="1000" class="est-btn font-numeric min-h-[44px] rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-semibold text-white">1.000</button>
-                  <button type="button" role="radio" aria-checked="false" data-est-inv="3000" class="est-btn font-numeric min-h-[44px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700">3.000</button>
-                  <button type="button" role="radio" aria-checked="false" data-est-inv="5000" class="est-btn font-numeric min-h-[44px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700">5.000</button>
-                </div>
-              </div>
-
-              <!-- Row 4: xCyber.vn Add-ons -->
-              <div>
-                <span class="block text-sm font-semibold text-[#0F2A5F]">5. Sản phẩm hệ sinh thái xCyber.vn cộng thêm</span>
-                <div class="mt-2.5 grid gap-3 sm:grid-cols-2">
-                  <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]">
-                    <input type="checkbox" id="est-addon-pos" class="h-4 w-4 accent-[#2563EB]" />
-                    <span class="text-sm font-medium text-slate-800">xCyber Bill POS-1.000 <span class="font-numeric text-xs text-slate-500">(+550k)</span></span>
-                  </label>
-                  <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]">
-                    <input type="checkbox" id="est-addon-care" class="h-4 w-4 accent-[#2563EB]" />
-                    <span class="text-sm font-medium text-slate-800">xCyber Care BHXH 1N <span class="font-numeric text-xs text-slate-500">(+200k)</span></span>
-                  </label>
-                  <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]">
-                    <input type="checkbox" id="est-addon-billstore" class="h-4 w-4 accent-[#2563EB]" />
-                    <span class="text-sm font-medium text-slate-800">xCyber BillStore 1N <span class="font-numeric text-xs text-slate-500">(+490k)</span></span>
-                  </label>
-                  <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]">
-                    <input type="checkbox" id="est-addon-contract" class="h-4 w-4 accent-[#2563EB]" />
-                    <span class="text-sm font-medium text-slate-800">xCyber Contract 100 HĐ <span class="font-numeric text-xs text-slate-500">(+650k)</span></span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Live Summary Card -->
-            <div class="flex flex-col justify-between rounded-2xl bg-[#0F2A5F] p-6 text-white sm:p-8 lg:col-span-5">
-              <div>
-                <p class="text-sm font-semibold text-blue-200">Bảng tạm tính thời gian thực</p>
-                <div id="est-lines-list" class="mt-5 space-y-3 border-b border-white/15 pb-5 text-sm">
-                  <!-- Populated dynamically by app.js; initial SSR fallback matches default state -->
-                  <div class="flex items-start justify-between gap-4">
-                    <span class="text-slate-200">FastCA USB Token 3 Năm (Đăng ký mới)</span>
-                    <span class="font-numeric shrink-0 font-semibold text-white">2.190.000 đ</span>
-                  </div>
-                  <div class="flex items-start justify-between gap-4">
-                    <span class="text-slate-200">xCyber Bill – Gói 1.000 Hóa đơn</span>
-                    <span class="font-numeric shrink-0 font-semibold text-white">850.000 đ</span>
-                  </div>
-                </div>
-
-                <div class="mt-5 space-y-2.5 text-sm">
-                  <div class="flex items-center justify-between gap-4 text-slate-300">
-                    <span>Tạm tính chưa giảm</span>
-                    <span id="est-subtotal" class="font-numeric">3.040.000 đ</span>
-                  </div>
-                  <div id="est-discount-row" class="flex items-center justify-between gap-4 text-emerald-300">
-                    <span id="est-discount-label">Chiết khấu Combo (-12%)</span>
-                    <span id="est-discount-amount" class="font-numeric font-semibold">-364.800 đ</span>
-                  </div>
-                  <p id="est-discount-tip" class="hidden text-xs text-amber-200">
-                    Chọn đồng thời Chữ ký số FastCA + xCyber Bill/POS để tự động giảm 12%.
-                  </p>
-                </div>
-
-                <div class="mt-6 border-t border-white/15 pt-5">
-                  <p class="text-xs text-slate-300">Tổng thanh toán dự kiến</p>
-                  <p id="est-total" class="font-numeric mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                    2.675.200 đ
-                  </p>
-                </div>
-              </div>
-
-              <div class="mt-7 space-y-3">
-                <button
-                  type="button"
-                  id="est-add-cart-btn"
-                  class="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#059669] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-emerald-700"
-                >
-                  Thêm Combo vào giỏ báo giá
-                </button>
-                <button
-                  type="button"
-                  id="est-prefill-form-btn"
-                  class="inline-flex min-h-[46px] w-full items-center justify-center rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-                >
-                  Gửi yêu cầu báo giá Combo này
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           5. SO SÁNH FASTCA USB TOKEN VS REMOTE SIGNING
-           ================================================================== -->
-      <section id="so-sanh" class="bg-white py-16 md:py-22">
+      <section id="so-sanh" class="no-print border-t border-slate-200 bg-slate-50/70 py-16 md:py-22">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="max-w-2xl">
             <p class="text-sm font-semibold text-[#2563EB]">Tư vấn chọn đúng hình thức ký số</p>
@@ -1755,7 +1512,7 @@
       <!-- ==================================================================
            6. LÝ DO CHỌN SIGNTAX & QUY TRÌNH ĐĂNG KÝ 4 BƯỚC
            ================================================================== -->
-      <section id="quy-trinh" class="border-t border-slate-200 bg-white py-16 md:py-22">
+      <section id="quy-trinh" class="no-print border-t border-slate-200 bg-white py-16 md:py-22">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
@@ -1779,7 +1536,7 @@
                 Triển khai trọn gói FastCA &amp; xCyber, hỗ trợ tận tâm suốt vòng đời sử dụng
               </h2>
               <p class="mt-3 text-base text-slate-600">
-                SignTax trực tiếp đồng hành từ bước nộp hồ sơ, cài đặt chứng thư, thiết kế mẫu hóa đơn cho tới xử lý sự cố tức thời trong mỗi kỳ quyết toán thuế.
+                SignTax trực tiếp đồng hành từ bước báo phí minh bạch, xuất hóa đơn VAT hợp lệ, đăng ký chứng thư số cho tới xử lý kỹ thuật trong mỗi kỳ quyết toán thuế.
               </p>
 
               <div class="mt-7 grid gap-6 sm:grid-cols-2">
@@ -1814,45 +1571,45 @@
             </div>
           </div>
 
-          <!-- 4-Step Process -->
+          <!-- 4-Step Process (Exact Business Order: Quote -> Pay & VAT Invoice -> Register Service -> Handover) -->
           <div class="reveal-on-scroll mt-16 border-t border-slate-200 pt-14 md:mt-20 md:pt-16">
             <div class="max-w-2xl">
-              <p class="text-sm font-semibold text-[#2563EB]">Thủ tục tinh gọn 100% Online</p>
+              <p class="text-sm font-semibold text-[#2563EB]">Thủ tục minh bạch · 100% Online</p>
               <h2 class="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight font-bold text-[#0F2A5F]">
-                Quy trình đăng ký &amp; kích hoạt 4 bước trong ngày
+                Quy trình báo phí, thanh toán &amp; đăng ký 4 bước
               </h2>
             </div>
 
             <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <li class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <span class="font-numeric text-sm font-bold text-[#2563EB]">Bước 01</span>
-                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Chọn gói &amp; nhận báo giá</h3>
+                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Chọn gói &amp; nhận Báo giá</h3>
                 <p class="mt-2 text-sm text-slate-600">
-                  Thêm gói FastCA/xCyber vào Giỏ báo giá hoặc dùng Bộ dự toán Combo. Nhận báo giá chính thức qua Email/Zalo trong 10 phút.
+                  Chọn gói FastCA/xCyber tại Khu vực Báo phí. SignTax gửi bảng báo giá chính thức (PDF) đầy đủ chiết khấu qua Email/Zalo trong 10 phút.
                 </p>
               </li>
 
               <li class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <span class="font-numeric text-sm font-bold text-[#2563EB]">Bước 02</span>
-                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Gửi ảnh GPKD &amp; eKYC</h3>
+                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Thanh toán &amp; xuất hóa đơn</h3>
                 <p class="mt-2 text-sm text-slate-600">
-                  Gửi bản chụp GPKD và CCCD người đại diện. SignTax soạn sẵn hồ sơ và hướng dẫn xác thực eKYC nhanh trong 15 phút.
+                  Khách hàng xác nhận báo giá và tiến hành thanh toán theo thông tin trên báo giá. SignTax lập và gửi hóa đơn điện tử VAT hợp lệ ngay cho khách hàng.
                 </p>
               </li>
 
               <li class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <span class="font-numeric text-sm font-bold text-[#2563EB]">Bước 03</span>
-                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Cấp FastCA &amp; nộp 01/ĐKTĐ</h3>
+                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Gửi hồ sơ &amp; đăng ký dịch vụ</h3>
                 <p class="mt-2 text-sm text-slate-600">
-                  Kích hoạt Remote Signing trong 30 phút hoặc giao USB Token hỏa tốc 2 giờ. Khởi tạo mẫu xCyber Bill và nộp tờ khai CQT.
+                  Sau khi hoàn tất thanh toán và xuất hóa đơn, khách hàng gửi ảnh GPKD &amp; CCCD người đại diện để SignTax eKYC, đăng ký FastCA và khởi tạo tài khoản xCyber.
                 </p>
               </li>
 
               <li class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <span class="font-numeric text-sm font-bold text-[#2563EB]">Bước 04</span>
-                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Nghiệm thu &amp; xuất VAT</h3>
+                <h3 class="mt-2 text-lg font-bold text-[#0F2A5F]">Bàn giao &amp; hỗ trợ 24/7</h3>
                 <p class="mt-2 text-sm text-slate-600">
-                  Cài đặt hoàn chỉnh, ký thử tờ khai và xuất hóa đơn hợp lệ đầu tiên thành công rồi mới hoàn tất thanh toán.
+                  Kích hoạt Remote Signing trong 30 phút hoặc giao USB Token hỏa tốc 2 giờ, nộp mẫu 01/ĐKTĐ-HĐĐT, cài đặt ký thử thành công và đồng hành kỹ thuật 24/7.
                 </p>
               </li>
             </ol>
@@ -1861,9 +1618,9 @@
       </section>
 
       <!-- ==================================================================
-           8. CÂU HỎI THƯỜNG GẶP (FAQ Accordion — Synced 1:1 with JSON-LD)
+           6. CÂU HỎI THƯỜNG GẶP (FAQ Accordion — Synced 1:1 with JSON-LD)
            ================================================================== -->
-      <section id="hoi-dap" class="border-t border-slate-200 bg-slate-50 py-16 md:py-22">
+      <section id="hoi-dap" class="no-print border-t border-slate-200 bg-slate-50 py-16 md:py-22">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
           <div class="max-w-2xl">
             <p class="text-sm font-semibold text-[#2563EB]">Giải đáp pháp lý &amp; kỹ thuật</p>
@@ -1973,117 +1730,235 @@
       </section>
 
       <!-- ==================================================================
-           9. FORM GỬI MAIL BÁO GIÁ (Web3Forms + mailto:) & LIÊN HỆ TRỰC TIẾP
+           7. KHU VỰC BÁO PHÍ & NHẬN BÁO GIÁ CHÍNH THỨC (ONE UNIFIED HUB)
            ================================================================== -->
       <section id="bao-gia" class="border-t border-slate-200 bg-white py-16 md:py-22">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <!-- Left Column: SignTax Direct Contact -->
-            <div class="lg:col-span-5">
-              <p class="text-sm font-semibold text-[#2563EB]">Nhận báo giá chính thức trong 10 phút</p>
-              <h2 class="mt-2 text-[clamp(1.65rem,3vw,2.35rem)] leading-tight font-bold text-[#0F2A5F]">
-                Gửi yêu cầu báo giá FastCA &amp; xCyber hoặc gọi trực tiếp
-              </h2>
-              <p class="mt-3 text-base text-slate-600">
-                Điền thông tin để nhận bảng báo giá PDF đầy đủ chiết khấu doanh nghiệp, hoặc liên hệ Hotline &amp; Zalo SignTax để được tư vấn chọn gói tiết kiệm nhất.
-              </p>
+          <div class="no-print max-w-2xl">
+            <p class="text-sm font-semibold text-[#2563EB]">Khu vực Báo phí duy nhất · Tự động chiết khấu Combo 10%</p>
+            <h2 class="mt-2 text-[clamp(1.65rem,3vw,2.35rem)] leading-tight font-bold text-[#0F2A5F]">
+              Bảng báo phí &amp; Nhận báo giá chính thức
+            </h2>
+            <p class="mt-3 text-base text-slate-600">
+              Chọn gói FastCA &amp; xCyber trực tiếp tại đây để xem tổng chi phí ngay, sau đó gửi thông tin nhận báo giá chính thức. Sau khi quý khách thanh toán, SignTax xuất hóa đơn VAT ngay và tiến hành đăng ký dịch vụ.
+            </p>
+          </div>
 
-              <div class="mt-8 space-y-5 border-t border-slate-200 pt-6">
-                <div>
-                  <p class="text-xs font-semibold text-slate-500">Hotline tư vấn &amp; hỗ trợ kỹ thuật</p>
-                  <a href="tel:0787778066" class="font-numeric mt-1 inline-flex min-h-[44px] items-center gap-2.5 text-xl font-bold text-[#0F2A5F] hover:text-[#2563EB]">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                    <span>0787 778 066</span>
-                  </a>
+          <div class="mt-8 grid items-start gap-8 lg:grid-cols-12">
+            <!-- Left Column: Unified Printable Fee Calculator & Selected Packages -->
+            <div id="quote-fee-card" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-6">
+              <!-- Printable Header (only visible when printing / saving PDF) -->
+              <div class="mb-5 hidden border-b border-slate-300 pb-4 print:block">
+                <p class="text-lg font-bold text-[#0F2A5F]">BẢNG TẠM TÍNH BÁO PHÍ — SIGNTAX</p>
+                <p class="mt-1 text-xs text-slate-600">
+                  SignTax (MST: 079188031822) · 83 Phan Văn Hân, P. Gia Định, TP. HCM · Hotline: 0787 778 066 · Email: info@SignTax.com.vn
+                </p>
+              </div>
+
+              <!-- Quick Inline Package Picker -->
+              <div class="no-print border-b border-slate-200 pb-5">
+                <label for="quick-add-select" class="block text-sm font-bold text-[#0F2A5F]">
+                  Thêm nhanh gói dịch vụ vào bảng báo phí
+                </label>
+                <div class="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                  <select
+                    id="quick-add-select"
+                    class="min-h-[46px] flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 focus:border-[#2563EB]"
+                  >
+                    <option value="">-- Chọn gói FastCA hoặc xCyber --</option>
+                    <optgroup label="Combo FastCA + xCyber ưu đãi">
+                      <option value="combo-startup">Combo Khởi nghiệp (USB 1N + 300 HĐ) — 1.290.000 đ</option>
+                      <option value="combo-standard">Combo Tiêu chuẩn (USB 3N + 1.000 HĐ) — 2.490.000 đ</option>
+                      <option value="combo-digital">Combo Số hóa Toàn diện (Remote 3N + 1.000 HĐ + BHXH) — 2.290.000 đ</option>
+                      <option value="combo-hkd">Combo HKD Bán lẻ (Remote 1N + POS-1.000) — 1.190.000 đ</option>
+                    </optgroup>
+                    <optgroup label="Chữ ký số FastCA (Mua mới)">
+                      <option value="fastca-usb-new-1">FastCA USB Token 1 Năm (Mua mới) — 1.190.000 đ</option>
+                      <option value="fastca-usb-new-2">FastCA USB Token 2 Năm (Mua mới) — 1.790.000 đ</option>
+                      <option value="fastca-usb-new-3">FastCA USB Token 3 Năm (Mua mới) — 2.190.000 đ</option>
+                      <option value="fastca-rs-new-1">FastCA Remote Signing 1 Năm (Mua mới) — 890.000 đ</option>
+                      <option value="fastca-rs-new-2">FastCA Remote Signing 2 Năm (Mua mới) — 1.350.000 đ</option>
+                      <option value="fastca-rs-new-3">FastCA Remote Signing 3 Năm (Mua mới) — 1.690.000 đ</option>
+                    </optgroup>
+                    <optgroup label="Chữ ký số FastCA (Gia hạn)">
+                      <option value="fastca-usb-renew-1">Gia hạn FastCA USB Token 1 Năm — 950.000 đ</option>
+                      <option value="fastca-usb-renew-2">Gia hạn FastCA USB Token 2 Năm — 1.150.000 đ</option>
+                      <option value="fastca-usb-renew-3">Gia hạn FastCA USB Token 3 Năm — 1.290.000 đ</option>
+                      <option value="fastca-rs-renew-1">Gia hạn FastCA Remote Signing 1 Năm — 750.000 đ</option>
+                      <option value="fastca-rs-renew-2">Gia hạn FastCA Remote Signing 2 Năm — 1.150.000 đ</option>
+                      <option value="fastca-rs-renew-3">Gia hạn FastCA Remote Signing 3 Năm — 1.450.000 đ</option>
+                    </optgroup>
+                    <optgroup label="Hóa đơn điện tử xCyber Bill &amp; POS">
+                      <option value="xcyber-bill-300">xCyber Bill – 300 Hóa đơn — 360.000 đ</option>
+                      <option value="xcyber-bill-500">xCyber Bill – 500 Hóa đơn — 540.000 đ</option>
+                      <option value="xcyber-bill-1000">xCyber Bill – 1.000 Hóa đơn — 850.000 đ</option>
+                      <option value="xcyber-bill-3000">xCyber Bill – 3.000 Hóa đơn — 1.950.000 đ</option>
+                      <option value="xcyber-bill-5000">xCyber Bill – 5.000 Hóa đơn — 2.750.000 đ</option>
+                      <option value="xcyber-pos-500">xCyber Bill POS-500 (Máy tính tiền) — 320.000 đ</option>
+                      <option value="xcyber-pos-1000">xCyber Bill POS-1.000 (Máy tính tiền) — 550.000 đ</option>
+                      <option value="xcyber-pos-3000">xCyber Bill POS-3.000 (Máy tính tiền) — 1.190.000 đ</option>
+                      <option value="xcyber-pos-10000">xCyber Bill POS-10.000 (Máy tính tiền) — 2.690.000 đ</option>
+                    </optgroup>
+                    <optgroup label="Hệ sinh thái xCyber.vn mở rộng">
+                      <option value="xcyber-care-1y">xCyber Care – BHXH điện tử (1 năm) — 200.000 đ</option>
+                      <option value="xcyber-billstore-1y">xCyber BillStore – HĐ đầu vào (1 năm) — 490.000 đ</option>
+                      <option value="xcyber-contract-100">xCyber Contract – 100 Hợp đồng điện tử — 650.000 đ</option>
+                      <option value="xcyber-books-1y">xCyber Books – Kế toán trực tuyến (1 năm) — 1.450.000 đ</option>
+                    </optgroup>
+                  </select>
+                  <button
+                    type="button"
+                    id="quick-add-btn"
+                    class="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-lg bg-[#0F2A5F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0A1D44]"
+                  >
+                    + Thêm gói
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selected Packages Area -->
+              <div class="mt-5">
+                <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Danh sách gói tạm tính</p>
+
+                <!-- Empty State with 3 Quick Presets -->
+                <div id="quote-items-empty" class="mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
+                  <p class="text-sm text-slate-600">
+                    Chưa có gói nào được chọn. Chọn nhanh bên trên hoặc bấm 1 gói phổ biến dưới đây:
+                  </p>
+                  <div class="no-print mt-3 flex flex-wrap gap-2">
+                    <button type="button" data-quote-preset="combo-standard" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2A5F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]">
+                      + Combo USB 3N + 1.000 HĐ
+                    </button>
+                    <button type="button" data-quote-preset="fastca-usb-renew-3" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2A5F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]">
+                      + Gia hạn FastCA 3N
+                    </button>
+                    <button type="button" data-quote-preset="combo-hkd" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#059669] transition-colors hover:border-[#059669]">
+                      + Combo HKD POS-1.000
+                    </button>
+                  </div>
                 </div>
 
-                <div>
-                  <p class="text-xs font-semibold text-slate-500">Zalo tư vấn &amp; tiếp nhận hồ sơ GPKD</p>
-                  <a href="https://zalo.me/0938188682" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-[#2563EB] hover:underline">
-                    <span>Chat Zalo SignTax (<span class="font-numeric">0938 188 682</span>)</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
-                </div>
+                <!-- Dynamic Items List -->
+                <div id="quote-items-list" class="mt-3 hidden space-y-2.5"></div>
+              </div>
 
+              <!-- Totals Box -->
+              <div class="mt-5 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm">
+                <div class="flex items-center justify-between text-slate-600">
+                  <span>Tạm tính</span>
+                  <span id="quote-subtotal" class="font-numeric font-semibold text-slate-800">0 đ</span>
+                </div>
+                <div id="quote-discount-row" class="mt-1.5 hidden items-center justify-between font-semibold text-[#059669]">
+                  <span>Chiết khấu Combo (-10% CKS + HĐĐT)</span>
+                  <span id="quote-discount" class="font-numeric">-0 đ</span>
+                </div>
+                <p id="quote-discount-tip" class="mt-1.5 hidden text-xs text-slate-500">
+                  Mẹo: Chọn đồng thời Chữ ký số FastCA + xCyber Bill/POS để tự động giảm 10%.
+                </p>
+                <div class="mt-3 flex items-baseline justify-between border-t border-blue-200/70 pt-3">
+                  <span class="font-bold text-[#0F2A5F]">Tổng chi phí dự kiến</span>
+                  <span id="quote-total" class="font-numeric text-2xl font-bold text-[#0F2A5F]">0 đ</span>
+                </div>
+              </div>
+
+              <!-- Quick Copy Zalo & Print PDF Utilities -->
+              <div class="no-print mt-4 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  id="quote-copy-zalo-btn"
+                  class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F2A5F] transition-colors hover:bg-slate-50"
+                >
+                  Sao chép gửi Zalo
+                </button>
+                <button
+                  type="button"
+                  id="quote-print-btn"
+                  class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F2A5F] transition-colors hover:bg-slate-50"
+                >
+                  In / Lưu PDF báo phí
+                </button>
+              </div>
+
+              <!-- Compact Direct Contact Info -->
+              <div class="no-print mt-6 grid gap-3 border-t border-slate-200 pt-5 text-sm sm:grid-cols-2">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Hotline tư vấn &amp; kỹ thuật</p>
+                  <a href="tel:0787778066" class="font-numeric mt-0.5 inline-block font-bold text-[#0F2A5F] hover:text-[#2563EB]">0787 778 066</a>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Zalo gửi GPKD &amp; báo giá</p>
+                  <a href="https://zalo.me/0938188682" target="_blank" rel="noopener noreferrer" class="font-numeric mt-0.5 inline-block font-bold text-[#2563EB] hover:underline">0938 188 682</a>
+                </div>
                 <div>
                   <p class="text-xs font-semibold text-slate-500">Email nhận báo giá</p>
-                  <a href="mailto:info@SignTax.com.vn" class="mt-1 inline-flex min-h-[44px] items-center text-base font-semibold text-[#0F2A5F] hover:text-[#2563EB]">
-                    info@SignTax.com.vn
-                  </a>
+                  <a href="mailto:info@SignTax.com.vn" class="mt-0.5 inline-block font-semibold text-[#0F2A5F] hover:text-[#2563EB]">info@SignTax.com.vn</a>
                 </div>
-
                 <div>
                   <p class="text-xs font-semibold text-slate-500">Văn phòng giao dịch</p>
-                  <p class="mt-1 text-base text-slate-700">83 Phan Văn Hân, Phường Gia Định, Hồ Chí Minh</p>
-                  <p class="mt-1 text-sm text-slate-500">Thứ 2 – Thứ 7 · 08:00 – 17:30 (Kỹ thuật 24/7)</p>
+                  <p class="mt-0.5 text-xs text-slate-600">83 Phan Văn Hân, P. Gia Định, TP. HCM</p>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Smart Quote Form -->
-            <div class="lg:col-span-7">
-              <form id="quote-form" novalidate class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8">
+            <!-- Right Column: Single Unified Quote & VAT Invoice Form -->
+            <div class="no-print lg:col-span-6">
+              <form id="quote-form" novalidate class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 sm:p-7">
+                <h3 class="text-lg font-bold text-[#0F2A5F]">Thông tin nhận Báo giá &amp; Xuất hóa đơn VAT</h3>
+                <p class="mt-1 text-xs text-slate-600">
+                  Điền thông tin doanh nghiệp/HKD để SignTax lập báo giá chính thức gửi qua Email/Zalo trong 10 phút.
+                </p>
+
                 <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="mt-5 grid gap-4 sm:grid-cols-2">
                   <div>
                     <label for="customer-name" class="block text-sm font-semibold text-[#0F2A5F]">Họ và tên <span class="text-red-600" aria-hidden="true">*</span></label>
-                    <input type="text" id="customer-name" name="name" required autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Tuấn" class="mt-1.5 block min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-                    <p id="error-name" class="mt-1.5 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
+                    <input type="text" id="customer-name" name="name" required autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Tuấn" class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
+                    <p id="error-name" class="mt-1 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
                   </div>
 
                   <div>
-                    <label for="customer-phone" class="block text-sm font-semibold text-[#0F2A5F]">Số điện thoại <span class="text-red-600" aria-hidden="true">*</span></label>
-                    <input type="tel" id="customer-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="0909 123 456" class="font-numeric mt-1.5 block min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-                    <p id="error-phone" class="mt-1.5 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
+                    <label for="customer-phone" class="block text-sm font-semibold text-[#0F2A5F]">Số điện thoại / Zalo <span class="text-red-600" aria-hidden="true">*</span></label>
+                    <input type="tel" id="customer-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="0909 123 456" class="font-numeric mt-1.5 block min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-[#2563EB]" />
+                    <p id="error-phone" class="mt-1 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="customer-email" class="block text-sm font-semibold text-[#0F2A5F]">Email nhận báo giá &amp; hóa đơn VAT</label>
+                    <input type="email" id="customer-email" name="email" autocomplete="email" placeholder="ketoan@congty.vn" class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
+                    <p id="error-email" class="mt-1 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
                   </div>
 
                   <div>
-                    <label for="customer-email" class="block text-sm font-semibold text-[#0F2A5F]">Email nhận báo giá</label>
-                    <input type="email" id="customer-email" name="email" autocomplete="email" placeholder="ketoan@congty.vn" class="mt-1.5 block min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-                    <p id="error-email" class="mt-1.5 hidden items-center gap-1 text-xs font-semibold text-red-700" role="alert"></p>
+                    <label for="customer-mst" class="block text-sm font-semibold text-[#0F2A5F]">Mã số thuế</label>
+                    <input type="text" id="customer-mst" name="mst" placeholder="MST xuất hóa đơn VAT" class="font-numeric mt-1.5 block min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-[#2563EB]" />
                   </div>
 
                   <div>
-                    <label for="customer-company" class="block text-sm font-semibold text-[#0F2A5F]">Mã số thuế / Tên doanh nghiệp</label>
-                    <input type="text" id="customer-company" name="company" autocomplete="organization" placeholder="MST hoặc tên công ty / HKD" class="mt-1.5 block min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
+                    <label for="customer-company" class="block text-sm font-semibold text-[#0F2A5F]">Tên công ty / Hộ kinh doanh</label>
+                    <input type="text" id="customer-company" name="company" autocomplete="organization" placeholder="Tên đơn vị trên GPKD" class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
                   </div>
                 </div>
 
-                <div class="mt-5">
-                  <label for="customer-package" class="block text-sm font-semibold text-[#0F2A5F]">Dịch vụ / Gói quan tâm (FastCA &amp; xCyber)</label>
-                  <input type="text" id="customer-package" name="package" placeholder="Chọn từ bảng giá phía trên hoặc nhập gói bạn cần..." class="mt-1.5 block min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-[#0F2A5F] placeholder:font-normal placeholder:text-slate-400 focus:border-[#2563EB]" />
+                <div class="mt-4">
+                  <label for="customer-note" class="block text-sm font-semibold text-[#0F2A5F]">Ghi chú thêm (nếu có)</label>
+                  <textarea id="customer-note" name="note" rows="3" placeholder="Ví dụ: Cần báo giá xuất hóa đơn VAT trong ngày, tư vấn chuyển từ USB sang Remote Signing..." class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]"></textarea>
                 </div>
 
-                <div class="mt-5">
-                  <label for="customer-note" class="block text-sm font-semibold text-[#0F2A5F]">Ghi chú thêm</label>
-                  <textarea id="customer-note" name="note" rows="3" placeholder="Ví dụ: Cần đăng ký Combo FastCA 3 năm + xCyber Bill 1.000 số và xCyber Care BHXH..." class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]"></textarea>
-                </div>
+                <div id="form-feedback" class="mt-4 hidden rounded-xl border p-4 text-sm" role="status" aria-live="polite"></div>
 
-                <div id="form-feedback" class="mt-5 hidden rounded-xl border p-4 text-sm" role="status" aria-live="polite"></div>
-
-                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
                   <button type="submit" id="quote-submit-btn" class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-65">
-                    <span id="quote-submit-label">Gửi yêu cầu báo giá</span>
+                    <span id="quote-submit-label">Nhận báo giá chính thức</span>
                   </button>
 
-                  <a id="mailto-direct-btn" href="mailto:info@SignTax.com.vn?subject=Y%C3%AAu%20c%E1%BA%A7u%20b%C3%A1o%20gi%C3%A1%20FastCA%20%26%20xCyber%20SignTax" class="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#0F2A5F]/25 bg-white px-5 py-3 text-sm font-semibold text-[#0F2A5F] transition-colors hover:border-[#0F2A5F] hover:bg-slate-50">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                    <span>Mở ứng dụng Mail gửi ngay</span>
+                  <a id="mailto-direct-btn" href="mailto:info@SignTax.com.vn?subject=%5BSignTax%5D%20Y%C3%AAu%20c%E1%BA%A7u%20b%C3%A1o%20ph%C3%AD%20FastCA%20%26%20xCyber" class="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#0F2A5F]/25 bg-white px-4 py-3 text-sm font-semibold text-[#0F2A5F] transition-colors hover:border-[#0F2A5F] hover:bg-slate-50">
+                    <span>Mở Mail gửi ngay</span>
                   </a>
                 </div>
 
-                <p class="mt-3 text-xs text-slate-500">
-                  Mọi thông tin đều được bảo mật tuyệt đối và chỉ sử dụng để lập báo giá chính thức từ SignTax.
+                <p class="mt-3.5 rounded-lg bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
+                  <strong class="text-[#0F2A5F]">Trình tự làm việc:</strong> Nhận báo giá PDF → Quý khách thanh toán &amp; nhận hóa đơn điện tử VAT → Gửi GPKD/CCCD để SignTax đăng ký và bàn giao dịch vụ.
                 </p>
               </form>
             </div>
@@ -2093,7 +1968,7 @@
     </main>
 
     <!-- ====================================================================
-         10. FOOTER CHUYÊN NGHIỆP (With Bottom Padding for Mobile Sticky Bar)
+         8. FOOTER CHUYÊN NGHIỆP (With Bottom Padding for Mobile Sticky Bar)
          ==================================================================== -->
     <footer class="no-print bg-[#0F2A5F] pt-14 pb-24 text-slate-300 md:pb-12">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -2128,7 +2003,7 @@
               <li><a href="#hoa-don-dien-tu" data-activate-tab="hddt" class="transition-colors hover:text-white">xCyber Bill (HĐĐT)</a></li>
               <li><a href="#chu-ky-so" data-activate-tab="pos" class="transition-colors hover:text-white">xCyber Bill POS (Máy tính tiền)</a></li>
               <li><a href="#he-sinh-thai-xcyber" data-activate-tab="xcyber" class="transition-colors hover:text-white">xCyber Care, BillStore &amp; Contract</a></li>
-              <li><a href="#combo-uu-dai" class="transition-colors hover:text-white">Bộ dự toán Combo ưu đãi</a></li>
+              <li><a href="#bao-gia" class="transition-colors hover:text-white">Khu vực Báo phí &amp; Nhận báo giá</a></li>
             </ul>
           </div>
 
@@ -2153,165 +2028,18 @@
       </div>
     </footer>
 
-    <!-- ====================================================================
-         11. SLIDE-OUT GIỎ BÁO GIÁ DRAWER (Cart + Web3Forms + mailto + Zalo Copy + PDF Print)
-         ==================================================================== -->
-    <div id="cart-drawer-backdrop" class="drawer-backdrop no-print fixed inset-0 z-50 bg-slate-950/50" aria-hidden="true"></div>
-    <aside
-      id="cart-drawer"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Giỏ báo giá SignTax"
-      class="drawer-panel fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-lg flex-col bg-white shadow-2xl"
-    >
-      <div class="no-print flex items-center justify-between border-b border-slate-200 bg-[#0F2A5F] px-5 py-4 text-white">
-        <div class="flex items-center gap-2.5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1" />
-            <circle cx="20" cy="21" r="1" />
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-          </svg>
-          <h2 class="text-base font-bold text-white">
-            Giỏ báo giá (<span id="drawer-cart-count" class="font-numeric">0</span> sản phẩm)
-          </h2>
-        </div>
-        <button
-          id="cart-close-btn"
-          type="button"
-          aria-label="Đóng giỏ báo giá"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Printable Header (only visible on print / PDF export) -->
-      <div class="hidden border-b border-slate-300 px-6 py-4 print:block">
-        <p class="text-xl font-bold text-[#0F2A5F]">BẢNG TẠM TÍNH BÁO GIÁ — SIGNTAX</p>
-        <p class="mt-1 text-xs text-slate-600">SignTax (MST: 079188031822) · 83 Phan Văn Hân, P. Gia Định, TP. HCM · Hotline: 0787 778 066 · Email: info@SignTax.com.vn</p>
-      </div>
-
-      <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-5">
-        <!-- Empty state -->
-        <div id="cart-empty-state" class="py-12 text-center">
-          <p class="text-base font-semibold text-[#0F2A5F]">Giỏ báo giá đang trống</p>
-          <p class="mt-1.5 text-sm text-slate-500">Chọn gói Chữ ký số FastCA hoặc sản phẩm xCyber.vn để tạo báo giá nhanh.</p>
-          <button
-            type="button"
-            id="cart-browse-btn"
-            class="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
-          >
-            Xem bảng giá ngay
-          </button>
-        </div>
-
-        <!-- Filled Cart Content -->
-        <div id="cart-filled-state" class="hidden space-y-5">
-          <!-- Cart Items -->
-          <div id="cart-items-list" class="space-y-3"></div>
-
-          <!-- Cart Totals -->
-          <div class="rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm">
-            <div class="flex justify-between text-slate-600">
-              <span>Tạm tính</span>
-              <span id="cart-subtotal" class="font-numeric font-semibold text-slate-800">0 đ</span>
-            </div>
-            <div id="cart-discount-row" class="mt-1.5 hidden justify-between font-semibold text-[#059669]">
-              <span>Chiết khấu Combo (-10% CKS + HĐĐT)</span>
-              <span id="cart-discount" class="font-numeric">-0 đ</span>
-            </div>
-            <div class="mt-2.5 flex items-baseline justify-between border-t border-blue-200/70 pt-2.5">
-              <span class="font-bold text-[#0F2A5F]">Tổng tạm tính</span>
-              <span id="cart-total" class="font-numeric text-xl font-bold text-[#0F2A5F]">0 đ</span>
-            </div>
-          </div>
-
-          <!-- Quick Utility Buttons: Copy Zalo & Print/PDF -->
-          <div class="no-print grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              id="cart-copy-zalo-btn"
-              class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50"
-            >
-              Sao chép gửi Zalo
-            </button>
-            <button
-              type="button"
-              id="cart-print-btn"
-              class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50"
-            >
-              In / Lưu PDF
-            </button>
-          </div>
-
-          <!-- Order / Quote Submission Form inside Drawer -->
-          <form id="cart-quote-form" novalidate class="no-print space-y-3 border-t border-slate-200 pt-5">
-            <p class="text-sm font-bold text-[#0F2A5F]">Thông tin nhận báo giá &amp; xuất hóa đơn VAT</p>
-            <input type="checkbox" name="botcheck" id="cart-botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label for="cart-name" class="sr-only">Họ và tên</label>
-                <input type="text" id="cart-name" required placeholder="Họ và tên *" class="min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-              </div>
-              <div>
-                <label for="cart-phone" class="sr-only">Số điện thoại / Zalo</label>
-                <input type="tel" id="cart-phone" required inputmode="tel" placeholder="SĐT / Zalo *" class="font-numeric min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-[#2563EB]" />
-              </div>
-              <div class="sm:col-span-2">
-                <label for="cart-email" class="sr-only">Email nhận báo giá</label>
-                <input type="email" id="cart-email" placeholder="Email nhận báo giá PDF" class="min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-              </div>
-              <div>
-                <label for="cart-mst" class="sr-only">Mã số thuế</label>
-                <input type="text" id="cart-mst" placeholder="Mã số thuế" class="font-numeric min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-[#2563EB]" />
-              </div>
-              <div>
-                <label for="cart-company" class="sr-only">Tên đơn vị</label>
-                <input type="text" id="cart-company" placeholder="Tên công ty / HKD" class="min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]" />
-              </div>
-              <div class="sm:col-span-2">
-                <label for="cart-note" class="sr-only">Ghi chú thêm</label>
-                <textarea id="cart-note" rows="2" placeholder="Ghi chú thêm (nếu có)..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB]"></textarea>
-              </div>
-            </div>
-
-            <div id="cart-feedback" class="hidden rounded-xl border p-3.5 text-sm" role="status" aria-live="polite"></div>
-
-            <button type="submit" id="cart-submit-btn" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-65">
-              <span id="cart-submit-label">Gửi yêu cầu đặt hàng / nhận báo giá</span>
-            </button>
-            <a id="cart-mailto-btn" href="mailto:info@SignTax.com.vn" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#0F2A5F]/25 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50">
-              Hoặc mở ứng dụng Mail gửi danh sách này
-            </a>
-          </form>
-        </div>
-      </div>
-    </aside>
-
     <!-- Toast Notification -->
     <div id="site-toast" role="status" aria-live="polite" class="site-toast no-print fixed right-4 bottom-20 z-50 flex items-center gap-3 rounded-xl bg-[#0F2A5F] px-4 py-3 text-sm font-medium text-white shadow-xl md:right-6 md:bottom-6">
       <span id="site-toast-msg"></span>
-      <button type="button" id="toast-open-cart" class="hidden shrink-0 rounded bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25">
-        Xem giỏ
-      </button>
+      <a id="toast-jump-quote" href="#bao-gia" class="hidden shrink-0 rounded bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25">
+        Xem báo phí
+      </a>
     </div>
 
     <!-- ====================================================================
-         DESKTOP FLOATING CONVERSION STACK (Hidden on Mobile)
+         DESKTOP FLOATING CONTACT STACK (2 clean direct channels)
          ==================================================================== -->
     <div aria-label="Kênh liên hệ nhanh" class="no-print fixed right-5 bottom-6 z-40 hidden flex-col items-end gap-3 md:flex">
-      <a href="#bao-gia" class="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-[#0F2A5F] shadow-lg transition-transform hover:-translate-y-0.5 hover:border-[#2563EB] hover:text-[#2563EB]" aria-label="Báo giá nhanh">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
-        <span>Báo giá nhanh</span>
-      </a>
-
       <a href="https://zalo.me/0938188682" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center gap-2 rounded-full bg-[#0068FF] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#0055D4]" aria-label="Chat Zalo tư vấn SignTax">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -2351,7 +2079,7 @@
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
           </svg>
-          <span>Mail báo giá</span>
+          <span>Báo phí</span>
         </a>
       </div>
     </nav>

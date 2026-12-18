@@ -1,8 +1,7 @@
 /**
  * SignTax — FastCA & Hệ sinh thái xCyber.vn Controller (Vanilla ES6+, zero deps)
- * Features: 5-Tab Catalog + FastCA Filters, Slide-Out Quote Cart Drawer
- * (Web3Forms + mailto: + Copy Zalo + Print PDF), Real-Time Combo Estimator,
- * Accessible FAQ, & On-Page Quote Form.
+ * Unified single fee-quotation hub (#bao-gia), 5-tab catalog with FastCA filters,
+ * accessible FAQ accordion, mobile drawer, Web3Forms + mailto: + Zalo copy + PDF print.
  */
 
 const SIGNTAX_CONFIG = {
@@ -14,28 +13,185 @@ const SIGNTAX_CONFIG = {
   web3formsEndpoint: "https://api.web3forms.com/submit",
   // Bước cấu hình: Truy cập https://web3forms.com, nhập info@SignTax.com.vn để nhận Access Key miễn phí và dán vào đây
   web3formsAccessKey: "YOUR_ACCESS_KEY",
-  cartStorageKey: "signtax_quote_cart_v1",
+  storageKey: "signtax_fee_quote_v2",
 };
 
-const FASTCA_PRICE_MATRIX = {
-  new: {
-    usb: { 1: 1190000, 2: 1790000, 3: 2190000 },
-    remote: { 1: 890000, 2: 1350000, 3: 1690000 },
+const QUICK_CATALOG_ITEMS = {
+  "combo-startup": {
+    id: "combo-startup",
+    category: "combo",
+    name: "Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)",
+    price: 1290000,
   },
-  renew: {
-    usb: { 1: 950000, 2: 1150000, 3: 1290000 },
-    remote: { 1: 750000, 2: 1150000, 3: 1450000 },
+  "combo-standard": {
+    id: "combo-standard",
+    category: "combo",
+    name: "Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)",
+    price: 2490000,
+  },
+  "combo-digital": {
+    id: "combo-digital",
+    category: "combo",
+    name: "Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)",
+    price: 2290000,
+  },
+  "combo-hkd": {
+    id: "combo-hkd",
+    category: "combo",
+    name: "Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)",
+    price: 1190000,
+  },
+  "fastca-usb-new-1": {
+    id: "fastca-usb-new-1",
+    category: "cks",
+    name: "FastCA USB Token 1 Năm (Mua mới)",
+    price: 1190000,
+  },
+  "fastca-usb-new-2": {
+    id: "fastca-usb-new-2",
+    category: "cks",
+    name: "FastCA USB Token 2 Năm (Mua mới)",
+    price: 1790000,
+  },
+  "fastca-usb-new-3": {
+    id: "fastca-usb-new-3",
+    category: "cks",
+    name: "FastCA USB Token 3 Năm (Mua mới)",
+    price: 2190000,
+  },
+  "fastca-rs-new-1": {
+    id: "fastca-rs-new-1",
+    category: "cks",
+    name: "FastCA Remote Signing 1 Năm (Mua mới)",
+    price: 890000,
+  },
+  "fastca-rs-new-2": {
+    id: "fastca-rs-new-2",
+    category: "cks",
+    name: "FastCA Remote Signing 2 Năm (Mua mới)",
+    price: 1350000,
+  },
+  "fastca-rs-new-3": {
+    id: "fastca-rs-new-3",
+    category: "cks",
+    name: "FastCA Remote Signing 3 Năm (Mua mới)",
+    price: 1690000,
+  },
+  "fastca-usb-renew-1": {
+    id: "fastca-usb-renew-1",
+    category: "cks",
+    name: "Gia hạn FastCA USB Token 1 Năm",
+    price: 950000,
+  },
+  "fastca-usb-renew-2": {
+    id: "fastca-usb-renew-2",
+    category: "cks",
+    name: "Gia hạn FastCA USB Token 2 Năm",
+    price: 1150000,
+  },
+  "fastca-usb-renew-3": {
+    id: "fastca-usb-renew-3",
+    category: "cks",
+    name: "Gia hạn FastCA USB Token 3 Năm",
+    price: 1290000,
+  },
+  "fastca-rs-renew-1": {
+    id: "fastca-rs-renew-1",
+    category: "cks",
+    name: "Gia hạn FastCA Remote Signing 1 Năm",
+    price: 750000,
+  },
+  "fastca-rs-renew-2": {
+    id: "fastca-rs-renew-2",
+    category: "cks",
+    name: "Gia hạn FastCA Remote Signing 2 Năm",
+    price: 1150000,
+  },
+  "fastca-rs-renew-3": {
+    id: "fastca-rs-renew-3",
+    category: "cks",
+    name: "Gia hạn FastCA Remote Signing 3 Năm",
+    price: 1450000,
+  },
+  "xcyber-bill-300": {
+    id: "xcyber-bill-300",
+    category: "invoice",
+    name: "xCyber Bill – Gói 300 Hóa đơn điện tử",
+    price: 360000,
+  },
+  "xcyber-bill-500": {
+    id: "xcyber-bill-500",
+    category: "invoice",
+    name: "xCyber Bill – Gói 500 Hóa đơn điện tử",
+    price: 540000,
+  },
+  "xcyber-bill-1000": {
+    id: "xcyber-bill-1000",
+    category: "invoice",
+    name: "xCyber Bill – Gói 1.000 Hóa đơn điện tử",
+    price: 850000,
+  },
+  "xcyber-bill-3000": {
+    id: "xcyber-bill-3000",
+    category: "invoice",
+    name: "xCyber Bill – Gói 3.000 Hóa đơn điện tử",
+    price: 1950000,
+  },
+  "xcyber-bill-5000": {
+    id: "xcyber-bill-5000",
+    category: "invoice",
+    name: "xCyber Bill – Gói 5.000 Hóa đơn điện tử",
+    price: 2750000,
+  },
+  "xcyber-pos-500": {
+    id: "xcyber-pos-500",
+    category: "pos",
+    name: "xCyber Bill POS-500 HĐ Máy tính tiền",
+    price: 320000,
+  },
+  "xcyber-pos-1000": {
+    id: "xcyber-pos-1000",
+    category: "pos",
+    name: "xCyber Bill POS-1.000 HĐ Máy tính tiền",
+    price: 550000,
+  },
+  "xcyber-pos-3000": {
+    id: "xcyber-pos-3000",
+    category: "pos",
+    name: "xCyber Bill POS-3.000 HĐ Máy tính tiền",
+    price: 1190000,
+  },
+  "xcyber-pos-10000": {
+    id: "xcyber-pos-10000",
+    category: "pos",
+    name: "xCyber Bill POS-10.000 HĐ Máy tính tiền",
+    price: 2690000,
+  },
+  "xcyber-care-1y": {
+    id: "xcyber-care-1y",
+    category: "addon",
+    name: "xCyber Care – BHXH điện tử (1 năm, <20 lao động)",
+    price: 200000,
+  },
+  "xcyber-billstore-1y": {
+    id: "xcyber-billstore-1y",
+    category: "addon",
+    name: "xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)",
+    price: 490000,
+  },
+  "xcyber-contract-100": {
+    id: "xcyber-contract-100",
+    category: "addon",
+    name: "xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)",
+    price: 650000,
+  },
+  "xcyber-books-1y": {
+    id: "xcyber-books-1y",
+    category: "addon",
+    name: "xCyber Books – Phần mềm kế toán trực tuyến (1 năm)",
+    price: 1450000,
   },
 };
-
-const XCYBER_BILL_PRICES = {
-  300: 360000,
-  500: 540000,
-  1000: 850000,
-  3000: 1950000,
-  5000: 2750000,
-};
-
 
 const vndFormatter = new Intl.NumberFormat("vi-VN");
 
@@ -58,7 +214,6 @@ function isValidEmail(email) {
   if (!email) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 }
-
 
 async function copyTextToClipboard(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -90,14 +245,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderScrollAndNav();
   initMobileDrawer();
   const toastApi = initToast();
-  const cartApi = initQuoteCartDrawer(toastApi);
   const pricingApi = initPricingTabs();
-  const quoteApi = initQuoteForm();
-  initAddToCartButtons(cartApi);
-  initPackageSelectionButtons(quoteApi);
+  const quoteHubApi = initUnifiedQuoteHub(toastApi);
+  initCatalogPickButtons(quoteHubApi);
   initAudienceJumpCards(pricingApi);
   initCrossTabLinks(pricingApi);
-  initComboEstimator(cartApi, quoteApi);
   initFaqAccordion();
   initScrollReveal();
 });
@@ -119,14 +271,14 @@ function initDynamicYear() {
 function initToast() {
   const toastEl = document.getElementById("site-toast");
   const msgEl = document.getElementById("site-toast-msg");
-  const openCartBtn = document.getElementById("toast-open-cart");
+  const jumpBtn = document.getElementById("toast-jump-quote");
   let timer = null;
 
-  function show(message, withCartButton = false) {
+  function show(message, withJumpLink = false) {
     if (!toastEl || !msgEl) return;
     msgEl.textContent = message;
-    if (openCartBtn) {
-      openCartBtn.classList.toggle("hidden", !withCartButton);
+    if (jumpBtn) {
+      jumpBtn.classList.toggle("hidden", !withJumpLink);
     }
     toastEl.classList.add("is-visible");
     window.clearTimeout(timer);
@@ -135,7 +287,7 @@ function initToast() {
     }, 3400);
   }
 
-  return { show, openCartBtn };
+  return { show };
 }
 
 /* ==========================================================================
@@ -153,7 +305,7 @@ function initHeaderScrollAndNav() {
 
   if (!("IntersectionObserver" in window) || navLinks.length === 0) return;
 
-  const sectionIds = ["chu-ky-so", "combo-uu-dai", "so-sanh", "quy-trinh", "hoi-dap"];
+  const sectionIds = ["chu-ky-so", "so-sanh", "quy-trinh", "hoi-dap", "bao-gia"];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   const observer = new IntersectionObserver(
@@ -346,47 +498,51 @@ function initCrossTabLinks(pricingApi) {
 }
 
 /* ==========================================================================
-   6. Slide-Out Quote Cart Drawer (localStorage + Web3Forms + mailto + Zalo + PDF)
+   6. Unified Single Fee-Quotation Hub (#bao-gia)
+      (Selected items + Quick Add + Auto Combo Discount + Zalo Copy + PDF + Form)
    ========================================================================== */
-function initQuoteCartDrawer(toastApi) {
-  const openBtn = document.getElementById("cart-open-btn");
-  const closeBtn = document.getElementById("cart-close-btn");
-  const browseBtn = document.getElementById("cart-browse-btn");
-  const drawer = document.getElementById("cart-drawer");
-  const backdrop = document.getElementById("cart-drawer-backdrop");
+function initUnifiedQuoteHub(toastApi) {
+  const sectionEl = document.getElementById("bao-gia");
+  const feeCardEl = document.getElementById("quote-fee-card");
+  const headerCountEl = document.getElementById("header-quote-count");
 
-  const headerCountEl = document.getElementById("header-cart-count");
-  const drawerCountEl = document.getElementById("drawer-cart-count");
-  const emptyStateEl = document.getElementById("cart-empty-state");
-  const filledStateEl = document.getElementById("cart-filled-state");
-  const itemsListEl = document.getElementById("cart-items-list");
-  const subtotalEl = document.getElementById("cart-subtotal");
-  const discountRowEl = document.getElementById("cart-discount-row");
-  const discountEl = document.getElementById("cart-discount");
-  const totalEl = document.getElementById("cart-total");
+  const quickSelectEl = document.getElementById("quick-add-select");
+  const quickAddBtn = document.getElementById("quick-add-btn");
+  const presetBtns = Array.from(document.querySelectorAll("[data-quote-preset]"));
 
-  const copyZaloBtn = document.getElementById("cart-copy-zalo-btn");
-  const printBtn = document.getElementById("cart-print-btn");
+  const emptyEl = document.getElementById("quote-items-empty");
+  const listEl = document.getElementById("quote-items-list");
+  const subtotalEl = document.getElementById("quote-subtotal");
+  const discountRowEl = document.getElementById("quote-discount-row");
+  const discountEl = document.getElementById("quote-discount");
+  const discountTipEl = document.getElementById("quote-discount-tip");
+  const totalEl = document.getElementById("quote-total");
 
-  const form = document.getElementById("cart-quote-form");
-  const nameInput = document.getElementById("cart-name");
-  const phoneInput = document.getElementById("cart-phone");
-  const emailInput = document.getElementById("cart-email");
-  const mstInput = document.getElementById("cart-mst");
-  const companyInput = document.getElementById("cart-company");
-  const noteInput = document.getElementById("cart-note");
-  const botcheckInput = document.getElementById("cart-botcheck");
-  const feedbackEl = document.getElementById("cart-feedback");
-  const submitBtn = document.getElementById("cart-submit-btn");
-  const submitLabel = document.getElementById("cart-submit-label");
-  const mailtoBtn = document.getElementById("cart-mailto-btn");
+  const copyZaloBtn = document.getElementById("quote-copy-zalo-btn");
+  const printBtn = document.getElementById("quote-print-btn");
 
-  let cart = loadCart();
-  let isOpen = false;
+  const form = document.getElementById("quote-form");
+  const nameInput = document.getElementById("customer-name");
+  const phoneInput = document.getElementById("customer-phone");
+  const emailInput = document.getElementById("customer-email");
+  const mstInput = document.getElementById("customer-mst");
+  const companyInput = document.getElementById("customer-company");
+  const noteInput = document.getElementById("customer-note");
+  const botcheckInput = document.getElementById("botcheck");
 
-  function loadCart() {
+  const errorName = document.getElementById("error-name");
+  const errorPhone = document.getElementById("error-phone");
+  const errorEmail = document.getElementById("error-email");
+  const feedbackEl = document.getElementById("form-feedback");
+  const submitBtn = document.getElementById("quote-submit-btn");
+  const submitLabel = document.getElementById("quote-submit-label");
+  const mailtoBtn = document.getElementById("mailto-direct-btn");
+
+  let items = loadItems();
+
+  function loadItems() {
     try {
-      const raw = localStorage.getItem(SIGNTAX_CONFIG.cartStorageKey);
+      const raw = localStorage.getItem(SIGNTAX_CONFIG.storageKey);
       const parsed = JSON.parse(raw || "[]");
       return Array.isArray(parsed) ? parsed : [];
     } catch (_err) {
@@ -394,76 +550,99 @@ function initQuoteCartDrawer(toastApi) {
     }
   }
 
-  function saveCart() {
+  function saveItems() {
     try {
-      localStorage.setItem(SIGNTAX_CONFIG.cartStorageKey, JSON.stringify(cart));
+      localStorage.setItem(SIGNTAX_CONFIG.storageKey, JSON.stringify(items));
     } catch (_err) {
       // Ignore storage quota issues
     }
   }
 
   function computeSummary() {
-    const subtotal = cart.reduce((sum, it) => sum + it.price * it.qty, 0);
-    const hasCks = cart.some((it) => it.category === "cks");
-    const hasBillOrPos = cart.some((it) => it.category === "invoice" || it.category === "pos");
+    const subtotal = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+    const hasCks = items.some((it) => it.category === "cks");
+    const hasBillOrPos = items.some((it) => it.category === "invoice" || it.category === "pos");
     const comboEligible = hasCks && hasBillOrPos;
-    const eligibleAmount = cart
+    const eligibleAmount = items
       .filter((it) => it.category === "cks" || it.category === "invoice" || it.category === "pos")
       .reduce((sum, it) => sum + it.price * it.qty, 0);
     const discount = comboEligible ? Math.round(eligibleAmount * 0.1) : 0;
     const total = subtotal - discount;
-    const itemCount = cart.reduce((sum, it) => sum + it.qty, 0);
+    const itemCount = items.reduce((sum, it) => sum + it.qty, 0);
     return { subtotal, discount, total, comboEligible, itemCount };
   }
 
-  function buildCartPlainText(refCode = "") {
+  function getFormData() {
+    return {
+      name: nameInput ? nameInput.value.trim() : "",
+      phone: normalizeVietnamPhone(phoneInput ? phoneInput.value : ""),
+      phoneRaw: phoneInput ? phoneInput.value.trim() : "",
+      email: emailInput ? emailInput.value.trim() : "",
+      mst: mstInput ? mstInput.value.trim() : "",
+      company: companyInput ? companyInput.value.trim() : "",
+      note: noteInput ? noteInput.value.trim() : "",
+    };
+  }
+
+  function buildPlainText(refCode = "") {
+    const data = getFormData();
     const summary = computeSummary();
+    const packageLines =
+      items.length > 0
+        ? items.map((it) => `- ${it.name} (x${it.qty}): ${formatVnd(it.price * it.qty)}`)
+        : ["- Tư vấn chọn gói FastCA / xCyber phù hợp"];
+
     const lines = [
-      `YÊU CẦU BÁO GIÁ — ${SIGNTAX_CONFIG.brandName} (FastCA & xCyber.vn)`,
+      `YÊU CẦU BÁO PHÍ & XUẤT BÁO GIÁ — ${SIGNTAX_CONFIG.brandName}`,
       refCode ? `Mã tham chiếu: ${refCode}` : "",
-      nameInput && nameInput.value.trim() ? `Khách hàng: ${nameInput.value.trim()}` : "",
-      phoneInput && phoneInput.value.trim() ? `SĐT / Zalo: ${phoneInput.value.trim()}` : "",
-      mstInput && mstInput.value.trim() ? `MST: ${mstInput.value.trim()}` : "",
-      companyInput && companyInput.value.trim() ? `Đơn vị: ${companyInput.value.trim()}` : "",
+      `Họ và tên: ${data.name || "(Chưa nhập)"}`,
+      `SĐT / Zalo: ${data.phoneRaw || "(Chưa nhập)"}`,
+      data.email ? `Email nhận báo giá: ${data.email}` : "",
+      data.mst ? `Mã số thuế xuất VAT: ${data.mst}` : "",
+      data.company ? `Tên đơn vị: ${data.company}` : "",
       "",
-      "Danh sách gói đã chọn:",
-      ...cart.map((it) => `- ${it.name} (x${it.qty}): ${formatVnd(it.price * it.qty)}`),
-      "",
-      `Tạm tính: ${formatVnd(summary.subtotal)}`,
+      "Danh mục dịch vụ báo phí:",
+      ...packageLines,
+      items.length > 0 ? `Tạm tính: ${formatVnd(summary.subtotal)}` : "",
       summary.discount > 0 ? `Chiết khấu Combo (-10%): -${formatVnd(summary.discount)}` : "",
-      `TỔNG TẠM TÍNH: ${formatVnd(summary.total)}`,
-      noteInput && noteInput.value.trim() ? `Ghi chú: ${noteInput.value.trim()}` : "",
+      items.length > 0 ? `TỔNG CHI PHÍ DỰ KIẾN: ${formatVnd(summary.total)}` : "",
+      data.note ? `Ghi chú: ${data.note}` : "",
       "",
-      `Liên hệ SignTax: ${SIGNTAX_CONFIG.hotlineDisplay} | ${SIGNTAX_CONFIG.email}`,
+      `SignTax · Hotline: ${SIGNTAX_CONFIG.hotlineDisplay} · Email: ${SIGNTAX_CONFIG.email}`,
     ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
 
     return lines.join("\n");
   }
 
-  function syncCartMailto() {
-    if (!mailtoBtn) return;
+  function buildMailtoHref() {
     const summary = computeSummary();
-    const subject = encodeURIComponent(
-      `[SignTax] Yêu cầu báo giá Giỏ hàng (${summary.itemCount} gói — ${formatVnd(summary.total)})`
-    );
-    const body = encodeURIComponent(buildCartPlainText());
-    mailtoBtn.href = `mailto:${SIGNTAX_CONFIG.email}?subject=${subject}&body=${body}`;
+    const subject =
+      items.length > 0
+        ? `[SignTax] Yêu cầu báo phí (${summary.itemCount} gói — ${formatVnd(summary.total)})`
+        : "[SignTax] Yêu cầu báo phí FastCA & xCyber";
+    return `mailto:${SIGNTAX_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildPlainText())}`;
   }
 
-  function renderCart() {
+  function syncMailto() {
+    if (mailtoBtn) mailtoBtn.setAttribute("href", buildMailtoHref());
+  }
+
+  function render() {
     const summary = computeSummary();
-    if (headerCountEl) headerCountEl.textContent = String(summary.itemCount);
-    if (drawerCountEl) drawerCountEl.textContent = String(summary.itemCount);
 
-    const isEmpty = cart.length === 0;
-    if (emptyStateEl) emptyStateEl.classList.toggle("hidden", !isEmpty);
-    if (filledStateEl) filledStateEl.classList.toggle("hidden", isEmpty);
+    if (headerCountEl) {
+      headerCountEl.textContent = String(summary.itemCount);
+      headerCountEl.classList.toggle("hidden", summary.itemCount === 0);
+    }
 
-    if (itemsListEl) {
-      itemsListEl.innerHTML = "";
-      cart.forEach((item, index) => {
+    const isEmpty = items.length === 0;
+    if (emptyEl) emptyEl.classList.toggle("hidden", !isEmpty);
+    if (listEl) {
+      listEl.classList.toggle("hidden", isEmpty);
+      listEl.innerHTML = "";
+      items.forEach((item, index) => {
         const row = document.createElement("div");
-        row.className = "rounded-xl border border-slate-200 bg-slate-50/70 p-3.5";
+        row.className = "rounded-xl border border-slate-200 bg-slate-50/75 p-3.5";
 
         const top = document.createElement("div");
         top.className = "flex items-start justify-between gap-3";
@@ -480,20 +659,21 @@ function initQuoteCartDrawer(toastApi) {
 
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
-        removeBtn.className = "no-print rounded px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-red-50 hover:text-red-700";
+        removeBtn.className =
+          "no-print shrink-0 rounded px-2 py-1 text-xs font-semibold text-slate-500 transition-colors hover:bg-red-50 hover:text-red-700";
         removeBtn.setAttribute("aria-label", `Xóa ${item.name}`);
         removeBtn.textContent = "Xóa";
         removeBtn.addEventListener("click", () => {
-          cart.splice(index, 1);
-          saveCart();
-          renderCart();
+          items.splice(index, 1);
+          saveItems();
+          render();
         });
 
         top.appendChild(info);
         top.appendChild(removeBtn);
 
         const bottom = document.createElement("div");
-        bottom.className = "mt-3 flex items-center justify-between";
+        bottom.className = "mt-2.5 flex items-center justify-between";
 
         const qtyWrap = document.createElement("div");
         qtyWrap.className = "no-print inline-flex items-center rounded-lg border border-slate-200 bg-white";
@@ -507,10 +687,10 @@ function initQuoteCartDrawer(toastApi) {
           if (item.qty > 1) {
             item.qty -= 1;
           } else {
-            cart.splice(index, 1);
+            items.splice(index, 1);
           }
-          saveCart();
-          renderCart();
+          saveItems();
+          render();
         });
 
         const qtyVal = document.createElement("span");
@@ -524,8 +704,8 @@ function initQuoteCartDrawer(toastApi) {
         incBtn.textContent = "+";
         incBtn.addEventListener("click", () => {
           item.qty += 1;
-          saveCart();
-          renderCart();
+          saveItems();
+          render();
         });
 
         qtyWrap.appendChild(decBtn);
@@ -541,7 +721,7 @@ function initQuoteCartDrawer(toastApi) {
 
         row.appendChild(top);
         row.appendChild(bottom);
-        itemsListEl.appendChild(row);
+        listEl.appendChild(row);
       });
     }
 
@@ -551,40 +731,20 @@ function initQuoteCartDrawer(toastApi) {
       discountRowEl.classList.toggle("flex", summary.discount > 0);
     }
     if (discountEl) discountEl.textContent = `-${formatVnd(summary.discount)}`;
+    if (discountTipEl) {
+      discountTipEl.classList.toggle("hidden", summary.comboEligible || isEmpty);
+    }
     if (totalEl) totalEl.textContent = formatVnd(summary.total);
 
-    syncCartMailto();
+    syncMailto();
   }
 
-  function openDrawer() {
-    if (!drawer || !backdrop) return;
-    isOpen = true;
-    drawer.classList.add("is-open");
-    backdrop.classList.add("is-open");
-    backdrop.setAttribute("aria-hidden", "false");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    renderCart();
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeDrawer(restoreFocus = true) {
-    if (!isOpen || !drawer || !backdrop) return;
-    isOpen = false;
-    drawer.classList.remove("is-open");
-    backdrop.classList.remove("is-open");
-    backdrop.setAttribute("aria-hidden", "true");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-    if (restoreFocus && openBtn) openBtn.focus();
-  }
-
-  function addItem(item, openImmediately = false) {
-    const existing = cart.find((it) => it.id === item.id);
+  function addItem(item, scrollToHub = false) {
+    const existing = items.find((it) => it.id === item.id);
     if (existing) {
       existing.qty += 1;
     } else {
-      cart.push({
+      items.push({
         id: item.id,
         category: item.category || "combo",
         name: item.name,
@@ -592,86 +752,48 @@ function initQuoteCartDrawer(toastApi) {
         qty: 1,
       });
     }
-    saveCart();
-    renderCart();
-    if (openImmediately) {
-      openDrawer();
+    saveItems();
+    render();
+
+    if (scrollToHub && sectionEl) {
+      sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (feeCardEl) {
+        feeCardEl.classList.remove("is-highlighted");
+        void feeCardEl.offsetWidth;
+        feeCardEl.classList.add("is-highlighted");
+      }
+      toastApi.show(`Đã chọn "${item.name}" vào bảng báo phí`);
     } else {
-      toastApi.show(`Đã thêm "${item.name}" vào giỏ báo giá`, true);
+      toastApi.show(`Đã thêm "${item.name}" vào bảng báo phí`, true);
     }
   }
 
-  function showCartFeedback(variant, title, message, withActions = false) {
-    if (!feedbackEl) return;
-    feedbackEl.classList.remove(
-      "hidden",
-      "border-emerald-200",
-      "bg-emerald-50",
-      "text-emerald-900",
-      "border-blue-200",
-      "bg-blue-50",
-      "text-[#0F2A5F]",
-      "border-red-200",
-      "bg-red-50",
-      "text-red-900"
-    );
-    if (variant === "success") {
-      feedbackEl.classList.add("border-emerald-200", "bg-emerald-50", "text-emerald-900");
-    } else if (variant === "error") {
-      feedbackEl.classList.add("border-red-200", "bg-red-50", "text-red-900");
-    } else {
-      feedbackEl.classList.add("border-blue-200", "bg-blue-50", "text-[#0F2A5F]");
-    }
-    feedbackEl.innerHTML = "";
-    const p1 = document.createElement("p");
-    p1.className = "font-semibold";
-    p1.textContent = title;
-    const p2 = document.createElement("p");
-    p2.className = "mt-1 text-xs leading-relaxed";
-    p2.textContent = message;
-    feedbackEl.appendChild(p1);
-    feedbackEl.appendChild(p2);
-
-    if (withActions) {
-      const actions = document.createElement("div");
-      actions.className = "mt-3 flex flex-wrap gap-2";
-      const mailA = document.createElement("a");
-      mailA.href = mailtoBtn ? mailtoBtn.href : `mailto:${SIGNTAX_CONFIG.email}`;
-      mailA.className = "inline-flex min-h-[38px] items-center rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1D4ED8]";
-      mailA.textContent = "Mở ứng dụng Mail gửi ngay";
-      actions.appendChild(mailA);
-
-      const zaloA = document.createElement("a");
-      zaloA.href = SIGNTAX_CONFIG.zaloUrl;
-      zaloA.target = "_blank";
-      zaloA.rel = "noopener noreferrer";
-      zaloA.className = "inline-flex min-h-[38px] items-center rounded-lg border border-current/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50";
-      zaloA.textContent = "Mở Zalo SignTax";
-      actions.appendChild(zaloA);
-      feedbackEl.appendChild(actions);
-    }
-  }
-
-  if (openBtn) openBtn.addEventListener("click", openDrawer);
-  if (closeBtn) closeBtn.addEventListener("click", () => closeDrawer(true));
-  if (backdrop) backdrop.addEventListener("click", () => closeDrawer(true));
-  if (toastApi.openCartBtn) toastApi.openCartBtn.addEventListener("click", openDrawer);
-  if (browseBtn) {
-    browseBtn.addEventListener("click", () => {
-      closeDrawer(false);
-      const sec = document.getElementById("chu-ky-so");
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (quickAddBtn && quickSelectEl) {
+    quickAddBtn.addEventListener("click", () => {
+      const id = quickSelectEl.value;
+      const found = QUICK_CATALOG_ITEMS[id];
+      if (!found) return;
+      addItem(found, false);
+      quickSelectEl.value = "";
     });
   }
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen) closeDrawer(true);
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const presetId = btn.getAttribute("data-quote-preset");
+      const found = QUICK_CATALOG_ITEMS[presetId];
+      if (found) addItem(found, false);
+    });
   });
 
   if (copyZaloBtn) {
     copyZaloBtn.addEventListener("click", async () => {
-      const ok = await copyTextToClipboard(buildCartPlainText());
-      toastApi.show(ok ? "Đã sao chép bảng báo giá để dán gửi Zalo!" : "Không thể sao chép tự động, vui lòng dùng nút Gửi Email.");
+      const ok = await copyTextToClipboard(buildPlainText());
+      toastApi.show(
+        ok
+          ? "Đã sao chép bảng báo phí để dán gửi Zalo!"
+          : "Không thể sao chép tự động, bạn vui lòng dùng nút Gửi Email."
+      );
     });
   }
 
@@ -679,440 +801,6 @@ function initQuoteCartDrawer(toastApi) {
     printBtn.addEventListener("click", () => {
       window.print();
     });
-  }
-
-  [nameInput, phoneInput, emailInput, mstInput, companyInput, noteInput].forEach((field) => {
-    if (field) field.addEventListener("input", syncCartMailto);
-  });
-
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (botcheckInput && botcheckInput.checked) return;
-
-      const name = nameInput ? nameInput.value.trim() : "";
-      const phoneRaw = phoneInput ? phoneInput.value.trim() : "";
-      const email = emailInput ? emailInput.value.trim() : "";
-
-      if (name.length < 2) {
-        showCartFeedback("error", "Thiếu họ và tên", "Vui lòng nhập họ và tên người liên hệ.");
-        if (nameInput) nameInput.focus();
-        return;
-      }
-      if (!isValidVietnamPhone(phoneRaw)) {
-        showCartFeedback("error", "Số điện thoại chưa hợp lệ", "Vui lòng nhập đúng SĐT Việt Nam 10 số (đầu 03, 05, 07, 08, 09).");
-        if (phoneInput) phoneInput.focus();
-        return;
-      }
-      if (!isValidEmail(email)) {
-        showCartFeedback("error", "Email chưa đúng định dạng", "Vui lòng kiểm tra lại địa chỉ email.");
-        if (emailInput) emailInput.focus();
-        return;
-      }
-
-      const refCode = `ST-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-      const summary = computeSummary();
-      syncCartMailto();
-
-      const hasKey =
-        SIGNTAX_CONFIG.web3formsAccessKey &&
-        SIGNTAX_CONFIG.web3formsAccessKey !== "YOUR_ACCESS_KEY";
-
-      if (!hasKey) {
-        showCartFeedback(
-          "info",
-          `Đã tạo bảng báo giá mã ${refCode} (${formatVnd(summary.total)})`,
-          `Khi gắn Access Key Web3Forms trong app.js, đơn hàng sẽ gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm Sao chép gửi Zalo hoặc mở ứng dụng Mail bên dưới.`,
-          true
-        );
-        return;
-      }
-
-      if (submitBtn) submitBtn.disabled = true;
-      if (submitLabel) submitLabel.textContent = "Đang gửi báo giá...";
-
-      try {
-        const res = await fetch(SIGNTAX_CONFIG.web3formsEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: SIGNTAX_CONFIG.web3formsAccessKey,
-            subject: `[SignTax] Đơn báo giá ${refCode} từ ${name} (${normalizeVietnamPhone(phoneRaw)})`,
-            from_name: `${SIGNTAX_CONFIG.brandName} Quote Cart`,
-            replyto: email || SIGNTAX_CONFIG.email,
-            "Mã tham chiếu": refCode,
-            "Họ và tên": name,
-            "Số điện thoại": normalizeVietnamPhone(phoneRaw),
-            Email: email || "Không cung cấp",
-            "Mã số thuế": mstInput ? mstInput.value.trim() : "",
-            "Tên đơn vị": companyInput ? companyInput.value.trim() : "",
-            "Chi tiết giỏ báo giá": buildCartPlainText(refCode),
-            botcheck: false,
-          }),
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          showCartFeedback(
-            "success",
-            `Gửi yêu cầu thành công! Mã: ${refCode}`,
-            `SignTax đã nhận danh sách báo giá (${formatVnd(summary.total)}) và sẽ liên hệ số ${normalizeVietnamPhone(phoneRaw)} trong 10 phút.`
-          );
-          cart = [];
-          saveCart();
-          form.reset();
-          renderCart();
-        } else {
-          throw new Error(data.message || "Lỗi kết nối máy chủ gửi email.");
-        }
-      } catch (_err) {
-        showCartFeedback(
-          "error",
-          "Chưa thể gửi trực tiếp do lỗi mạng",
-          `Bạn vui lòng mở ứng dụng Mail gửi danh sách này đến ${SIGNTAX_CONFIG.email} hoặc gọi Hotline ${SIGNTAX_CONFIG.hotlineDisplay}.`,
-          true
-        );
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = "Gửi yêu cầu đặt hàng / nhận báo giá";
-      }
-    });
-  }
-
-  renderCart();
-  return { addItem, openDrawer };
-}
-
-function initAddToCartButtons(cartApi) {
-  document.querySelectorAll("[data-add-cart]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      cartApi.addItem({
-        id: btn.getAttribute("data-item-id"),
-        category: btn.getAttribute("data-item-category") || "combo",
-        name: btn.getAttribute("data-item-name") || "Gói dịch vụ SignTax",
-        price: Number(btn.getAttribute("data-item-price") || 0),
-      });
-    });
-  });
-}
-
-/* ==========================================================================
-   7. Real-Time Combo Estimator (FastCA + xCyber Ecosystem)
-   ========================================================================== */
-function initComboEstimator(cartApi, quoteApi) {
-  const targetBtns = Array.from(document.querySelectorAll("[data-est-target]"));
-  const statusBtns = Array.from(document.querySelectorAll("[data-est-status]"));
-  const cksBtns = Array.from(document.querySelectorAll("[data-est-cks]"));
-  const yearBtns = Array.from(document.querySelectorAll("[data-est-year]"));
-  const invBtns = Array.from(document.querySelectorAll("[data-est-inv]"));
-  const yearsWrap = document.getElementById("est-years-wrap");
-
-  const addonPos = document.getElementById("est-addon-pos");
-  const addonCare = document.getElementById("est-addon-care");
-  const addonBillStore = document.getElementById("est-addon-billstore");
-  const addonContract = document.getElementById("est-addon-contract");
-
-  const linesListEl = document.getElementById("est-lines-list");
-  const subtotalEl = document.getElementById("est-subtotal");
-  const discountRowEl = document.getElementById("est-discount-row");
-  const discountAmountEl = document.getElementById("est-discount-amount");
-  const discountTipEl = document.getElementById("est-discount-tip");
-  const totalEl = document.getElementById("est-total");
-
-  const addCartBtn = document.getElementById("est-add-cart-btn");
-  const prefillFormBtn = document.getElementById("est-prefill-form-btn");
-
-  if (!linesListEl || !addCartBtn || !prefillFormBtn) return;
-
-  const state = {
-    target: "business",
-    status: "new",
-    cks: "usb",
-    year: 3,
-    inv: 1000,
-    pos: false,
-    care: false,
-    billstore: false,
-    contract: false,
-  };
-
-  function styleToggleGroup(buttons, activeVal, attrName, activeClasses) {
-    buttons.forEach((btn) => {
-      const isMatch = btn.getAttribute(attrName) === String(activeVal);
-      btn.setAttribute("aria-checked", String(isMatch));
-      btn.className = btn.className
-        .replace(/bg-\[#0F2A5F\]|bg-\[#2563EB\]|bg-blue-50|bg-white|text-white|text-\[#2563EB\]|text-slate-700|border-slate-200|border-\[#2563EB\]|font-bold/g, "")
-        .trim();
-      if (isMatch) {
-        btn.classList.add(...activeClasses);
-      } else {
-        btn.classList.add("border", "border-slate-200", "bg-white", "text-slate-700");
-      }
-    });
-  }
-
-  function computeEstimate() {
-    const lines = [];
-    let cksPrice = 0;
-    let billPosPrice = 0;
-
-    if (state.cks !== "none") {
-      cksPrice = FASTCA_PRICE_MATRIX[state.status][state.cks][state.year];
-      const typeLabel = state.cks === "usb" ? "FastCA USB Token" : "FastCA Remote Signing";
-      const statusLabel = state.status === "new" ? "Đăng ký mới" : "Gia hạn";
-      lines.push({ label: `${typeLabel} ${state.year} Năm (${statusLabel})`, price: cksPrice });
-    }
-
-    if (state.inv > 0 && XCYBER_BILL_PRICES[state.inv]) {
-      const invPrice = XCYBER_BILL_PRICES[state.inv];
-      billPosPrice += invPrice;
-      lines.push({
-        label: `xCyber Bill – Gói ${vndFormatter.format(state.inv)} Hóa đơn`,
-        price: invPrice,
-      });
-    }
-
-    if (state.pos) {
-      billPosPrice += 550000;
-      lines.push({ label: "xCyber Bill POS-1.000 (HĐ Máy tính tiền)", price: 550000 });
-    }
-    if (state.care) {
-      lines.push({ label: "xCyber Care – BHXH điện tử (1 năm)", price: 200000 });
-    }
-    if (state.billstore) {
-      lines.push({ label: "xCyber BillStore – Quản lý HĐ đầu vào (1 năm)", price: 490000 });
-    }
-    if (state.contract) {
-      lines.push({ label: "xCyber Contract – Gói 100 Hợp đồng (xCont-100)", price: 650000 });
-    }
-
-    const subtotal = lines.reduce((sum, l) => sum + l.price, 0);
-    const hasCombo = cksPrice > 0 && billPosPrice > 0;
-    const discount = hasCombo ? Math.round((cksPrice + billPosPrice) * 0.12) : 0;
-    const total = subtotal - discount;
-
-    return { lines, subtotal, discount, total, hasCombo };
-  }
-
-  function render() {
-    styleToggleGroup(targetBtns, state.target, "data-est-target", ["bg-[#0F2A5F]", "text-white"]);
-    styleToggleGroup(statusBtns, state.status, "data-est-status", ["bg-[#2563EB]", "text-white"]);
-    styleToggleGroup(cksBtns, state.cks, "data-est-cks", ["bg-[#0F2A5F]", "text-white"]);
-    styleToggleGroup(yearBtns, state.year, "data-est-year", ["border", "border-[#2563EB]", "bg-blue-50", "text-[#2563EB]", "font-bold"]);
-    styleToggleGroup(invBtns, state.inv, "data-est-inv", ["bg-[#2563EB]", "text-white"]);
-
-    if (yearsWrap) yearsWrap.classList.toggle("hidden", state.cks === "none");
-
-    const est = computeEstimate();
-
-    linesListEl.innerHTML = "";
-    if (est.lines.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "text-xs text-slate-300 italic";
-      empty.textContent = "Hãy chọn ít nhất 1 sản phẩm FastCA hoặc xCyber ở cột bên trái.";
-      linesListEl.appendChild(empty);
-    } else {
-      est.lines.forEach((line) => {
-        const row = document.createElement("div");
-        row.className = "flex items-start justify-between gap-4";
-        const lbl = document.createElement("span");
-        lbl.className = "text-slate-200";
-        lbl.textContent = line.label;
-        const pr = document.createElement("span");
-        pr.className = "font-numeric shrink-0 font-semibold text-white";
-        pr.textContent = formatVnd(line.price);
-        row.appendChild(lbl);
-        row.appendChild(pr);
-        linesListEl.appendChild(row);
-      });
-    }
-
-    if (subtotalEl) subtotalEl.textContent = formatVnd(est.subtotal);
-    if (discountRowEl) {
-      discountRowEl.classList.toggle("hidden", !est.hasCombo);
-      discountRowEl.classList.toggle("flex", est.hasCombo);
-    }
-    if (discountAmountEl) discountAmountEl.textContent = `-${formatVnd(est.discount)}`;
-    if (discountTipEl) discountTipEl.classList.toggle("hidden", est.hasCombo);
-    if (totalEl) totalEl.textContent = formatVnd(est.total);
-  }
-
-  targetBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.target = btn.dataset.estTarget;
-      if (state.target === "hkd" && addonPos) {
-        state.pos = true;
-        addonPos.checked = true;
-      }
-      render();
-    });
-  });
-
-  statusBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.status = btn.dataset.estStatus;
-      render();
-    });
-  });
-
-  cksBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.cks = btn.dataset.estCks;
-      render();
-    });
-  });
-
-  yearBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.year = Number(btn.dataset.estYear);
-      render();
-    });
-  });
-
-  invBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.inv = Number(btn.dataset.estInv);
-      render();
-    });
-  });
-
-  if (addonPos) addonPos.addEventListener("change", () => { state.pos = addonPos.checked; render(); });
-  if (addonCare) addonCare.addEventListener("change", () => { state.care = addonCare.checked; render(); });
-  if (addonBillStore) addonBillStore.addEventListener("change", () => { state.billstore = addonBillStore.checked; render(); });
-  if (addonContract) addonContract.addEventListener("change", () => { state.contract = addonContract.checked; render(); });
-
-  function getComboLabel(est) {
-    const parts = [];
-    if (state.cks !== "none") {
-      parts.push(`FastCA ${state.cks === "usb" ? "USB" : "Remote"} ${state.year}N (${state.status === "new" ? "Mới" : "Gia hạn"})`);
-    }
-    if (state.inv > 0) parts.push(`xCyber Bill ${vndFormatter.format(state.inv)} HĐ`);
-    if (state.pos) parts.push("POS-1.000");
-    if (state.care) parts.push("xCyber Care");
-    if (state.billstore) parts.push("BillStore");
-    if (state.contract) parts.push("Contract 100");
-    return `Combo tự chọn: ${parts.join(" + ")} (${formatVnd(est.total)})`;
-  }
-
-  addCartBtn.addEventListener("click", () => {
-    const est = computeEstimate();
-    if (est.total <= 0) return;
-    const id = `est-${state.target}-${state.status}-${state.cks}-${state.year}-${state.inv}-${state.pos}-${state.care}-${state.billstore}-${state.contract}`;
-    cartApi.addItem(
-      {
-        id,
-        category: "combo",
-        name: getComboLabel(est),
-        price: est.total,
-      },
-      true
-    );
-  });
-
-  prefillFormBtn.addEventListener("click", () => {
-    const est = computeEstimate();
-    if (est.total <= 0) return;
-    const noteLines = [
-      `Dự toán Combo (${state.target === "hkd" ? "Hộ kinh doanh" : "Doanh nghiệp"}):`,
-      ...est.lines.map((l) => `- ${l.label}: ${formatVnd(l.price)}`),
-      est.hasCombo ? `- Chiết khấu Combo (-12%): -${formatVnd(est.discount)}` : "",
-      `- Tổng dự kiến: ${formatVnd(est.total)}`,
-    ].filter(Boolean);
-
-    quoteApi.prefillPackage(getComboLabel(est), noteLines.join("\n"));
-  });
-
-  render();
-}
-
-/* ==========================================================================
-   9. Pricing Card "Chọn gửi form báo giá" Auto-Prefill
-   ========================================================================== */
-function initPackageSelectionButtons(quoteApi) {
-  document.querySelectorAll("[data-select-package]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const name = btn.getAttribute("data-select-package") || "";
-      const price = btn.getAttribute("data-package-price") || "";
-      quoteApi.prefillPackage(price ? `${name} — ${price}` : name);
-    });
-  });
-}
-
-/* ==========================================================================
-   10. Accessible FAQ Accordion
-   ========================================================================== */
-function initFaqAccordion() {
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    const trigger = item.querySelector(".faq-trigger");
-    if (!trigger) return;
-    trigger.addEventListener("click", () => {
-      const next = item.getAttribute("data-open") !== "true";
-      item.setAttribute("data-open", String(next));
-      trigger.setAttribute("aria-expanded", String(next));
-    });
-  });
-}
-
-/* ==========================================================================
-   11. On-Page Smart Quote Form (Web3Forms fetch() + Dynamic mailto:)
-   ========================================================================== */
-function initQuoteForm() {
-  const form = document.getElementById("quote-form");
-  const nameInput = document.getElementById("customer-name");
-  const phoneInput = document.getElementById("customer-phone");
-  const emailInput = document.getElementById("customer-email");
-  const companyInput = document.getElementById("customer-company");
-  const packageInput = document.getElementById("customer-package");
-  const noteInput = document.getElementById("customer-note");
-  const botcheckInput = document.getElementById("botcheck");
-
-  const errorName = document.getElementById("error-name");
-  const errorPhone = document.getElementById("error-phone");
-  const errorEmail = document.getElementById("error-email");
-  const feedbackEl = document.getElementById("form-feedback");
-  const submitBtn = document.getElementById("quote-submit-btn");
-  const submitLabel = document.getElementById("quote-submit-label");
-  const mailtoBtn = document.getElementById("mailto-direct-btn");
-
-  if (!form || !nameInput || !phoneInput || !packageInput || !mailtoBtn) {
-    return { prefillPackage: () => {} };
-  }
-
-  function getFormData() {
-    return {
-      name: nameInput.value.trim(),
-      phone: normalizeVietnamPhone(phoneInput.value),
-      phoneRaw: phoneInput.value.trim(),
-      email: emailInput ? emailInput.value.trim() : "",
-      company: companyInput ? companyInput.value.trim() : "",
-      selectedPackage: packageInput.value.trim(),
-      note: noteInput ? noteInput.value.trim() : "",
-    };
-  }
-
-  function buildMailtoHref() {
-    const data = getFormData();
-    const subjectParts = ["Yêu cầu báo giá FastCA & xCyber — SignTax"];
-    if (data.selectedPackage) subjectParts.push(data.selectedPackage.slice(0, 72));
-
-    const bodyLines = [
-      "Kính gửi SignTax,",
-      "",
-      "Tôi cần nhận báo giá Chữ ký số FastCA / sản phẩm xCyber.vn với thông tin sau:",
-      `- Họ và tên: ${data.name || "(Chưa nhập)"}`,
-      `- Số điện thoại: ${data.phoneRaw || "(Chưa nhập)"}`,
-      `- Email: ${data.email || "(Chưa nhập)"}`,
-      `- MST / Doanh nghiệp: ${data.company || "(Chưa nhập)"}`,
-      `- Gói dịch vụ quan tâm: ${data.selectedPackage || "Tư vấn gói phù hợp"}`,
-      `- Ghi chú: ${data.note || "Không có"}`,
-      "",
-      "Trân trọng cảm ơn!",
-    ];
-
-    return `mailto:${SIGNTAX_CONFIG.email}?subject=${encodeURIComponent(subjectParts.join(" — "))}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-  }
-
-  function syncMailtoLink() {
-    mailtoBtn.setAttribute("href", buildMailtoHref());
   }
 
   function setFieldError(inputEl, errorEl, message) {
@@ -1132,13 +820,7 @@ function initQuoteForm() {
     }
   }
 
-  function clearFeedback() {
-    if (!feedbackEl) return;
-    feedbackEl.classList.add("hidden");
-    feedbackEl.textContent = "";
-  }
-
-  function showFeedback(variant, title, message, includeMailtoAction = false) {
+  function showFeedback(variant, title, message, includeActions = false) {
     if (!feedbackEl) return;
     feedbackEl.classList.remove(
       "hidden",
@@ -1162,18 +844,19 @@ function initQuoteForm() {
     }
 
     feedbackEl.innerHTML = "";
-    const titleEl = document.createElement("p");
-    titleEl.className = "font-semibold";
-    titleEl.textContent = title;
-    const msgEl = document.createElement("p");
-    msgEl.className = "mt-1 leading-relaxed";
-    msgEl.textContent = message;
-    feedbackEl.appendChild(titleEl);
-    feedbackEl.appendChild(msgEl);
+    const p1 = document.createElement("p");
+    p1.className = "font-semibold";
+    p1.textContent = title;
+    const p2 = document.createElement("p");
+    p2.className = "mt-1 leading-relaxed";
+    p2.textContent = message;
+    feedbackEl.appendChild(p1);
+    feedbackEl.appendChild(p2);
 
-    if (includeMailtoAction) {
+    if (includeActions) {
       const actionsRow = document.createElement("div");
-      actionsRow.className = "mt-3 flex flex-wrap gap-3";
+      actionsRow.className = "mt-3 flex flex-wrap gap-2.5";
+
       const mailLink = document.createElement("a");
       mailLink.href = buildMailtoHref();
       mailLink.className =
@@ -1181,12 +864,15 @@ function initQuoteForm() {
       mailLink.textContent = "Mở ứng dụng Mail gửi ngay";
       actionsRow.appendChild(mailLink);
 
-      const phoneLink = document.createElement("a");
-      phoneLink.href = `tel:${SIGNTAX_CONFIG.hotline}`;
-      phoneLink.className =
+      const zaloLink = document.createElement("a");
+      zaloLink.href = SIGNTAX_CONFIG.zaloUrl;
+      zaloLink.target = "_blank";
+      zaloLink.rel = "noopener noreferrer";
+      zaloLink.className =
         "inline-flex min-h-[40px] items-center rounded-lg border border-current/25 bg-white px-4 py-2 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50";
-      phoneLink.textContent = `Gọi Hotline ${SIGNTAX_CONFIG.hotlineDisplay}`;
-      actionsRow.appendChild(phoneLink);
+      zaloLink.textContent = "Gửi qua Zalo SignTax";
+      actionsRow.appendChild(zaloLink);
+
       feedbackEl.appendChild(actionsRow);
     }
   }
@@ -1223,137 +909,147 @@ function initQuoteForm() {
     return valid;
   }
 
-  [nameInput, phoneInput, emailInput, companyInput, packageInput, noteInput].forEach((field) => {
+  [nameInput, phoneInput, emailInput, mstInput, companyInput, noteInput].forEach((field) => {
     if (!field) return;
     field.addEventListener("input", () => {
-      syncMailtoLink();
-      if (field === nameInput) setFieldError(nameInput, errorName, "");
-      if (field === phoneInput) setFieldError(phoneInput, errorPhone, "");
-      if (field === emailInput) setFieldError(emailInput, errorEmail, "");
+      syncMailto();
+      if (field === nameInput && nameInput.value.trim().length >= 2) setFieldError(nameInput, errorName, "");
+      if (field === phoneInput && isValidVietnamPhone(phoneInput.value)) setFieldError(phoneInput, errorPhone, "");
+      if (field === emailInput && isValidEmail(emailInput.value)) setFieldError(emailInput, errorEmail, "");
     });
   });
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    clearFeedback();
-    if (botcheckInput && botcheckInput.checked) return;
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (botcheckInput && botcheckInput.checked) return;
+      if (!validateForm()) return;
 
-    if (!validateForm()) {
-      const firstInvalid = form.querySelector('[aria-invalid="true"]');
-      if (firstInvalid) firstInvalid.focus();
-      return;
-    }
+      const data = getFormData();
+      const summary = computeSummary();
+      const refCode = `ST-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      syncMailto();
 
-    const data = getFormData();
-    syncMailtoLink();
+      const hasKey =
+        SIGNTAX_CONFIG.web3formsAccessKey &&
+        SIGNTAX_CONFIG.web3formsAccessKey !== "YOUR_ACCESS_KEY";
 
-    const hasConfiguredKey =
-      SIGNTAX_CONFIG.web3formsAccessKey &&
-      SIGNTAX_CONFIG.web3formsAccessKey !== "YOUR_ACCESS_KEY";
-
-    if (!hasConfiguredKey) {
-      showFeedback(
-        "info",
-        "Thông tin báo giá đã sẵn sàng gửi đến SignTax.",
-        `Gắn mã Access Key Web3Forms trong app.js để gửi thẳng về ${SIGNTAX_CONFIG.email}, hoặc bấm nút bên dưới để mở ứng dụng Mail gửi ngay.`,
-        true
-      );
-      return;
-    }
-
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = "Đang gửi yêu cầu...";
-
-    try {
-      const response = await fetch(SIGNTAX_CONFIG.web3formsEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: SIGNTAX_CONFIG.web3formsAccessKey,
-          subject: `[SignTax] Báo giá FastCA/xCyber từ ${data.name} (${data.phone})`,
-          from_name: `${SIGNTAX_CONFIG.brandName} Website`,
-          replyto: data.email || SIGNTAX_CONFIG.email,
-          "Họ và tên": data.name,
-          "Số điện thoại": data.phone,
-          Email: data.email || "Không cung cấp",
-          "MST / Doanh nghiệp": data.company || "Không cung cấp",
-          "Gói dịch vụ quan tâm": data.selectedPackage || "Tư vấn gói phù hợp",
-          "Ghi chú": data.note || "Không có",
-          botcheck: false,
-        }),
-      });
-      const result = await response.json();
-      if (response.ok && result.success) {
+      if (!hasKey) {
         showFeedback(
-          "success",
-          "Đã gửi yêu cầu báo giá thành công!",
-          `Cảm ơn ${data.name}. Chuyên viên SignTax sẽ liên hệ số ${data.phone} và gửi báo giá FastCA & xCyber trong 10 phút làm việc.`
+          "info",
+          `Đã lập phiếu báo phí mã ${refCode}${items.length > 0 ? ` (${formatVnd(summary.total)})` : ""}`,
+          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm nút gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn VAT trong 10 phút.`,
+          true
         );
-        form.reset();
-        syncMailtoLink();
-      } else {
-        throw new Error(result.message || "Không thể gửi yêu cầu.");
+        return;
       }
-    } catch (_error) {
-      showFeedback(
-        "error",
-        "Chưa thể gửi trực tiếp do sự cố kết nối.",
-        `Bạn vui lòng mở ứng dụng Mail gửi trực tiếp đến ${SIGNTAX_CONFIG.email} hoặc gọi Hotline ${SIGNTAX_CONFIG.hotlineDisplay}.`,
-        true
-      );
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = "Gửi yêu cầu báo giá";
-    }
-  });
 
-  function prefillPackage(packageText, noteText = "") {
-    if (packageText) {
-      packageInput.value = packageText;
-      packageInput.classList.remove("is-highlighted");
-      void packageInput.offsetWidth;
-      packageInput.classList.add("is-highlighted");
-    }
-    if (noteText && noteInput) {
-      noteInput.value = noteText;
-    }
-    syncMailtoLink();
-    clearFeedback();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Đang gửi yêu cầu báo phí...";
 
-    const quoteSection = document.getElementById("bao-gia");
-    if (quoteSection) quoteSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        const res = await fetch(SIGNTAX_CONFIG.web3formsEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: SIGNTAX_CONFIG.web3formsAccessKey,
+            subject: `[SignTax] Yêu cầu báo phí ${refCode} từ ${data.name} (${data.phone})`,
+            from_name: `${SIGNTAX_CONFIG.brandName} Website`,
+            replyto: data.email || SIGNTAX_CONFIG.email,
+            "Mã tham chiếu": refCode,
+            "Họ và tên": data.name,
+            "Số điện thoại": data.phone,
+            Email: data.email || "Không cung cấp",
+            "Mã số thuế": data.mst || "Chưa cung cấp",
+            "Tên đơn vị": data.company || "Chưa cung cấp",
+            "Chi tiết báo phí": buildPlainText(refCode),
+            botcheck: false,
+          }),
+        });
 
-    window.setTimeout(() => {
-      if (!nameInput.value.trim()) nameInput.focus({ preventScroll: true });
-      else if (!phoneInput.value.trim()) phoneInput.focus({ preventScroll: true });
-    }, 450);
+        const result = await res.json();
+        if (res.ok && result.success) {
+          showFeedback(
+            "success",
+            `Đã tiếp nhận yêu cầu báo phí! Mã: ${refCode}`,
+            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn VAT và tiến hành đăng ký dịch vụ ngay.`
+          );
+          form.reset();
+          items = [];
+          saveItems();
+          render();
+        } else {
+          throw new Error(result.message || "Lỗi kết nối máy chủ gửi email.");
+        }
+      } catch (_err) {
+        showFeedback(
+          "error",
+          "Chưa thể gửi trực tiếp do gián đoạn mạng",
+          `Bạn vui lòng bấm gửi qua ứng dụng Mail tới ${SIGNTAX_CONFIG.email} hoặc nhắn Zalo ${SIGNTAX_CONFIG.hotlineDisplay} để được hỗ trợ ngay.`,
+          true
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = "Nhận báo giá chính thức";
+      }
+    });
   }
 
-  syncMailtoLink();
-  return { prefillPackage };
+  render();
+  return { addItem };
+}
+
+function initCatalogPickButtons(quoteHubApi) {
+  document.querySelectorAll("[data-pick-item]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      quoteHubApi.addItem(
+        {
+          id: btn.getAttribute("data-item-id"),
+          category: btn.getAttribute("data-item-category") || "combo",
+          name: btn.getAttribute("data-item-name") || "Gói dịch vụ SignTax",
+          price: Number(btn.getAttribute("data-item-price") || 0),
+        },
+        true
+      );
+    });
+  });
 }
 
 /* ==========================================================================
-   12. Lightweight IntersectionObserver Scroll Reveal
+   7. Accessible FAQ Accordion
+   ========================================================================== */
+function initFaqAccordion() {
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const next = item.getAttribute("data-open") !== "true";
+      item.setAttribute("data-open", String(next));
+      trigger.setAttribute("aria-expanded", String(next));
+    });
+  });
+}
+
+/* ==========================================================================
+   8. Scroll Reveal (IntersectionObserver, compositor-only)
    ========================================================================== */
 function initScrollReveal() {
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = Array.from(document.querySelectorAll(".reveal-on-scroll"));
-
   if (prefersReduced || !("IntersectionObserver" in window) || targets.length === 0) return;
 
   document.documentElement.classList.add("js-enabled");
+
   const observer = new IntersectionObserver(
-    (entries, obs) => {
+    (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
   );
 
   targets.forEach((el) => observer.observe(el));

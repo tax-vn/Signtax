@@ -262,7 +262,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Clean print / Save as PDF layout for Quotation Drawer */
+/* Clean print / Save as PDF layout for Unified Fee Quotation Card */
 @media print {
   .no-print {
     display: none !important;
@@ -271,11 +271,12 @@
     background: #ffffff !important;
     color: #0f172a !important;
   }
-  #cart-drawer {
-    position: static !important;
-    transform: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
+  #bao-gia {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  #quote-fee-card {
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
   }
 }
