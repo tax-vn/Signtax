@@ -9,7 +9,7 @@ const SIGNTAX_CONFIG = {
   brandName: "SignTax",
   email: "info@SignTax.com.vn",
   hotline: "0787778066",
-  hotlineDisplay: "0787 778 066",
+  hotlineDisplay: "078 7778 066",
   zaloUrl: "https://zalo.me/0938188682",
   web3formsEndpoint: "https://api.web3forms.com/submit",
   // Bước cấu hình: Truy cập https://web3forms.com, nhập info@SignTax.com.vn để nhận Access Key miễn phí và dán vào đây
@@ -843,7 +843,7 @@ function initUnifiedQuoteHub(toastApi) {
         showFeedback(
           "info",
           `Đã lập phiếu báo phí mã ${refCode}${items.length > 0 ? ` (${formatVnd(summary.total)})` : ""}`,
-          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn điện tử bán hàng trong 10 phút.`,
+          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn điện tử trong 10 phút.`,
           true
         );
         return;
@@ -877,7 +877,7 @@ function initUnifiedQuoteHub(toastApi) {
           showFeedback(
             "success",
             `Đã tiếp nhận yêu cầu báo phí! Mã: ${refCode}`,
-            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn điện tử bán hàng hợp lệ (không VAT) và tiến hành đăng ký dịch vụ ngay.`
+            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn điện tử đầy đủ và tiến hành đăng ký dịch vụ ngay.`
           );
           form.reset();
           items = [];
