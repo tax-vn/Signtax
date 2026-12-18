@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SignTax — FastCA & Hệ sinh thái xCyber.vn Design Tokens & Base Styles
+   Navy (#0F2A5F) + Tech Blue (#2563EB) | Mobile-First | Core Web Vitals
+   ========================================================================== */
+
+:root {
+  --st-navy: #0f2a5f;
+  --st-navy-dark: #0a1d44;
+  --st-blue: #2563eb;
+  --st-blue-hover: #1d4ed8;
+  --st-emerald: #059669;
+  --st-ink: #0f172a;
+  --st-body: #334155;
+  --st-muted: #475569;
+  --st-surface: #ffffff;
+  --st-surface-alt: #f8fafc;
+  --st-border: #e2e8f0;
+  --st-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    color: var(--st-body);
+    background-color: var(--st-surface);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* Offset anchor scroll for sticky header */
+  section[id],
+  div[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--st-ink);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--st-blue);
+    outline-offset: 2px;
+  }
+}
+
+.font-numeric {
+  font-family: "JetBrains Mono", "Be Vietnam Pro", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Header scrolled elevation */
+.site-header {
+  transition: box-shadow 180ms var(--st-ease), background-color 180ms var(--st-ease);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 4px 20px -4px rgba(15, 42, 95, 0.08);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+/* Clean editorial nav underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--st-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--st-ease);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Slide-Out Drawers (Mobile Menu + Quote Cart Drawer) */
+.drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--st-ease);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  transform: translateX(100%);
+  transition: transform 240ms var(--st-ease);
+  will-change: transform;
+}
+
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Pricing & Tab Panels */
+.tab-panel[hidden] {
+  display: none;
+}
+
+.pricing-card {
+  transition: transform 180ms var(--st-ease), border-color 180ms var(--st-ease), box-shadow 180ms var(--st-ease);
+}
+
+.pricing-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Accordion smooth height using grid-template-rows */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--st-ease);
+}
+
+.faq-item[data-open="true"] .faq-content {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 200ms var(--st-ease);
+}
+
+.faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Scroll Reveal (compositor-only transform + opacity) */
+.js-enabled .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--st-ease), transform 420ms var(--st-ease);
+}
+
+.js-enabled .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast Notification */
+.site-toast {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 200ms var(--st-ease), transform 200ms var(--st-ease);
+}
+
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Subtle pulse ring strictly for Desktop Floating Phone Call CTA */
+@keyframes phone-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.floating-phone-pulse {
+  position: relative;
+}
+
+.floating-phone-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--st-blue);
+  animation: phone-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Quote form highlight flash when auto-filled */
+@keyframes field-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.16);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.is-highlighted {
+  border-color: var(--st-blue) !important;
+  animation: field-flash 900ms var(--st-ease);
+}
+
+/* Image fallback container */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f2a5f 0%, #1e3a8a 60%, #2563eb 100%);
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mobile-sticky-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean print / Save as PDF layout for Quotation Drawer */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #cart-drawer {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-enabled .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .floating-phone-pulse::before {
+    display: none;
+  }
+}

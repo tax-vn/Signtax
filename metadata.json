@@ -1,0 +1,8 @@
+{
+  "name": "SignTax – Chữ Ký Số & Hóa Đơn Điện Tử",
+  "description": "Website cung cấp Chữ Ký Số (USB Token, Remote Signing) và Hóa Đơn Điện Tử chuẩn Tổng cục Thuế tại SignTax. Cấp nhanh trong ngày, dự toán Combo ưu đãi, gửi báo giá trực tuyến.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

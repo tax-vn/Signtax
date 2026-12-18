@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Chặn các đường dẫn tạm hoặc không cần lập chỉ mục
+Disallow: /api/
+Disallow: /*?*utm_
+
+# Khai báo Sitemap chính thức của SignTax
+Sitemap: https://SignTax.com.vn/sitemap.xml
