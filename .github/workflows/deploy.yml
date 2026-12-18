@@ -30,7 +30,9 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build static site
-        run: npm run build
+        run: |
+          rm -rf public/assets/aistudio
+          npm run build
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
