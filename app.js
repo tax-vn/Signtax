@@ -1,7 +1,8 @@
 /**
- * SignTax — FastCA & Hệ sinh thái xCyber.vn Controller (Vanilla ES6+, zero deps)
- * Unified single fee-quotation hub (#bao-gia), 5-tab catalog with FastCA filters,
- * accessible FAQ accordion, mobile drawer, Web3Forms + mailto: + Zalo copy + PDF print.
+ * SignTax — FastCA.vn-Inspired Interactive Controller (Vanilla ES6+, zero deps)
+ * Features: 5-Tab FastCA (Business, Personal, Combo) + xCyber.vn Catalog,
+ * Business/Personal New vs Renewal filters, Unified Single Fee Hub (#bao-gia),
+ * Web3Forms + mailto: + Copy Zalo + A4 PDF Print, FAQ Accordion & Mobile Drawer.
  */
 
 const SIGNTAX_CONFIG = {
@@ -13,184 +14,49 @@ const SIGNTAX_CONFIG = {
   web3formsEndpoint: "https://api.web3forms.com/submit",
   // Bước cấu hình: Truy cập https://web3forms.com, nhập info@SignTax.com.vn để nhận Access Key miễn phí và dán vào đây
   web3formsAccessKey: "YOUR_ACCESS_KEY",
-  storageKey: "signtax_fee_quote_v2",
+  storageKey: "signtax_fee_quote_v3",
 };
 
 const QUICK_CATALOG_ITEMS = {
-  "combo-startup": {
-    id: "combo-startup",
-    category: "combo",
-    name: "Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)",
-    price: 1290000,
-  },
-  "combo-standard": {
-    id: "combo-standard",
-    category: "combo",
-    name: "Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)",
-    price: 2490000,
-  },
-  "combo-digital": {
-    id: "combo-digital",
-    category: "combo",
-    name: "Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)",
-    price: 2290000,
-  },
-  "combo-hkd": {
-    id: "combo-hkd",
-    category: "combo",
-    name: "Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)",
-    price: 1190000,
-  },
-  "fastca-usb-new-1": {
-    id: "fastca-usb-new-1",
-    category: "cks",
-    name: "FastCA USB Token 1 Năm (Mua mới)",
-    price: 1190000,
-  },
-  "fastca-usb-new-2": {
-    id: "fastca-usb-new-2",
-    category: "cks",
-    name: "FastCA USB Token 2 Năm (Mua mới)",
-    price: 1790000,
-  },
-  "fastca-usb-new-3": {
-    id: "fastca-usb-new-3",
-    category: "cks",
-    name: "FastCA USB Token 3 Năm (Mua mới)",
-    price: 2190000,
-  },
-  "fastca-rs-new-1": {
-    id: "fastca-rs-new-1",
-    category: "cks",
-    name: "FastCA Remote Signing 1 Năm (Mua mới)",
-    price: 890000,
-  },
-  "fastca-rs-new-2": {
-    id: "fastca-rs-new-2",
-    category: "cks",
-    name: "FastCA Remote Signing 2 Năm (Mua mới)",
-    price: 1350000,
-  },
-  "fastca-rs-new-3": {
-    id: "fastca-rs-new-3",
-    category: "cks",
-    name: "FastCA Remote Signing 3 Năm (Mua mới)",
-    price: 1690000,
-  },
-  "fastca-usb-renew-1": {
-    id: "fastca-usb-renew-1",
-    category: "cks",
-    name: "Gia hạn FastCA USB Token 1 Năm",
-    price: 950000,
-  },
-  "fastca-usb-renew-2": {
-    id: "fastca-usb-renew-2",
-    category: "cks",
-    name: "Gia hạn FastCA USB Token 2 Năm",
-    price: 1150000,
-  },
-  "fastca-usb-renew-3": {
-    id: "fastca-usb-renew-3",
-    category: "cks",
-    name: "Gia hạn FastCA USB Token 3 Năm",
-    price: 1290000,
-  },
-  "fastca-rs-renew-1": {
-    id: "fastca-rs-renew-1",
-    category: "cks",
-    name: "Gia hạn FastCA Remote Signing 1 Năm",
-    price: 750000,
-  },
-  "fastca-rs-renew-2": {
-    id: "fastca-rs-renew-2",
-    category: "cks",
-    name: "Gia hạn FastCA Remote Signing 2 Năm",
-    price: 1150000,
-  },
-  "fastca-rs-renew-3": {
-    id: "fastca-rs-renew-3",
-    category: "cks",
-    name: "Gia hạn FastCA Remote Signing 3 Năm",
-    price: 1450000,
-  },
-  "xcyber-bill-300": {
-    id: "xcyber-bill-300",
-    category: "invoice",
-    name: "xCyber Bill – Gói 300 Hóa đơn điện tử",
-    price: 360000,
-  },
-  "xcyber-bill-500": {
-    id: "xcyber-bill-500",
-    category: "invoice",
-    name: "xCyber Bill – Gói 500 Hóa đơn điện tử",
-    price: 540000,
-  },
-  "xcyber-bill-1000": {
-    id: "xcyber-bill-1000",
-    category: "invoice",
-    name: "xCyber Bill – Gói 1.000 Hóa đơn điện tử",
-    price: 850000,
-  },
-  "xcyber-bill-3000": {
-    id: "xcyber-bill-3000",
-    category: "invoice",
-    name: "xCyber Bill – Gói 3.000 Hóa đơn điện tử",
-    price: 1950000,
-  },
-  "xcyber-bill-5000": {
-    id: "xcyber-bill-5000",
-    category: "invoice",
-    name: "xCyber Bill – Gói 5.000 Hóa đơn điện tử",
-    price: 2750000,
-  },
-  "xcyber-pos-500": {
-    id: "xcyber-pos-500",
-    category: "pos",
-    name: "xCyber Bill POS-500 HĐ Máy tính tiền",
-    price: 320000,
-  },
-  "xcyber-pos-1000": {
-    id: "xcyber-pos-1000",
-    category: "pos",
-    name: "xCyber Bill POS-1.000 HĐ Máy tính tiền",
-    price: 550000,
-  },
-  "xcyber-pos-3000": {
-    id: "xcyber-pos-3000",
-    category: "pos",
-    name: "xCyber Bill POS-3.000 HĐ Máy tính tiền",
-    price: 1190000,
-  },
-  "xcyber-pos-10000": {
-    id: "xcyber-pos-10000",
-    category: "pos",
-    name: "xCyber Bill POS-10.000 HĐ Máy tính tiền",
-    price: 2690000,
-  },
-  "xcyber-care-1y": {
-    id: "xcyber-care-1y",
-    category: "addon",
-    name: "xCyber Care – BHXH điện tử (1 năm, <20 lao động)",
-    price: 200000,
-  },
-  "xcyber-billstore-1y": {
-    id: "xcyber-billstore-1y",
-    category: "addon",
-    name: "xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)",
-    price: 490000,
-  },
-  "xcyber-contract-100": {
-    id: "xcyber-contract-100",
-    category: "addon",
-    name: "xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)",
-    price: 650000,
-  },
-  "xcyber-books-1y": {
-    id: "xcyber-books-1y",
-    category: "addon",
-    name: "xCyber Books – Phần mềm kế toán trực tuyến (1 năm)",
-    price: 1450000,
-  },
+  // FastCA Doanh nghiệp — Cấp mới
+  "fastca-usb-new-1": { id: "fastca-usb-new-1", category: "cks", name: "FastCA Doanh nghiệp USB Token 1 Năm (Cấp mới)", price: 1190000 },
+  "fastca-usb-new-2": { id: "fastca-usb-new-2", category: "cks", name: "FastCA Doanh nghiệp USB Token 2 Năm (Cấp mới)", price: 1790000 },
+  "fastca-usb-new-3": { id: "fastca-usb-new-3", category: "cks", name: "FastCA Doanh nghiệp USB Token 3 Năm (Cấp mới)", price: 2190000 },
+  "fastca-rs-new-1": { id: "fastca-rs-new-1", category: "cks", name: "FastCA Remote Signing 1 Năm (Cấp mới)", price: 890000 },
+  "fastca-rs-new-2": { id: "fastca-rs-new-2", category: "cks", name: "FastCA Remote Signing 2 Năm (Cấp mới)", price: 1350000 },
+  "fastca-rs-new-3": { id: "fastca-rs-new-3", category: "cks", name: "FastCA Remote Signing 3 Năm (Cấp mới)", price: 1690000 },
+  // FastCA Doanh nghiệp — Gia hạn
+  "fastca-usb-renew-1": { id: "fastca-usb-renew-1", category: "cks", name: "Gia hạn FastCA USB Token 1 Năm", price: 950000 },
+  "fastca-usb-renew-2": { id: "fastca-usb-renew-2", category: "cks", name: "Gia hạn FastCA USB Token 2 Năm", price: 1150000 },
+  "fastca-usb-renew-3": { id: "fastca-usb-renew-3", category: "cks", name: "Gia hạn FastCA USB Token 3 Năm", price: 1290000 },
+  "fastca-rs-renew-1": { id: "fastca-rs-renew-1", category: "cks", name: "Gia hạn FastCA Remote Signing 1 Năm", price: 750000 },
+  "fastca-rs-renew-2": { id: "fastca-rs-renew-2", category: "cks", name: "Gia hạn FastCA Remote Signing 2 Năm", price: 1150000 },
+  "fastca-rs-renew-3": { id: "fastca-rs-renew-3", category: "cks", name: "Gia hạn FastCA Remote Signing 3 Năm", price: 1450000 },
+  // FastCA Cá nhân & Cá nhân trong Tổ chức
+  "fastca-ind-new-1": { id: "fastca-ind-new-1", category: "cks", name: "FastCA Cá nhân USB Token 1 Năm (Cấp mới)", price: 650000 },
+  "fastca-ind-new-3": { id: "fastca-ind-new-3", category: "cks", name: "FastCA Cá nhân USB Token 3 Năm (Cấp mới)", price: 1250000 },
+  "fastca-ind-renew-1": { id: "fastca-ind-renew-1", category: "cks", name: "Gia hạn FastCA Cá nhân 1 Năm", price: 540000 },
+  "fastca-ind-org-3": { id: "fastca-ind-org-3", category: "cks", name: "FastCA Cá nhân trong Tổ chức 3 Năm (Cấp mới)", price: 1390000 },
+  // Combo FastCA + xCyber
+  "combo-startup": { id: "combo-startup", category: "combo", name: "Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)", price: 1290000 },
+  "combo-standard": { id: "combo-standard", category: "combo", name: "Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)", price: 2490000 },
+  "combo-digital": { id: "combo-digital", category: "combo", name: "Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)", price: 2290000 },
+  "combo-hkd": { id: "combo-hkd", category: "combo", name: "Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)", price: 1190000 },
+  // xCyber Bill & POS
+  "xcyber-bill-300": { id: "xcyber-bill-300", category: "invoice", name: "xCyber Bill – Gói 300 Hóa đơn điện tử", price: 360000 },
+  "xcyber-bill-500": { id: "xcyber-bill-500", category: "invoice", name: "xCyber Bill – Gói 500 Hóa đơn điện tử", price: 540000 },
+  "xcyber-bill-1000": { id: "xcyber-bill-1000", category: "invoice", name: "xCyber Bill – Gói 1.000 Hóa đơn điện tử", price: 850000 },
+  "xcyber-bill-3000": { id: "xcyber-bill-3000", category: "invoice", name: "xCyber Bill – Gói 3.000 Hóa đơn điện tử", price: 1950000 },
+  "xcyber-bill-5000": { id: "xcyber-bill-5000", category: "invoice", name: "xCyber Bill – Gói 5.000 Hóa đơn điện tử", price: 2750000 },
+  "xcyber-pos-500": { id: "xcyber-pos-500", category: "pos", name: "xCyber Bill POS-500 HĐ Máy tính tiền", price: 320000 },
+  "xcyber-pos-1000": { id: "xcyber-pos-1000", category: "pos", name: "xCyber Bill POS-1.000 HĐ Máy tính tiền", price: 550000 },
+  "xcyber-pos-3000": { id: "xcyber-pos-3000", category: "pos", name: "xCyber Bill POS-3.000 HĐ Máy tính tiền", price: 1190000 },
+  "xcyber-pos-10000": { id: "xcyber-pos-10000", category: "pos", name: "xCyber Bill POS-10.000 HĐ Máy tính tiền", price: 2690000 },
+  // Hệ sinh thái xCyber.vn
+  "xcyber-care-1y": { id: "xcyber-care-1y", category: "addon", name: "xCyber Care – BHXH điện tử (1 năm, <20 lao động)", price: 200000 },
+  "xcyber-billstore-1y": { id: "xcyber-billstore-1y", category: "addon", name: "xCyber BillStore – Quản lý hóa đơn đầu vào (1 năm)", price: 490000 },
+  "xcyber-contract-100": { id: "xcyber-contract-100", category: "addon", name: "xCyber Contract – Gói 100 Hợp đồng điện tử (xCont-100)", price: 650000 },
+  "xcyber-books-1y": { id: "xcyber-books-1y", category: "addon", name: "xCyber Books – Phần mềm kế toán trực tuyến (1 năm)", price: 1450000 },
 };
 
 const vndFormatter = new Intl.NumberFormat("vi-VN");
@@ -245,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderScrollAndNav();
   initMobileDrawer();
   const toastApi = initToast();
-  const pricingApi = initPricingTabs();
+  const pricingApi = initPricingCatalog();
   const quoteHubApi = initUnifiedQuoteHub(toastApi);
   initCatalogPickButtons(quoteHubApi);
   initAudienceJumpCards(pricingApi);
@@ -305,7 +171,7 @@ function initHeaderScrollAndNav() {
 
   if (!("IntersectionObserver" in window) || navLinks.length === 0) return;
 
-  const sectionIds = ["chu-ky-so", "so-sanh", "quy-trinh", "hoi-dap", "bao-gia"];
+  const sectionIds = ["san-pham", "chu-ky-so", "quy-trinh", "ho-tro", "hoi-dap"];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   const observer = new IntersectionObserver(
@@ -317,14 +183,14 @@ function initHeaderScrollAndNav() {
           const isMatch = link.getAttribute("href") === activeHref;
           if (isMatch) {
             link.setAttribute("aria-current", "true");
-            link.classList.add("text-[#0F2A5F]");
+            link.classList.add("text-[#0B2249]");
           } else {
             link.removeAttribute("aria-current");
           }
         });
       });
     },
-    { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+    { rootMargin: "-28% 0px -60% 0px", threshold: 0 }
   );
 
   sections.forEach((s) => observer.observe(s));
@@ -375,31 +241,38 @@ function initMobileDrawer() {
 }
 
 /* ==========================================================================
-   5. 5-Tab Product Catalog & FastCA Filters
+   5. FastCA & xCyber.vn 5-Tab Product Catalog + Sub-Filters
    ========================================================================== */
-function initPricingTabs() {
+function initPricingCatalog() {
   const mainTabs = Array.from(document.querySelectorAll("[data-main-tab]"));
   const panels = {
-    combo: document.getElementById("panel-combo"),
     cks: document.getElementById("panel-cks"),
+    personal: document.getElementById("panel-personal"),
+    combo: document.getElementById("panel-combo"),
     hddt: document.getElementById("panel-hddt"),
-    pos: document.getElementById("panel-pos"),
     xcyber: document.getElementById("panel-xcyber"),
   };
 
+  // FastCA Business sub-filters (Cấp mới / Gia hạn × Tất cả / USB / Remote)
   const modeBtns = Array.from(document.querySelectorAll("[data-cks-mode]"));
   const typeBtns = Array.from(document.querySelectorAll("[data-cks-type]"));
   const cksCards = Array.from(document.querySelectorAll("[data-cks-card]"));
 
+  // xCyber Bill vs xCyber Bill POS sub-toggle inside panel-hddt
+  const billSubBtns = Array.from(document.querySelectorAll("[data-bill-sub]"));
+  const billGridEl = document.getElementById("subpanel-bill-standard");
+  const posGridEl = document.getElementById("subpanel-bill-pos");
+
   let currentCksMode = "new";
   let currentCksType = "all";
+  let currentBillSub = "standard";
 
   function activateMainTab(tabKey) {
     if (!panels[tabKey]) return;
     mainTabs.forEach((btn) => {
       const active = btn.dataset.mainTab === tabKey;
       btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("bg-[#0F2A5F]", active);
+      btn.classList.toggle("bg-[#0B2249]", active);
       btn.classList.toggle("text-white", active);
       btn.classList.toggle("border", !active);
       btn.classList.toggle("border-slate-200", !active);
@@ -417,7 +290,7 @@ function initPricingTabs() {
       const active = btn.dataset.cksMode === currentCksMode;
       btn.setAttribute("aria-selected", String(active));
       btn.classList.toggle("bg-white", active);
-      btn.classList.toggle("text-[#0F2A5F]", active);
+      btn.classList.toggle("text-[#0B2249]", active);
       btn.classList.toggle("shadow-sm", active);
       btn.classList.toggle("text-slate-600", !active);
     });
@@ -425,7 +298,7 @@ function initPricingTabs() {
     typeBtns.forEach((btn) => {
       const active = btn.dataset.cksType === currentCksType;
       btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("bg-[#2563EB]", active);
+      btn.classList.toggle("bg-[#D84E0E]", active);
       btn.classList.toggle("text-white", active);
       btn.classList.toggle("border", !active);
       btn.classList.toggle("border-slate-200", !active);
@@ -438,6 +311,20 @@ function initPricingTabs() {
       const matchType = currentCksType === "all" || card.dataset.type === currentCksType;
       card.hidden = !(matchMode && matchType);
     });
+  }
+
+  function applyBillSub(subKey) {
+    currentBillSub = subKey;
+    billSubBtns.forEach((btn) => {
+      const active = btn.dataset.billSub === currentBillSub;
+      btn.setAttribute("aria-selected", String(active));
+      btn.classList.toggle("bg-white", active);
+      btn.classList.toggle("text-[#0B2249]", active);
+      btn.classList.toggle("shadow-sm", active);
+      btn.classList.toggle("text-slate-600", !active);
+    });
+    if (billGridEl) billGridEl.hidden = currentBillSub !== "standard";
+    if (posGridEl) posGridEl.hidden = currentBillSub !== "pos";
   }
 
   mainTabs.forEach((btn) => {
@@ -458,10 +345,19 @@ function initPricingTabs() {
     });
   });
 
+  billSubBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyBillSub(btn.dataset.billSub));
+  });
+
   applyCksFilters();
+  applyBillSub("standard");
 
   return {
     activateMainTab,
+    activateBillSub: (subKey) => {
+      activateMainTab("hddt");
+      applyBillSub(subKey);
+    },
     setCksFilter: (mode, type = "all") => {
       activateMainTab("cks");
       currentCksMode = mode;
@@ -475,12 +371,18 @@ function initAudienceJumpCards(pricingApi) {
   document.querySelectorAll("[data-audience-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-audience-jump");
-      if (target === "combo") {
+      if (target === "business") {
+        pricingApi.setCksFilter("new", "all");
+      } else if (target === "hkd") {
+        pricingApi.activateBillSub("pos");
+      } else if (target === "personal") {
+        pricingApi.activateMainTab("personal");
+      } else if (target === "xcyber") {
+        pricingApi.activateMainTab("xcyber");
+      } else if (target === "combo") {
         pricingApi.activateMainTab("combo");
       } else if (target === "renew") {
         pricingApi.setCksFilter("renew", "all");
-      } else if (target === "pos") {
-        pricingApi.activateMainTab("pos");
       }
       const pricingSection = document.getElementById("chu-ky-so");
       if (pricingSection) pricingSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -492,14 +394,17 @@ function initCrossTabLinks(pricingApi) {
   document.querySelectorAll("[data-activate-tab]").forEach((link) => {
     link.addEventListener("click", () => {
       const tab = link.getAttribute("data-activate-tab");
-      if (tab) pricingApi.activateMainTab(tab);
+      if (tab === "pos") {
+        pricingApi.activateBillSub("pos");
+      } else if (tab) {
+        pricingApi.activateMainTab(tab);
+      }
     });
   });
 }
 
 /* ==========================================================================
    6. Unified Single Fee-Quotation Hub (#bao-gia)
-      (Selected items + Quick Add + Auto Combo Discount + Zalo Copy + PDF + Form)
    ========================================================================== */
 function initUnifiedQuoteHub(toastApi) {
   const sectionEl = document.getElementById("bao-gia");
@@ -649,10 +554,10 @@ function initUnifiedQuoteHub(toastApi) {
 
         const info = document.createElement("div");
         const title = document.createElement("p");
-        title.className = "text-sm font-bold text-[#0F2A5F]";
+        title.className = "text-sm font-bold text-[#0B2249]";
         title.textContent = item.name;
         const unit = document.createElement("p");
-        unit.className = "font-numeric mt-0.5 text-xs font-semibold text-[#2563EB]";
+        unit.className = "font-numeric mt-0.5 text-xs font-semibold text-[#D84E0E]";
         unit.textContent = formatVnd(item.price);
         info.appendChild(title);
         info.appendChild(unit);
@@ -694,7 +599,7 @@ function initUnifiedQuoteHub(toastApi) {
         });
 
         const qtyVal = document.createElement("span");
-        qtyVal.className = "font-numeric w-8 text-center text-xs font-bold text-[#0F2A5F]";
+        qtyVal.className = "font-numeric w-8 text-center text-xs font-bold text-[#0B2249]";
         qtyVal.textContent = String(item.qty);
 
         const incBtn = document.createElement("button");
@@ -713,7 +618,7 @@ function initUnifiedQuoteHub(toastApi) {
         qtyWrap.appendChild(incBtn);
 
         const lineTotal = document.createElement("span");
-        lineTotal.className = "font-numeric text-sm font-bold text-[#0F2A5F]";
+        lineTotal.className = "font-numeric text-sm font-bold text-[#0B2249]";
         lineTotal.textContent = formatVnd(item.price * item.qty);
 
         bottom.appendChild(qtyWrap);
@@ -829,7 +734,7 @@ function initUnifiedQuoteHub(toastApi) {
       "text-emerald-900",
       "border-blue-200",
       "bg-blue-50",
-      "text-[#0F2A5F]",
+      "text-[#0B2249]",
       "border-red-200",
       "bg-red-50",
       "text-red-900"
@@ -840,7 +745,7 @@ function initUnifiedQuoteHub(toastApi) {
     } else if (variant === "error") {
       feedbackEl.classList.add("border-red-200", "bg-red-50", "text-red-900");
     } else {
-      feedbackEl.classList.add("border-blue-200", "bg-blue-50", "text-[#0F2A5F]");
+      feedbackEl.classList.add("border-blue-200", "bg-blue-50", "text-[#0B2249]");
     }
 
     feedbackEl.innerHTML = "";
@@ -860,7 +765,7 @@ function initUnifiedQuoteHub(toastApi) {
       const mailLink = document.createElement("a");
       mailLink.href = buildMailtoHref();
       mailLink.className =
-        "inline-flex min-h-[40px] items-center rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]";
+        "inline-flex min-h-[40px] items-center rounded-lg bg-[#D84E0E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#BE4109]";
       mailLink.textContent = "Mở ứng dụng Mail gửi ngay";
       actionsRow.appendChild(mailLink);
 
@@ -869,7 +774,7 @@ function initUnifiedQuoteHub(toastApi) {
       zaloLink.target = "_blank";
       zaloLink.rel = "noopener noreferrer";
       zaloLink.className =
-        "inline-flex min-h-[40px] items-center rounded-lg border border-current/25 bg-white px-4 py-2 text-xs font-semibold text-[#0F2A5F] hover:bg-slate-50";
+        "inline-flex min-h-[40px] items-center rounded-lg border border-current/25 bg-white px-4 py-2 text-xs font-semibold text-[#0B2249] hover:bg-slate-50";
       zaloLink.textContent = "Gửi qua Zalo SignTax";
       actionsRow.appendChild(zaloLink);
 
@@ -938,7 +843,7 @@ function initUnifiedQuoteHub(toastApi) {
         showFeedback(
           "info",
           `Đã lập phiếu báo phí mã ${refCode}${items.length > 0 ? ` (${formatVnd(summary.total)})` : ""}`,
-          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm nút gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn VAT trong 10 phút.`,
+          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn VAT trong 10 phút.`,
           true
         );
         return;
@@ -985,7 +890,7 @@ function initUnifiedQuoteHub(toastApi) {
         showFeedback(
           "error",
           "Chưa thể gửi trực tiếp do gián đoạn mạng",
-          `Bạn vui lòng bấm gửi qua ứng dụng Mail tới ${SIGNTAX_CONFIG.email} hoặc nhắn Zalo ${SIGNTAX_CONFIG.hotlineDisplay} để được hỗ trợ ngay.`,
+          `Bạn vui lòng bấm gửi qua ứng dụng Mail tới ${SIGNTAX_CONFIG.email} hoặc gọi Hotline ${SIGNTAX_CONFIG.hotlineDisplay} để được hỗ trợ ngay.`,
           true
         );
       } finally {

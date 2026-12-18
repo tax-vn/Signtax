@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://SignTax.com.vn/#san-pham</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://SignTax.com.vn/#chu-ky-so</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -25,13 +31,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://SignTax.com.vn/#so-sanh</loc>
+    <loc>https://SignTax.com.vn/#quy-trinh</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://SignTax.com.vn/#quy-trinh</loc>
+    <loc>https://SignTax.com.vn/#ho-tro</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -45,7 +51,7 @@
   <url>
     <loc>https://SignTax.com.vn/#bao-gia</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>

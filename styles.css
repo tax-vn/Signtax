@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SignTax — FastCA & Hệ sinh thái xCyber.vn Design Tokens & Base Styles
-   Navy (#0F2A5F) + Tech Blue (#2563EB) | Mobile-First | Core Web Vitals
+   SignTax — FastCA.vn-Inspired Enterprise Design System
+   Deep Navy (#0B2249) + FastCA Orange (#D84E0E) + Tech Blue (#1D5CE5)
+   60% Neutral Canvas · 30% Structural Navy/Slate · 10% High-Contrast Accent
    ========================================================================== */
 
 :root {
-  --st-navy: #0f2a5f;
-  --st-navy-dark: #0a1d44;
-  --st-blue: #2563eb;
-  --st-blue-hover: #1d4ed8;
-  --st-emerald: #059669;
+  --st-navy: #0b2249;
+  --st-navy-deep: #071734;
+  --st-orange: #d84e0e;
+  --st-orange-hover: #be4109;
+  --st-blue: #1d5ce5;
+  --st-blue-hover: #164ac0;
+  --st-emerald: #047857;
   --st-ink: #0f172a;
   --st-body: #334155;
   --st-muted: #475569;
@@ -37,7 +40,6 @@
     min-height: 100vh;
   }
 
-  /* Offset anchor scroll for sticky header */
   section[id],
   div[id] {
     scroll-margin-top: 5.25rem;
@@ -47,7 +49,6 @@
   h2,
   h3,
   h4 {
-    color: var(--st-ink);
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -64,7 +65,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--st-blue);
+    outline: 2px solid var(--st-orange);
     outline-offset: 2px;
   }
 }
@@ -84,8 +85,8 @@
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 4px 20px -4px rgba(15, 42, 95, 0.08);
-  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 24px -6px rgba(11, 34, 73, 0.1);
+  background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
 }
 
@@ -101,7 +102,7 @@
   right: 0;
   bottom: -4px;
   height: 2px;
-  background-color: var(--st-blue);
+  background-color: var(--st-orange);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 180ms var(--st-ease);
@@ -112,7 +113,7 @@
   transform: scaleX(1);
 }
 
-/* Slide-Out Drawers (Mobile Menu + Quote Cart Drawer) */
+/* Mobile Slide-Out Navigation Drawer */
 .drawer-backdrop {
   opacity: 0;
   pointer-events: none;
@@ -174,7 +175,7 @@
 .js-enabled .reveal-on-scroll {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 420ms var(--st-ease), transform 420ms var(--st-ease);
+  transition: opacity 400ms var(--st-ease), transform 400ms var(--st-ease);
 }
 
 .js-enabled .reveal-on-scroll.is-visible {
@@ -203,11 +204,11 @@
     opacity: 0.45;
   }
   70% {
-    transform: scale(1.38);
+    transform: scale(1.36);
     opacity: 0;
   }
   100% {
-    transform: scale(1.38);
+    transform: scale(1.36);
     opacity: 0;
   }
 }
@@ -221,34 +222,34 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid var(--st-blue);
+  border: 2px solid var(--st-orange);
   animation: phone-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   pointer-events: none;
 }
 
-/* Quote form highlight flash when auto-filled */
-@keyframes field-flash {
+/* Fee card highlight flash when package picked */
+@keyframes card-flash {
   0% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 0 0 rgba(216, 78, 14, 0.42);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.16);
+    box-shadow: 0 0 0 6px rgba(216, 78, 14, 0.14);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 0 rgba(216, 78, 14, 0);
   }
 }
 
 .is-highlighted {
-  border-color: var(--st-blue) !important;
-  animation: field-flash 900ms var(--st-ease);
+  border-color: var(--st-orange) !important;
+  animation: card-flash 850ms var(--st-ease);
 }
 
-/* Image fallback container */
+/* Resilient media frame */
 .media-frame {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0f2a5f 0%, #1e3a8a 60%, #2563eb 100%);
+  background: linear-gradient(135deg, #0b2249 0%, #173a75 65%, #1d5ce5 100%);
 }
 
 .media-frame img {
@@ -262,7 +263,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Clean print / Save as PDF layout for Unified Fee Quotation Card */
+/* Clean A4 PDF print layout for the Unified Fee Quotation Card */
 @media print {
   .no-print {
     display: none !important;
