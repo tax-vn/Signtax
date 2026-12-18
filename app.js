@@ -553,8 +553,9 @@ function initUnifiedQuoteHub(toastApi) {
         top.className = "flex items-start justify-between gap-3";
 
         const info = document.createElement("div");
+        info.className = "min-w-0 flex-1";
         const title = document.createElement("p");
-        title.className = "text-sm font-bold text-[#0A2540]";
+        title.className = "break-words text-sm font-bold text-[#0A2540]";
         title.textContent = item.name;
         const unit = document.createElement("p");
         unit.className = "font-numeric mt-0.5 text-xs font-semibold text-[#047857]";
