@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SignTax — FastCA.vn-Inspired Enterprise Design System
-   Deep Navy (#0B2249) + FastCA Orange (#D84E0E) + Tech Blue (#1D5CE5)
-   60% Neutral Canvas · 30% Structural Navy/Slate · 10% High-Contrast Accent
+   SignTax — Feng Shui Harmonized Enterprise Design System
+   1985 Ất Sửu (Hải Trung Kim) + 1988 Mậu Thìn (Đại Lâm Mộc)
+   Thông Quan: Kim (Trắng/Bạch kim) → Thủy (Xanh Đại Dương #0A2540) → Mộc (Xanh Ngọc #047857)
+   Bổ trợ Thổ sinh Kim: Vàng Kim (#F5C451 trên nền tối / #9A6B16 trên nền sáng)
    ========================================================================== */
 
 :root {
-  --st-navy: #0b2249;
-  --st-navy-deep: #071734;
-  --st-orange: #d84e0e;
-  --st-orange-hover: #be4109;
-  --st-blue: #1d5ce5;
-  --st-blue-hover: #164ac0;
+  --st-navy: #0a2540;
+  --st-navy-deep: #06182c;
   --st-emerald: #047857;
+  --st-emerald-hover: #065f46;
+  --st-gold-light: #f5c451;
+  --st-gold-text: #9a6b16;
+  --st-ocean: #0369a1;
+  --st-ocean-hover: #075985;
   --st-ink: #0f172a;
   --st-body: #334155;
   --st-muted: #475569;
   --st-surface: #ffffff;
-  --st-surface-alt: #f8fafc;
+  --st-surface-alt: #f7f9fc;
   --st-border: #e2e8f0;
   --st-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -65,7 +67,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--st-orange);
+    outline: 2px solid var(--st-emerald);
     outline-offset: 2px;
   }
 }
@@ -85,7 +87,7 @@
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 6px 24px -6px rgba(11, 34, 73, 0.1);
+  box-shadow: 0 6px 24px -6px rgba(10, 37, 64, 0.1);
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
 }
@@ -102,7 +104,7 @@
   right: 0;
   bottom: -4px;
   height: 2px;
-  background-color: var(--st-orange);
+  background-color: var(--st-emerald);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 180ms var(--st-ease);
@@ -222,7 +224,7 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid var(--st-orange);
+  border: 2px solid var(--st-emerald);
   animation: phone-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   pointer-events: none;
 }
@@ -230,18 +232,18 @@
 /* Fee card highlight flash when package picked */
 @keyframes card-flash {
   0% {
-    box-shadow: 0 0 0 0 rgba(216, 78, 14, 0.42);
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(216, 78, 14, 0.14);
+    box-shadow: 0 0 0 6px rgba(4, 120, 87, 0.14);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(216, 78, 14, 0);
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0);
   }
 }
 
 .is-highlighted {
-  border-color: var(--st-orange) !important;
+  border-color: var(--st-emerald) !important;
   animation: card-flash 850ms var(--st-ease);
 }
 
@@ -249,7 +251,7 @@
 .media-frame {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b2249 0%, #173a75 65%, #1d5ce5 100%);
+  background: linear-gradient(135deg, #0a2540 0%, #10395c 60%, #047857 100%);
 }
 
 .media-frame img {

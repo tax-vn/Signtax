@@ -183,7 +183,7 @@ function initHeaderScrollAndNav() {
           const isMatch = link.getAttribute("href") === activeHref;
           if (isMatch) {
             link.setAttribute("aria-current", "true");
-            link.classList.add("text-[#0B2249]");
+            link.classList.add("text-[#0A2540]");
           } else {
             link.removeAttribute("aria-current");
           }
@@ -272,7 +272,7 @@ function initPricingCatalog() {
     mainTabs.forEach((btn) => {
       const active = btn.dataset.mainTab === tabKey;
       btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("bg-[#0B2249]", active);
+      btn.classList.toggle("bg-[#0A2540]", active);
       btn.classList.toggle("text-white", active);
       btn.classList.toggle("border", !active);
       btn.classList.toggle("border-slate-200", !active);
@@ -290,7 +290,7 @@ function initPricingCatalog() {
       const active = btn.dataset.cksMode === currentCksMode;
       btn.setAttribute("aria-selected", String(active));
       btn.classList.toggle("bg-white", active);
-      btn.classList.toggle("text-[#0B2249]", active);
+      btn.classList.toggle("text-[#0A2540]", active);
       btn.classList.toggle("shadow-sm", active);
       btn.classList.toggle("text-slate-600", !active);
     });
@@ -298,7 +298,7 @@ function initPricingCatalog() {
     typeBtns.forEach((btn) => {
       const active = btn.dataset.cksType === currentCksType;
       btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("bg-[#D84E0E]", active);
+      btn.classList.toggle("bg-[#047857]", active);
       btn.classList.toggle("text-white", active);
       btn.classList.toggle("border", !active);
       btn.classList.toggle("border-slate-200", !active);
@@ -319,7 +319,7 @@ function initPricingCatalog() {
       const active = btn.dataset.billSub === currentBillSub;
       btn.setAttribute("aria-selected", String(active));
       btn.classList.toggle("bg-white", active);
-      btn.classList.toggle("text-[#0B2249]", active);
+      btn.classList.toggle("text-[#0A2540]", active);
       btn.classList.toggle("shadow-sm", active);
       btn.classList.toggle("text-slate-600", !active);
     });
@@ -503,7 +503,7 @@ function initUnifiedQuoteHub(toastApi) {
       `Họ và tên: ${data.name || "(Chưa nhập)"}`,
       `SĐT / Zalo: ${data.phoneRaw || "(Chưa nhập)"}`,
       data.email ? `Email nhận báo giá: ${data.email}` : "",
-      data.mst ? `Mã số thuế xuất VAT: ${data.mst}` : "",
+      data.mst ? `Mã số thuế xuất hóa đơn: ${data.mst}` : "",
       data.company ? `Tên đơn vị: ${data.company}` : "",
       "",
       "Danh mục dịch vụ báo phí:",
@@ -554,10 +554,10 @@ function initUnifiedQuoteHub(toastApi) {
 
         const info = document.createElement("div");
         const title = document.createElement("p");
-        title.className = "text-sm font-bold text-[#0B2249]";
+        title.className = "text-sm font-bold text-[#0A2540]";
         title.textContent = item.name;
         const unit = document.createElement("p");
-        unit.className = "font-numeric mt-0.5 text-xs font-semibold text-[#D84E0E]";
+        unit.className = "font-numeric mt-0.5 text-xs font-semibold text-[#047857]";
         unit.textContent = formatVnd(item.price);
         info.appendChild(title);
         info.appendChild(unit);
@@ -599,7 +599,7 @@ function initUnifiedQuoteHub(toastApi) {
         });
 
         const qtyVal = document.createElement("span");
-        qtyVal.className = "font-numeric w-8 text-center text-xs font-bold text-[#0B2249]";
+        qtyVal.className = "font-numeric w-8 text-center text-xs font-bold text-[#0A2540]";
         qtyVal.textContent = String(item.qty);
 
         const incBtn = document.createElement("button");
@@ -618,7 +618,7 @@ function initUnifiedQuoteHub(toastApi) {
         qtyWrap.appendChild(incBtn);
 
         const lineTotal = document.createElement("span");
-        lineTotal.className = "font-numeric text-sm font-bold text-[#0B2249]";
+        lineTotal.className = "font-numeric text-sm font-bold text-[#0A2540]";
         lineTotal.textContent = formatVnd(item.price * item.qty);
 
         bottom.appendChild(qtyWrap);
@@ -732,9 +732,9 @@ function initUnifiedQuoteHub(toastApi) {
       "border-emerald-200",
       "bg-emerald-50",
       "text-emerald-900",
-      "border-blue-200",
-      "bg-blue-50",
-      "text-[#0B2249]",
+      "border-sky-200",
+      "bg-sky-50",
+      "text-[#0A2540]",
       "border-red-200",
       "bg-red-50",
       "text-red-900"
@@ -745,7 +745,7 @@ function initUnifiedQuoteHub(toastApi) {
     } else if (variant === "error") {
       feedbackEl.classList.add("border-red-200", "bg-red-50", "text-red-900");
     } else {
-      feedbackEl.classList.add("border-blue-200", "bg-blue-50", "text-[#0B2249]");
+      feedbackEl.classList.add("border-sky-200", "bg-sky-50", "text-[#0A2540]");
     }
 
     feedbackEl.innerHTML = "";
@@ -765,7 +765,7 @@ function initUnifiedQuoteHub(toastApi) {
       const mailLink = document.createElement("a");
       mailLink.href = buildMailtoHref();
       mailLink.className =
-        "inline-flex min-h-[40px] items-center rounded-lg bg-[#D84E0E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#BE4109]";
+        "inline-flex min-h-[40px] items-center rounded-lg bg-[#047857] px-4 py-2 text-xs font-semibold text-white hover:bg-[#065F46]";
       mailLink.textContent = "Mở ứng dụng Mail gửi ngay";
       actionsRow.appendChild(mailLink);
 
@@ -774,7 +774,7 @@ function initUnifiedQuoteHub(toastApi) {
       zaloLink.target = "_blank";
       zaloLink.rel = "noopener noreferrer";
       zaloLink.className =
-        "inline-flex min-h-[40px] items-center rounded-lg border border-current/25 bg-white px-4 py-2 text-xs font-semibold text-[#0B2249] hover:bg-slate-50";
+        "inline-flex min-h-[40px] items-center rounded-lg border border-current/25 bg-white px-4 py-2 text-xs font-semibold text-[#0A2540] hover:bg-slate-50";
       zaloLink.textContent = "Gửi qua Zalo SignTax";
       actionsRow.appendChild(zaloLink);
 
@@ -843,7 +843,7 @@ function initUnifiedQuoteHub(toastApi) {
         showFeedback(
           "info",
           `Đã lập phiếu báo phí mã ${refCode}${items.length > 0 ? ` (${formatVnd(summary.total)})` : ""}`,
-          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn VAT trong 10 phút.`,
+          `Sau khi gắn mã Web3Forms miễn phí vào app.js, yêu cầu sẽ tự gửi thẳng về ${SIGNTAX_CONFIG.email}. Hiện tại bạn có thể bấm gửi qua Mail hoặc Zalo bên dưới để nhận báo giá & xuất hóa đơn điện tử bán hàng trong 10 phút.`,
           true
         );
         return;
@@ -877,7 +877,7 @@ function initUnifiedQuoteHub(toastApi) {
           showFeedback(
             "success",
             `Đã tiếp nhận yêu cầu báo phí! Mã: ${refCode}`,
-            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn VAT và tiến hành đăng ký dịch vụ ngay.`
+            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn điện tử bán hàng hợp lệ (không VAT) và tiến hành đăng ký dịch vụ ngay.`
           );
           form.reset();
           items = [];
