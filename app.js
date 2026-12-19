@@ -568,7 +568,6 @@ function initUnifiedQuoteHub(toastApi) {
   const subtotalEl = document.getElementById("quote-subtotal");
   const discountRowEl = document.getElementById("quote-discount-row");
   const discountEl = document.getElementById("quote-discount");
-  const discountTipEl = document.getElementById("quote-discount-tip");
   const totalEl = document.getElementById("quote-total");
 
   const copyZaloBtn = document.getElementById("quote-copy-zalo-btn");
@@ -785,9 +784,6 @@ function initUnifiedQuoteHub(toastApi) {
       discountRowEl.classList.toggle("flex", summary.discount > 0);
     }
     if (discountEl) discountEl.textContent = `-${formatVnd(summary.discount)}`;
-    if (discountTipEl) {
-      discountTipEl.classList.toggle("hidden", summary.comboEligible || isEmpty);
-    }
     if (totalEl) totalEl.textContent = formatVnd(summary.total);
 
     syncMailto();
