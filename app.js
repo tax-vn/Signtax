@@ -1,6 +1,6 @@
 /**
  * SignTax — FastCA.vn-Inspired Interactive Controller (Vanilla ES6+, zero deps)
- * Features: 5-Tab FastCA (Business, Personal, Combo) + xCyber.vn Catalog,
+ * Features: 6-Tab FastCA (Business, Personal, Q4/2026 Combo) + xCyber.vn + POS Catalog,
  * Business/Personal New vs Renewal filters, Unified Single Fee Hub (#bao-gia),
  * Web3Forms + mailto: + Copy Zalo + A4 PDF Print, FAQ Accordion & Mobile Drawer.
  */
@@ -86,11 +86,51 @@ const QUICK_CATALOG_ITEMS = {
   "fastca-ind-new-3": { id: "fastca-ind-new-3", category: "cks", name: "FastCA Cá nhân USB Token 3 Năm (Cấp mới)", price: 1250000 },
   "fastca-ind-renew-1": { id: "fastca-ind-renew-1", category: "cks", name: "Gia hạn FastCA Cá nhân 1 Năm", price: 540000 },
   "fastca-ind-org-3": { id: "fastca-ind-org-3", category: "cks", name: "FastCA Cá nhân trong Tổ chức 3 Năm (Cấp mới)", price: 1390000 },
-  // Combo FastCA + xCyber
-  "combo-startup": { id: "combo-startup", category: "combo", name: "Combo Khởi nghiệp (FastCA USB 1N + xCyber Bill 300 HĐ)", price: 1290000 },
-  "combo-standard": { id: "combo-standard", category: "combo", name: "Combo Tiêu chuẩn (FastCA USB 3N + xCyber Bill 1.000 HĐ)", price: 2490000 },
-  "combo-digital": { id: "combo-digital", category: "combo", name: "Combo Số hóa Toàn diện (FastCA Remote 3N + xCyber Bill 1.000 + Care BHXH)", price: 2290000 },
-  "combo-hkd": { id: "combo-hkd", category: "combo", name: "Combo HKD Bán lẻ (FastCA Remote 1N + xCyber Bill POS-1.000)", price: 1190000 },
+  // Combo ưu đãi Q4/2026 (Phụ lục 02)
+  "combo-24": { id: "combo-24", category: "combo", name: "COMBO24 (FastCA 1N cấp mới + xBill-200)", price: 1290000 },
+  "combo-26": { id: "combo-26", category: "combo", name: "COMBO26 (FastCA 3N cấp mới + xBill-500)", price: 2290000 },
+  "combo-27": { id: "combo-27", category: "combo", name: "COMBO27 (FastCA 1N + xBill-200 + xCyber Care 1N)", price: 1490000 },
+  "combo-28": { id: "combo-28", category: "combo", name: "COMBO28 (FastCA 3N + xBill-500 + xCyber Care 3N)", price: 2890000 },
+  "combo-29": { id: "combo-29", category: "combo", name: "COMBO29 (xCyber HSM 1N + xBill-MTT-1K)", price: 890000 },
+  "combo-30": { id: "combo-30", category: "combo", name: "COMBO30 (xCyber HSM 3N + xBill-MTT-1K)", price: 1890000 },
+  "combo-37": { id: "combo-37", category: "combo", name: "COMBO37 (xCyber Contract-300 + xCyber HSM 1N)", price: 2480000 },
+  "combo-38": { id: "combo-38", category: "combo", name: "COMBO38 (xBooks-ST-1Y + HĐ đầu vào xBill 300)", price: 1980000 },
+  // Combo POS ưu đãi Q4/2026 (Phụ lục 04)
+  "pos-xf1": { id: "pos-xf1", category: "combo", name: "Combo XF1 (FinOne 1N + xBill-MTT-1K)", price: 890000 },
+  "pos-xf2": { id: "pos-xf2", category: "combo", name: "Combo XF2 (FinOne 1N + xBill-MTT-1K + HSM 1N)", price: 1290000 },
+  "pos-xf3": { id: "pos-xf3", category: "combo", name: "Combo XF3 (FinOne 1N + xBill-MTT-5K)", price: 990000 },
+  "pos-xf4": { id: "pos-xf4", category: "combo", name: "Combo XF4 (FinOne 1N + xBill-MTT-5K + HSM 1N)", price: 1390000 },
+  "pos-xf5": { id: "pos-xf5", category: "combo", name: "Combo XF5 (FinOne 1N + xBill-MTT-10K + HSM 3N)", price: 2690000 },
+  "pos-billpos1": { id: "pos-billpos1", category: "combo", name: "BILLPOS1 (POS365 1N + xBill-1K-MTT)", price: 2650000 },
+  "pos-billposhsm1": { id: "pos-billposhsm1", category: "combo", name: "BILLPOSHSM1 (POS365 1N + xBill-1K-MTT + HSM 1N)", price: 3500000 },
+  "pos-billpos3": { id: "pos-billpos3", category: "combo", name: "BILLPOS3 (POS365 3N + xBill-10K-MTT)", price: 7950000 },
+  "pos-billposhsm3": { id: "pos-billposhsm3", category: "combo", name: "BILLPOSHSM3 (POS365 3N + xBill-10K-MTT + HSM 3N)", price: 9950000 },
+  // Phần mềm quản lý bán hàng POS lẻ (Phụ lục 03)
+  "sw-finone-std-1y": { id: "sw-finone-std-1y", category: "pos-sw", name: "FinOne Tiêu chuẩn (1 năm)", price: 360000 },
+  "sw-finone-std-2y": { id: "sw-finone-std-2y", category: "pos-sw", name: "FinOne Tiêu chuẩn (2 năm)", price: 720000 },
+  "sw-finone-std-3y": { id: "sw-finone-std-3y", category: "pos-sw", name: "FinOne Tiêu chuẩn (3 năm)", price: 1080000 },
+  "sw-finone-pro-1y": { id: "sw-finone-pro-1y", category: "pos-sw", name: "FinOne Phổ thông (1 năm)", price: 1188000 },
+  "sw-finone-pro-2y": { id: "sw-finone-pro-2y", category: "pos-sw", name: "FinOne Phổ thông (2 năm)", price: 2376000 },
+  "sw-finone-pro-3y": { id: "sw-finone-pro-3y", category: "pos-sw", name: "FinOne Phổ thông (3 năm)", price: 3564000 },
+  "sw-pos365-1y": { id: "sw-pos365-1y", category: "pos-sw", name: "Phần mềm POS365 (1 năm / 1 cửa hàng)", price: 1950000 },
+  "sw-pos365-2y": { id: "sw-pos365-2y", category: "pos-sw", name: "Phần mềm POS365 (2 năm / 1 cửa hàng)", price: 3900000 },
+  "sw-pos365-3y": { id: "sw-pos365-3y", category: "pos-sw", name: "Phần mềm POS365 (3 năm / 1 cửa hàng)", price: 5850000 },
+  "sw-senpos-basic-1y": { id: "sw-senpos-basic-1y", category: "pos-sw", name: "SenPOS Cơ bản (1 năm)", price: 1800000 },
+  "sw-senpos-basic-2y": { id: "sw-senpos-basic-2y", category: "pos-sw", name: "SenPOS Cơ bản (2 năm)", price: 3240000 },
+  "sw-senpos-basic-3y": { id: "sw-senpos-basic-3y", category: "pos-sw", name: "SenPOS Cơ bản (3 năm)", price: 4320000 },
+  "sw-senpos-adv-1y": { id: "sw-senpos-adv-1y", category: "pos-sw", name: "SenPOS Nâng cao (1 năm)", price: 3600000 },
+  "sw-senpos-adv-2y": { id: "sw-senpos-adv-2y", category: "pos-sw", name: "SenPOS Nâng cao (2 năm)", price: 6480000 },
+  "sw-senpos-adv-3y": { id: "sw-senpos-adv-3y", category: "pos-sw", name: "SenPOS Nâng cao (3 năm)", price: 8640000 },
+  "sw-ric-basic-1y": { id: "sw-ric-basic-1y", category: "pos-sw", name: "RIC Cơ bản (1 năm / 1 cửa hàng)", price: 1680000 },
+  "sw-ric-basic-2y": { id: "sw-ric-basic-2y", category: "pos-sw", name: "RIC Cơ bản (2 năm + 2 tháng)", price: 3192000 },
+  "sw-ric-basic-3y": { id: "sw-ric-basic-3y", category: "pos-sw", name: "RIC Cơ bản (3 năm + 4 tháng)", price: 4536000 },
+  "sw-ric-basic-branch": { id: "sw-ric-basic-branch", category: "pos-sw", name: "RIC Cơ bản – Mua thêm chi nhánh", price: 1188000 },
+  "sw-ric-adv-1y": { id: "sw-ric-adv-1y", category: "pos-sw", name: "RIC Nâng cao (1 năm / 1 cửa hàng)", price: 2388000 },
+  "sw-ric-adv-2y": { id: "sw-ric-adv-2y", category: "pos-sw", name: "RIC Nâng cao (2 năm + 2 tháng)", price: 4537200 },
+  "sw-ric-adv-3y": { id: "sw-ric-adv-3y", category: "pos-sw", name: "RIC Nâng cao (3 năm + 4 tháng)", price: 6447600 },
+  "sw-ric-adv-branch": { id: "sw-ric-adv-branch", category: "pos-sw", name: "RIC Nâng cao – Mua thêm chi nhánh", price: 1428000 },
+  // Thiết bị máy POS cầm tay (Phụ lục 05)
+  "hw-mobistar-b79": { id: "hw-mobistar-b79", category: "hardware", name: "Máy POS in hóa đơn cầm tay Mobistar B79", price: 4500000 },
   // xCyber Bill & POS
   "xcyber-bill-300": { id: "xcyber-bill-300", category: "invoice", name: "xCyber Bill – Gói 300 Hóa đơn điện tử", price: 360000 },
   "xcyber-bill-500": { id: "xcyber-bill-500", category: "invoice", name: "xCyber Bill – Gói 500 Hóa đơn điện tử", price: 540000 },
@@ -291,7 +331,7 @@ function initMobileDrawer() {
 }
 
 /* ==========================================================================
-   5. FastCA & xCyber.vn 5-Tab Product Catalog + Sub-Filters
+   5. FastCA, xCyber.vn & POS 6-Tab Product Catalog + Sub-Filters
    ========================================================================== */
 function initPricingCatalog() {
   const mainTabs = Array.from(document.querySelectorAll("[data-main-tab]"));
@@ -300,6 +340,7 @@ function initPricingCatalog() {
     personal: document.getElementById("panel-personal"),
     combo: document.getElementById("panel-combo"),
     hddt: document.getElementById("panel-hddt"),
+    pos: document.getElementById("panel-pos"),
     xcyber: document.getElementById("panel-xcyber"),
   };
 
@@ -313,9 +354,18 @@ function initPricingCatalog() {
   const billGridEl = document.getElementById("subpanel-bill-standard");
   const posGridEl = document.getElementById("subpanel-bill-pos");
 
+  // POS software, combo & hardware sub-toggle inside panel-pos
+  const posSubBtns = Array.from(document.querySelectorAll("[data-pos-sub]"));
+  const posSubPanels = {
+    combo: document.getElementById("subpanel-pos-combo"),
+    software: document.getElementById("subpanel-pos-software"),
+    hardware: document.getElementById("subpanel-pos-hardware"),
+  };
+
   let currentCksMode = "new";
   let currentCksType = "all";
   let currentBillSub = "standard";
+  let currentPosSub = "combo";
 
   function activateMainTab(tabKey) {
     if (!panels[tabKey]) return;
@@ -377,6 +427,22 @@ function initPricingCatalog() {
     if (posGridEl) posGridEl.hidden = currentBillSub !== "pos";
   }
 
+  function applyPosSub(subKey) {
+    if (!posSubPanels[subKey]) return;
+    currentPosSub = subKey;
+    posSubBtns.forEach((btn) => {
+      const active = btn.dataset.posSub === currentPosSub;
+      btn.setAttribute("aria-selected", String(active));
+      btn.classList.toggle("bg-white", active);
+      btn.classList.toggle("text-[#0A2540]", active);
+      btn.classList.toggle("shadow-sm", active);
+      btn.classList.toggle("text-slate-600", !active);
+    });
+    Object.entries(posSubPanels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== currentPosSub;
+    });
+  }
+
   mainTabs.forEach((btn) => {
     btn.addEventListener("click", () => activateMainTab(btn.dataset.mainTab));
   });
@@ -399,14 +465,23 @@ function initPricingCatalog() {
     btn.addEventListener("click", () => applyBillSub(btn.dataset.billSub));
   });
 
+  posSubBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyPosSub(btn.dataset.posSub));
+  });
+
   applyCksFilters();
   applyBillSub("standard");
+  applyPosSub("combo");
 
   return {
     activateMainTab,
     activateBillSub: (subKey) => {
       activateMainTab("hddt");
       applyBillSub(subKey);
+    },
+    activatePosSub: (subKey) => {
+      activateMainTab("pos");
+      applyPosSub(subKey);
     },
     setCksFilter: (mode, type = "all") => {
       activateMainTab("cks");
