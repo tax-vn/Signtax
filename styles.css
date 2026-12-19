@@ -150,6 +150,38 @@
   transform: translateX(0);
 }
 
+/* Support Apps Popup Modal */
+.support-modal {
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 220ms;
+}
+
+.support-modal.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.support-modal-backdrop {
+  opacity: 0;
+  transition: opacity 220ms var(--st-ease);
+}
+
+.support-modal.is-open .support-modal-backdrop {
+  opacity: 1;
+}
+
+.support-modal-panel {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 220ms var(--st-ease), transform 220ms var(--st-ease);
+}
+
+.support-modal.is-open .support-modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 /* Pricing & Tab Panels */
 .tab-panel[hidden] {
   display: none;

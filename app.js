@@ -17,6 +17,55 @@ const SIGNTAX_CONFIG = {
   storageKey: "signtax_fee_quote_v3",
 };
 
+/**
+ * Danh sách link ứng dụng hỗ trợ hiển thị trong popup "Ứng dụng hỗ trợ khác".
+ * Bạn chỉ cần sửa, thêm hoặc dán link mới trực tiếp vào mảng bên dưới (mỗi mục gồm name, desc, actionLabel, url).
+ */
+const SUPPORT_APP_LINKS = [
+  {
+    name: "FastCA Token Manager",
+    desc: "Trình quản lý thiết bị USB Token chữ ký số FastCA (Windows / macOS)",
+    actionLabel: "Tải bộ cài",
+    url: "https://fastca.vn/",
+  },
+  {
+    name: "FastCA Plugin ký trình duyệt",
+    desc: "Công cụ ký số trực tuyến trên cổng Thuế điện tử, Hải quan, BHXH",
+    actionLabel: "Tải Plugin",
+    url: "https://fastca.vn/",
+  },
+  {
+    name: "UltraViewer",
+    desc: "Phần mềm điều khiển máy tính từ xa phổ biến để kỹ thuật hỗ trợ cài đặt",
+    actionLabel: "Tải ngay",
+    url: "https://www.ultraviewer.net/vi/download.html",
+  },
+  {
+    name: "AnyDesk",
+    desc: "Công cụ hỗ trợ từ xa gọn nhẹ, tốc độ cao cho Windows và macOS",
+    actionLabel: "Tải ngay",
+    url: "https://anydesk.com/en/downloads",
+  },
+  {
+    name: "TeamViewer",
+    desc: "Hỗ trợ kỹ thuật từ xa thay thế khi UltraViewer không kết nối được",
+    actionLabel: "Tải ngay",
+    url: "https://www.teamviewer.com/vi/download/",
+  },
+  {
+    name: "Cổng Thuế điện tử (eTax / HTKK / iTaxViewer)",
+    desc: "Trang tải HTKK, eSigner Java và phần mềm đọc tờ khai XML chính thức",
+    actionLabel: "Mở trang",
+    url: "https://thuedientu.gdt.gov.vn/",
+  },
+  {
+    name: "Hóa đơn điện tử xCyber Bill",
+    desc: "Truy cập hệ thống phát hành và tra cứu hóa đơn điện tử xCyber.vn",
+    actionLabel: "Mở trang",
+    url: "https://xcyber.vn/",
+  },
+];
+
 const QUICK_CATALOG_ITEMS = {
   // FastCA Doanh nghiệp — Cấp mới
   "fastca-usb-new-1": { id: "fastca-usb-new-1", category: "cks", name: "FastCA Doanh nghiệp USB Token 1 Năm (Cấp mới)", price: 1190000 },
@@ -117,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAudienceJumpCards(pricingApi);
   initCrossTabLinks(pricingApi);
   initFaqAccordion();
+  initSupportAppsModal();
   initScrollReveal();
 });
 
@@ -967,4 +1017,97 @@ function initScrollReveal() {
   );
 
   targets.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   9. Support Applications Popup Modal
+   ========================================================================== */
+function isSafeHttpUrl(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || ""), window.location.origin);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch (_err) {
+    return false;
+  }
+}
+
+function initSupportAppsModal() {
+  const openBtn = document.getElementById("open-support-apps-btn");
+  const modal = document.getElementById("support-apps-modal");
+  const backdrop = document.getElementById("support-apps-backdrop");
+  const closeBtn = document.getElementById("close-support-apps-btn");
+  const doneBtn = document.getElementById("done-support-apps-btn");
+  const listEl = document.getElementById("support-apps-list");
+
+  if (!openBtn || !modal || !listEl) return;
+
+  // Render configured links safely via DOM APIs (zero innerHTML)
+  listEl.textContent = "";
+  SUPPORT_APP_LINKS.forEach((app) => {
+    const safeUrl = isSafeHttpUrl(app.url) ? app.url : null;
+
+    const li = document.createElement("li");
+    li.className = "flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4";
+
+    const info = document.createElement("div");
+    info.className = "min-w-0 flex-1";
+
+    const title = document.createElement("p");
+    title.className = "text-sm font-bold text-[#0A2540]";
+    title.textContent = app.name;
+    info.appendChild(title);
+
+    if (app.desc) {
+      const desc = document.createElement("p");
+      desc.className = "mt-0.5 text-xs leading-relaxed text-slate-600";
+      desc.textContent = app.desc;
+      info.appendChild(desc);
+    }
+
+    li.appendChild(info);
+
+    if (safeUrl) {
+      const link = document.createElement("a");
+      link.href = safeUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className =
+        "inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#0369A1]/25 bg-[#F7F9FC] px-3.5 text-xs font-bold text-[#0369A1] transition-colors hover:border-[#0369A1] hover:bg-[#0369A1] hover:text-white sm:self-center";
+      link.textContent = `${app.actionLabel || "Tải về"} →`;
+      li.appendChild(link);
+    }
+
+    listEl.appendChild(li);
+  });
+
+  let lastTrigger = null;
+
+  const openModal = () => {
+    lastTrigger = document.activeElement;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  };
+
+  openBtn.addEventListener("click", openModal);
+  if (backdrop) backdrop.addEventListener("click", closeModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (doneBtn) doneBtn.addEventListener("click", closeModal);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
 }
