@@ -925,11 +925,19 @@ function initCatalogPickButtons(quoteHubApi) {
    7. Accessible FAQ Accordion
    ========================================================================== */
 function initFaqAccordion() {
-  document.querySelectorAll(".faq-item").forEach((item) => {
+  const items = Array.from(document.querySelectorAll(".faq-item"));
+  items.forEach((item) => {
     const trigger = item.querySelector(".faq-trigger");
     if (!trigger) return;
     trigger.addEventListener("click", () => {
       const next = item.getAttribute("data-open") !== "true";
+      items.forEach((other) => {
+        if (other !== item) {
+          other.setAttribute("data-open", "false");
+          const otherTrigger = other.querySelector(".faq-trigger");
+          if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
       item.setAttribute("data-open", String(next));
       trigger.setAttribute("aria-expanded", String(next));
     });
