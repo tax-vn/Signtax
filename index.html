@@ -34,11 +34,11 @@
     />
     <meta name="twitter:image" content="https://SignTax.com.vn/og-image.jpg" />
 
-    <!-- Inline SVG Favicon (Ocean Navy + Royal Gold) -->
+    <!-- Inline SVG Favicon (Ocean Navy + Royal Gold Shield Emblem) -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2540'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23F5C451' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23133A63'/%3E%3Cstop offset='100%25' stop-color='%230A2540'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 11L50 18V31C50 42 42.3 50.5 32 54C21.7 50.5 14 42 14 31V18Z' fill='%23F5C451' fill-opacity='0.14' stroke='%23F5C451' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M23 32.5L29.2 38.8L41.5 25.5' fill='none' stroke='%23F5C451' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
 
     <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
@@ -249,19 +249,47 @@
           class="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:rounded-lg"
           aria-label="SignTax — Trang chủ"
         >
-          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A2540] text-white">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center">
+            <svg class="h-9 w-9 drop-shadow-xs" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="st-bg-hdr" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#143D68" />
+                  <stop offset="100%" stop-color="#0A2540" />
+                </linearGradient>
+                <linearGradient id="st-gold-hdr" x1="9" y1="6" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE08A" />
+                  <stop offset="55%" stop-color="#F5C451" />
+                  <stop offset="100%" stop-color="#D49A1A" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="9" fill="url(#st-bg-hdr)" />
+              <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="#F5C451" stroke-opacity="0.32" stroke-width="1" />
               <path
-                d="M5 12.5L9.5 17L19 7.5"
-                stroke="#F5C451"
-                stroke-width="2.6"
+                d="M18 6.5L28 10.2V17.2C28 23.2 23.7 28 18 29.8C12.3 28 8 23.2 8 17.2V10.2L18 6.5Z"
+                fill="#F5C451"
+                fill-opacity="0.1"
+                stroke="url(#st-gold-hdr)"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M13 17.8L16.5 21.3L23.4 14"
+                stroke="url(#st-gold-hdr)"
+                stroke-width="2.3"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
+              <path
+                d="M12.8 24.4Q18 22.8 23.2 24.4"
+                stroke="#F5C451"
+                stroke-opacity="0.75"
+                stroke-width="1.25"
+                stroke-linecap="round"
+              />
             </svg>
           </span>
-          <span class="text-lg font-extrabold tracking-tight text-[#0A2540]">
-            Sign<span class="text-[#047857]">Tax</span>
+          <span class="text-xl font-extrabold tracking-tight text-[#0A2540]">
+            Sign<span class="text-[#C89212]">Tax</span>
           </span>
         </a>
 
@@ -362,8 +390,45 @@
       aria-label="Menu di động"
     >
       <div class="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-        <span class="text-lg font-extrabold text-[#0A2540]">
-          Sign<span class="text-[#047857]">Tax</span>
+        <span class="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0A2540]">
+          <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="st-bg-drw" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#143D68" />
+                <stop offset="100%" stop-color="#0A2540" />
+              </linearGradient>
+              <linearGradient id="st-gold-drw" x1="9" y1="6" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE08A" />
+                <stop offset="55%" stop-color="#F5C451" />
+                <stop offset="100%" stop-color="#D49A1A" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="9" fill="url(#st-bg-drw)" />
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="#F5C451" stroke-opacity="0.32" stroke-width="1" />
+            <path
+              d="M18 6.5L28 10.2V17.2C28 23.2 23.7 28 18 29.8C12.3 28 8 23.2 8 17.2V10.2L18 6.5Z"
+              fill="#F5C451"
+              fill-opacity="0.1"
+              stroke="url(#st-gold-drw)"
+              stroke-width="1.65"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M13 17.8L16.5 21.3L23.4 14"
+              stroke="url(#st-gold-drw)"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.8 24.4Q18 22.8 23.2 24.4"
+              stroke="#F5C451"
+              stroke-opacity="0.75"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Sign<span class="text-[#C89212]">Tax</span></span>
         </span>
         <button
           id="mobile-menu-close"
@@ -3408,15 +3473,43 @@
         <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           <!-- Brand & Legal Info -->
           <div class="min-w-0 lg:col-span-5">
-            <a href="#dau-trang" class="inline-flex items-center gap-2.5 text-xl font-extrabold text-white">
-              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <a href="#dau-trang" class="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center">
+                <svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="st-bg-ftr" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1A4470" />
+                      <stop offset="100%" stop-color="#0F2E4F" />
+                    </linearGradient>
+                    <linearGradient id="st-gold-ftr" x1="9" y1="6" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFE08A" />
+                      <stop offset="55%" stop-color="#F5C451" />
+                      <stop offset="100%" stop-color="#D49A1A" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="36" height="36" rx="9" fill="url(#st-bg-ftr)" />
+                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="#F5C451" stroke-opacity="0.4" stroke-width="1" />
                   <path
-                    d="M5 12.5L9.5 17L19 7.5"
-                    stroke="#F5C451"
-                    stroke-width="2.6"
+                    d="M18 6.5L28 10.2V17.2C28 23.2 23.7 28 18 29.8C12.3 28 8 23.2 8 17.2V10.2L18 6.5Z"
+                    fill="#F5C451"
+                    fill-opacity="0.12"
+                    stroke="url(#st-gold-ftr)"
+                    stroke-width="1.65"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M13 17.8L16.5 21.3L23.4 14"
+                    stroke="url(#st-gold-ftr)"
+                    stroke-width="2.3"
                     stroke-linecap="round"
                     stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12.8 24.4Q18 22.8 23.2 24.4"
+                    stroke="#F5C451"
+                    stroke-opacity="0.75"
+                    stroke-width="1.25"
+                    stroke-linecap="round"
                   />
                 </svg>
               </span>
