@@ -371,13 +371,36 @@ function initPricingCatalog() {
     if (!panels[tabKey]) return;
     mainTabs.forEach((btn) => {
       const active = btn.dataset.mainTab === tabKey;
+      const isPromo = btn.dataset.promoTab === "true";
       btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("bg-[#0A2540]", active);
-      btn.classList.toggle("text-white", active);
-      btn.classList.toggle("border", !active);
-      btn.classList.toggle("border-slate-200", !active);
-      btn.classList.toggle("bg-white", !active);
-      btn.classList.toggle("text-slate-700", !active);
+
+      if (isPromo) {
+        const icon = btn.querySelector("svg");
+        btn.classList.toggle("bg-[#0A2540]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-2", active);
+        btn.classList.toggle("border-[#F5C451]", active);
+        btn.classList.toggle("shadow-md", active);
+        btn.classList.toggle("hover:bg-[#133A63]", active);
+
+        btn.classList.toggle("bg-[#F5C451]/15", !active);
+        btn.classList.toggle("text-[#9A6B16]", !active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-[#9A6B16]/40", !active);
+        btn.classList.toggle("hover:bg-[#F5C451]/25", !active);
+
+        if (icon) {
+          icon.classList.toggle("text-[#F5C451]", active);
+          icon.classList.toggle("text-[#9A6B16]", !active);
+        }
+      } else {
+        btn.classList.toggle("bg-[#0A2540]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-slate-200", !active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-slate-700", !active);
+      }
     });
 
     Object.entries(panels).forEach(([key, panel]) => {

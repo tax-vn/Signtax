@@ -743,13 +743,28 @@
             aria-label="Danh mục bảng giá FastCA, xCyber và POS"
             class="no-scrollbar -mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto border-b border-slate-200 px-4 pb-4 sm:mx-0 sm:mt-7 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-5"
           >
+            <!-- Tab ưu đãi theo quý: chỉ cần đổi nhãn quý tại đây khi cập nhật chính sách mới -->
             <button
               type="button"
               role="tab"
               aria-selected="true"
+              aria-controls="panel-combo"
+              data-main-tab="combo"
+              data-promo-tab="true"
+              class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-[#F5C451] bg-[#0A2540] px-4 text-xs font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#133A63] sm:min-h-[44px] sm:px-5 sm:text-sm"
+            >
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#F5C451] sm:h-4 sm:w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+              </svg>
+              <span>ƯU ĐÃI Q4/2026</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
               aria-controls="panel-cks"
               data-main-tab="cks"
-              class="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg bg-[#0A2540] px-3.5 text-xs font-semibold text-white transition-colors sm:min-h-[44px] sm:px-4 sm:text-sm"
+              class="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 sm:min-h-[44px] sm:px-4 sm:text-sm"
             >
               FastCA Doanh nghiệp
             </button>
@@ -762,16 +777,6 @@
               class="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 sm:min-h-[44px] sm:px-4 sm:text-sm"
             >
               FastCA Cá nhân
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-combo"
-              data-main-tab="combo"
-              class="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 sm:min-h-[44px] sm:px-4 sm:text-sm"
-            >
-              Combo Q4/2026
             </button>
             <button
               type="button"
@@ -806,7 +811,7 @@
           </div>
 
           <!-- ==================== PANEL 1: FASTCA DOANH NGHIỆP ==================== -->
-          <div id="panel-cks" role="tabpanel" class="tab-panel mt-6 sm:mt-7">
+          <div id="panel-cks" role="tabpanel" hidden class="tab-panel mt-6 sm:mt-7">
             <!-- Sub-filters: Cấp mới / Gia hạn × Tất cả / USB Token / Remote Signing -->
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div class="grid w-full grid-cols-2 rounded-lg bg-slate-100 p-1 sm:inline-flex sm:w-fit" role="tablist" aria-label="Loại hình đăng ký">
@@ -1359,8 +1364,8 @@
             </div>
           </div>
 
-          <!-- ==================== PANEL 3: COMBO ƯU ĐÃI Q4/2026 ==================== -->
-          <div id="panel-combo" role="tabpanel" hidden class="tab-panel mt-7">
+          <!-- ==================== PANEL ƯU ĐÃI Q4/2026 (MẶC ĐỊNH MỞ ĐẦU TIÊN) ==================== -->
+          <div id="panel-combo" role="tabpanel" class="tab-panel mt-7">
             <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <p class="text-sm font-semibold text-[#0A2540]">
                 8 gói Combo ưu đãi đặc biệt Quý 4/2026 — Tiết kiệm đến 50% so với giá niêm yết
