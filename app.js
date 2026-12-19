@@ -7,9 +7,15 @@
 
 const SIGNTAX_CONFIG = {
   brandName: "SignTax",
+  legalName: "HỘ KINH DOANH DỊCH VỤ KASPER",
+  taxId: "079188031822",
+  address: "104/2 Lê Văn Duyệt, Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam",
+  bankAccount: "50366237",
+  bankName: "Ngân hàng TMCP Á Châu (ACB)",
   email: "info@SignTax.com.vn",
   hotline: "0787778066",
   hotlineDisplay: "078 7778 066",
+  zaloDisplay: "0938 188 682",
   zaloUrl: "https://zalo.me/0938188682",
   web3formsEndpoint: "https://api.web3forms.com/submit",
   // Bước cấu hình: Truy cập https://web3forms.com, nhập info@SignTax.com.vn để nhận Access Key miễn phí và dán vào đây
@@ -660,7 +666,14 @@ function initUnifiedQuoteHub(toastApi) {
       items.length > 0 ? `TỔNG CHI PHÍ DỰ KIẾN: ${formatVnd(summary.total)}` : "",
       data.note ? `Ghi chú: ${data.note}` : "",
       "",
-      `SignTax (HỘ KINH DOANH DỊCH VỤ KASPER) · Hotline: ${SIGNTAX_CONFIG.hotlineDisplay} · Email: ${SIGNTAX_CONFIG.email}`,
+      "Thông tin chuyển khoản thanh toán:",
+      `- Đơn vị thụ hưởng: ${SIGNTAX_CONFIG.legalName}`,
+      `- Số tài khoản: ${SIGNTAX_CONFIG.bankAccount} — ${SIGNTAX_CONFIG.bankName}`,
+      `- Nội dung chuyển khoản: [MST / Tên đơn vị] + [SĐT liên hệ]`,
+      "",
+      `${SIGNTAX_CONFIG.brandName} (${SIGNTAX_CONFIG.legalName} · MST: ${SIGNTAX_CONFIG.taxId})`,
+      `Địa chỉ: ${SIGNTAX_CONFIG.address}`,
+      `Hotline: ${SIGNTAX_CONFIG.hotlineDisplay} · Zalo: ${SIGNTAX_CONFIG.zaloDisplay} · Email: ${SIGNTAX_CONFIG.email}`,
     ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
 
     return lines.join("\n");

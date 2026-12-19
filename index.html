@@ -70,8 +70,8 @@
             "priceRange": "200.000₫ - 2.750.000₫",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "83 Phan Văn Hân, Phường Gia Định",
-              "addressLocality": "Hồ Chí Minh",
+              "streetAddress": "104/2 Lê Văn Duyệt, Phường Gia Định",
+              "addressLocality": "Thành phố Hồ Chí Minh",
               "addressCountry": "VN"
             },
             "openingHoursSpecification": [
@@ -3005,7 +3005,7 @@
 
           <div class="mt-8 grid items-stretch gap-6 lg:mt-9 lg:grid-cols-12 lg:gap-8">
             <!-- Left Column: Printable Fee Summary Card (#quote-fee-card) -->
-            <div class="flex min-w-0 flex-col lg:col-span-6">
+            <div class="flex min-w-0 flex-col lg:col-span-6 print:col-span-12">
               <div
                 id="quote-fee-card"
                 class="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
@@ -3015,9 +3015,20 @@
                   <p class="mt-1 text-xs leading-relaxed text-slate-500 print:hidden">
                     Tự động cộng chi phí &amp; chiết khấu -10% khi ghép CKS + HĐĐT.
                   </p>
-                  <p class="mt-1 hidden text-xs text-slate-600 print:block">
-                    HỘ KINH DOANH DỊCH VỤ KASPER · MST: 079188031822 · Hotline: 078 7778 066
-                  </p>
+                  <div class="mt-2 hidden space-y-1 text-xs leading-relaxed text-slate-700 print:block">
+                    <p>
+                      <strong class="text-[#0A2540]">Đơn vị bán hàng:</strong> HỘ KINH DOANH DỊCH VỤ KASPER ·
+                      <strong class="text-[#0A2540]">Mã số thuế:</strong> <span class="font-numeric font-semibold">079188031822</span>
+                    </p>
+                    <p>
+                      <strong class="text-[#0A2540]">Địa chỉ:</strong> 104/2 Lê Văn Duyệt, Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam
+                    </p>
+                    <p>
+                      <strong class="text-[#0A2540]">Hotline:</strong> 078 7778 066 ·
+                      <strong class="text-[#0A2540]">Zalo:</strong> 0938 188 682 ·
+                      <strong class="text-[#0A2540]">Email:</strong> info@SignTax.com.vn
+                    </p>
+                  </div>
                 </div>
 
                 <!-- Quick Add Dropdown + Presets -->
@@ -3206,13 +3217,36 @@
                   </div>
                 </div>
 
-                <!-- Print-Only Legal Footer (Hidden on screen to avoid duplicating site footer) -->
-                <div class="mt-5 hidden border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600 print:block">
-                  <p>
-                    <strong class="text-[#0A2540]">HỘ KINH DOANH DỊCH VỤ KASPER</strong> (SignTax) · 83 Phan Văn Hân, Phường Gia Định, Hồ Chí Minh
-                  </p>
-                  <p class="mt-1">
-                    Hotline: 078 7778 066 · Zalo: 0938 188 682 · Email: info@SignTax.com.vn
+                <!-- Print-Only Bank Payment & Seller Footer (Hidden on screen to avoid duplicating site footer) -->
+                <div class="mt-5 hidden space-y-4 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-700 print:block">
+                  <div class="rounded-xl border border-slate-300 bg-slate-50 p-4">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A2540]">
+                      Thông tin chuyển khoản thanh toán
+                    </p>
+                    <dl class="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+                      <div class="col-span-2">
+                        <dt class="inline text-slate-500">Đơn vị thụ hưởng: </dt>
+                        <dd class="inline font-bold text-[#0A2540]">HỘ KINH DOANH DỊCH VỤ KASPER</dd>
+                      </div>
+                      <div>
+                        <dt class="inline text-slate-500">Số tài khoản: </dt>
+                        <dd class="font-numeric inline font-extrabold text-[#047857]">50366237</dd>
+                      </div>
+                      <div>
+                        <dt class="inline text-slate-500">Ngân hàng: </dt>
+                        <dd class="inline font-bold text-[#0A2540]">Ngân hàng TMCP Á Châu (ACB)</dd>
+                      </div>
+                      <div class="col-span-2">
+                        <dt class="inline text-slate-500">Nội dung chuyển khoản: </dt>
+                        <dd class="inline font-semibold text-[#0A2540]">[MST / Tên đơn vị] + [Số điện thoại liên hệ]</dd>
+                      </div>
+                    </dl>
+                    <p class="mt-2 text-[11px] text-slate-600">
+                      Sau khi thanh toán, quý khách vui lòng gửi ủy nhiệm chi qua Zalo 0938 188 682 hoặc Email info@SignTax.com.vn để được kích hoạt dịch vụ và xuất hóa đơn điện tử.
+                    </p>
+                  </div>
+                  <p class="text-[11px] text-slate-600">
+                    <strong class="text-[#0A2540]">HỘ KINH DOANH DỊCH VỤ KASPER</strong> (SignTax) · MST: <span class="font-numeric">079188031822</span> · 104/2 Lê Văn Duyệt, Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam · Hotline: 078 7778 066 · Zalo: 0938 188 682 · Email: info@SignTax.com.vn
                   </p>
                 </div>
               </div>
@@ -3397,9 +3431,9 @@
                 <dt class="inline text-slate-400">Đơn vị chủ quản: </dt>
                 <dd class="inline font-semibold text-white">HỘ KINH DOANH DỊCH VỤ KASPER</dd>
               </div>
-              <div>
+              <div class="sm:whitespace-nowrap">
                 <dt class="inline text-slate-400">Địa chỉ: </dt>
-                <dd class="inline text-slate-100">83 Phan Văn Hân, Phường Gia Định, Hồ Chí Minh</dd>
+                <dd class="inline text-slate-100">104/2 Lê Văn Duyệt, Phường Gia Định, TP. Hồ Chí Minh</dd>
               </div>
               <div>
                 <dt class="inline text-slate-400">Mã số thuế: </dt>

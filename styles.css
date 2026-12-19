@@ -359,9 +359,19 @@
     padding: 0 !important;
     border: 0 !important;
   }
+  #bao-gia .max-w-7xl {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  #bao-gia .grid {
+    display: block !important;
+    margin-top: 0 !important;
+  }
   #quote-fee-card {
     border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
     box-shadow: none !important;
+    width: 100% !important;
   }
 }
 
