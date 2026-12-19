@@ -68,6 +68,11 @@
     text-wrap: balance;
   }
 
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   /* Prevent iOS Safari auto-zoom on form controls */
   input,
   select,
