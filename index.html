@@ -511,8 +511,8 @@
             <div class="min-w-0 lg:col-span-6">
               <div class="media-frame aspect-[16/10] rounded-2xl border border-white/15 shadow-2xl">
                 <img
-                  src="./src/assets/images/signtax_hero_digital_1797656945766.jpg"
-                  alt="Thiết bị USB Token chữ ký số cắm máy tính và xác thực ký số từ xa trên điện thoại"
+                  src="./src/assets/images/signtax_hero_studio_1797657150433.jpg"
+                  alt="Thiết bị USB Token chữ ký số cao cấp cắm máy tính cạnh máy tính bảng xác thực bảo mật và thống kê hóa đơn điện tử"
                   width="1280"
                   height="720"
                   fetchpriority="high"
@@ -2147,23 +2147,21 @@
             </p>
           </div>
 
-          <div class="mt-8 grid gap-6 lg:mt-9 lg:grid-cols-12 lg:gap-8">
+          <div class="mt-8 grid items-stretch gap-6 lg:mt-9 lg:grid-cols-12 lg:gap-8">
             <!-- Left Column: Printable Fee Summary Card (#quote-fee-card) -->
-            <div class="min-w-0 lg:col-span-6">
+            <div class="flex min-w-0 flex-col lg:col-span-6">
               <div
                 id="quote-fee-card"
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7"
+                class="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
               >
-                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 pb-4 sm:gap-3">
-                  <div class="min-w-0">
-                    <h3 class="text-base font-extrabold text-[#0A2540] sm:text-lg">Bảng tạm tính chi phí</h3>
-                    <p class="mt-0.5 text-xs text-slate-500 print:hidden">
-                      Tự động cộng chi phí &amp; chiết khấu -10% khi ghép CKS + HĐĐT
-                    </p>
-                    <p class="mt-0.5 hidden text-xs text-slate-600 print:block">
-                      HỘ KINH DOANH DỊCH VỤ KASPER · MST: 079188031822 · Hotline: 078 7778 066
-                    </p>
-                  </div>
+                <div class="border-b border-slate-200 pb-4">
+                  <h3 class="text-base font-extrabold text-[#0A2540] sm:text-lg">Bảng tạm tính chi phí</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-500 print:hidden">
+                    Tự động cộng chi phí &amp; chiết khấu -10% khi ghép CKS + HĐĐT.
+                  </p>
+                  <p class="mt-1 hidden text-xs text-slate-600 print:block">
+                    HỘ KINH DOANH DỊCH VỤ KASPER · MST: 079188031822 · Hotline: 078 7778 066
+                  </p>
                 </div>
 
                 <!-- Quick Add Dropdown + Presets -->
@@ -2259,51 +2257,57 @@
                   </div>
                 </div>
 
-                <!-- Selected Items Empty / Live List -->
-                <div
-                  id="quote-items-empty"
-                  class="mt-5 rounded-xl border border-dashed border-slate-300 bg-[#F7F9FC] px-4 py-6 text-center text-sm text-slate-500"
-                >
-                  Chưa chọn gói dịch vụ nào. Bạn có thể chọn gói từ danh mục ở trên hoặc bấm <strong class="text-[#0A2540]">Thêm nhanh</strong> ngay tại đây.
+                <!-- Selected Items Empty / Live List (Flexible Center Area) -->
+                <div class="mt-5 flex flex-1 flex-col">
+                  <div
+                    id="quote-items-empty"
+                    class="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-[#F7F9FC] px-4 py-8 text-center text-sm text-slate-500"
+                  >
+                    <p>
+                      Chưa chọn gói dịch vụ nào. Bạn có thể chọn gói từ danh mục ở trên hoặc bấm <strong class="text-[#0A2540]">Thêm nhanh</strong> ngay tại đây.
+                    </p>
+                  </div>
+
+                  <div id="quote-items-list" class="hidden space-y-2.5"></div>
                 </div>
 
-                <div id="quote-items-list" class="mt-5 hidden space-y-2.5"></div>
+                <!-- Totals Breakdown & Bottom Actions Pinned to Baseline -->
+                <div class="mt-auto pt-5">
+                  <div class="space-y-2 border-t border-slate-200 pt-4 text-sm">
+                    <div class="flex items-center justify-between text-slate-600">
+                      <span>Tạm tính</span>
+                      <span id="quote-subtotal" class="font-numeric font-semibold text-[#0A2540]">0 đ</span>
+                    </div>
+                    <div id="quote-discount-row" class="hidden items-center justify-between text-[#047857]">
+                      <span>Chiết khấu Combo (-10%)</span>
+                      <span id="quote-discount" class="font-numeric font-bold">-0 đ</span>
+                    </div>
+                    <p id="quote-discount-tip" class="hidden text-xs text-slate-500">
+                      Mẹo: Chọn thêm 1 gói Hóa đơn điện tử xCyber cùng Chữ ký số FastCA để giảm ngay 10%.
+                    </p>
+                    <div class="flex items-baseline justify-between gap-2 border-t border-slate-200 pt-3">
+                      <span class="font-bold text-[#0A2540]">Tổng chi phí dự kiến</span>
+                      <span id="quote-total" class="font-numeric shrink-0 text-xl font-extrabold text-[#047857] sm:text-2xl">0 đ</span>
+                    </div>
+                  </div>
 
-                <!-- Totals Breakdown -->
-                <div class="mt-5 space-y-2 border-t border-slate-200 pt-4 text-sm">
-                  <div class="flex items-center justify-between text-slate-600">
-                    <span>Tạm tính</span>
-                    <span id="quote-subtotal" class="font-numeric font-semibold text-[#0A2540]">0 đ</span>
+                  <!-- Utility Actions: Copy Zalo & Print A4 PDF (Exact 48px Height Matching Right Card) -->
+                  <div class="no-print mt-5 grid grid-cols-2 gap-2.5">
+                    <button
+                      id="quote-copy-zalo-btn"
+                      type="button"
+                      class="min-h-[48px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-xs font-bold text-[#0A2540] transition-colors hover:border-[#0369A1] hover:text-[#0369A1] sm:text-sm"
+                    >
+                      Sao chép gửi Zalo
+                    </button>
+                    <button
+                      id="quote-print-btn"
+                      type="button"
+                      class="min-h-[48px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-xs font-bold text-[#0A2540] transition-colors hover:border-[#0A2540] sm:text-sm"
+                    >
+                      In / Lưu PDF báo phí
+                    </button>
                   </div>
-                  <div id="quote-discount-row" class="hidden items-center justify-between text-[#047857]">
-                    <span>Chiết khấu Combo (-10%)</span>
-                    <span id="quote-discount" class="font-numeric font-bold">-0 đ</span>
-                  </div>
-                  <p id="quote-discount-tip" class="hidden text-xs text-slate-500">
-                    Mẹo: Chọn thêm 1 gói Hóa đơn điện tử xCyber cùng Chữ ký số FastCA để giảm ngay 10%.
-                  </p>
-                  <div class="flex items-baseline justify-between gap-2 border-t border-slate-200 pt-3">
-                    <span class="font-bold text-[#0A2540]">Tổng chi phí dự kiến</span>
-                    <span id="quote-total" class="font-numeric shrink-0 text-xl font-extrabold text-[#047857] sm:text-2xl">0 đ</span>
-                  </div>
-                </div>
-
-                <!-- Utility Actions: Copy Zalo & Print A4 PDF -->
-                <div class="no-print mt-5 grid grid-cols-2 gap-2 sm:gap-2.5">
-                  <button
-                    id="quote-copy-zalo-btn"
-                    type="button"
-                    class="min-h-[42px] rounded-lg border border-slate-200 bg-[#F7F9FC] px-2.5 text-xs font-bold text-[#0A2540] transition-colors hover:border-[#0369A1] hover:text-[#0369A1] sm:px-3"
-                  >
-                    Sao chép gửi Zalo
-                  </button>
-                  <button
-                    id="quote-print-btn"
-                    type="button"
-                    class="min-h-[42px] rounded-lg border border-slate-200 bg-[#F7F9FC] px-2.5 text-xs font-bold text-[#0A2540] transition-colors hover:border-[#0A2540] sm:px-3"
-                  >
-                    In / Lưu PDF báo phí
-                  </button>
                 </div>
 
                 <!-- Print-Only Legal Footer (Hidden on screen to avoid duplicating site footer) -->
@@ -2319,16 +2323,18 @@
             </div>
 
             <!-- Right Column: Lead & Invoice Quotation Form (#quote-form) -->
-            <div class="no-print min-w-0 lg:col-span-6">
+            <div class="no-print flex min-w-0 flex-col lg:col-span-6">
               <form
                 id="quote-form"
                 novalidate
-                class="rounded-2xl border border-slate-200 bg-[#F7F9FC] p-4 sm:p-7"
+                class="flex h-full flex-col rounded-2xl border border-slate-200 bg-[#F7F9FC] p-5 shadow-sm sm:p-7"
               >
-                <h3 class="text-lg font-extrabold text-[#0A2540]">Thông tin nhận báo giá &amp; xuất hóa đơn điện tử</h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                  Điền thông tin liên hệ để nhận báo giá PDF chính thức qua Zalo hoặc Email trong 10 phút.
-                </p>
+                <div class="border-b border-slate-200 pb-4">
+                  <h3 class="text-base font-extrabold text-[#0A2540] sm:text-lg">Thông tin nhận báo giá &amp; xuất hóa đơn điện tử</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                    Điền thông tin liên hệ để nhận báo giá PDF chính thức qua Zalo hoặc Email trong 10 phút.
+                  </p>
+                </div>
 
                 <!-- Honeypot Anti-Spam -->
                 <input
@@ -2340,118 +2346,122 @@
                   autocomplete="off"
                 />
 
-                <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="mt-5 flex-1 space-y-4">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="customer-name" class="block text-xs font-bold text-[#0A2540]">
+                        Họ và tên <span class="text-[#047857]">*</span>
+                      </label>
+                      <input
+                        id="customer-name"
+                        name="name"
+                        type="text"
+                        required
+                        autocomplete="name"
+                        placeholder="Nguyễn Văn A"
+                        class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
+                      />
+                      <p id="error-name" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="customer-phone" class="block text-xs font-bold text-[#0A2540]">
+                        Số điện thoại / Zalo <span class="text-[#047857]">*</span>
+                      </label>
+                      <input
+                        id="customer-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        autocomplete="tel"
+                        placeholder="09xx xxx xxx"
+                        class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
+                      />
+                      <p id="error-phone" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="customer-email" class="block text-xs font-bold text-[#0A2540]">
+                        Email nhận báo giá &amp; hóa đơn
+                      </label>
+                      <input
+                        id="customer-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="ketoan@congty.vn"
+                        class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
+                      />
+                      <p id="error-email" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="customer-mst" class="block text-xs font-bold text-[#0A2540]">
+                        Mã số thuế đơn vị (xuất hóa đơn)
+                      </label>
+                      <input
+                        id="customer-mst"
+                        name="mst"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="MST 10 số / CCCD 12 số"
+                        class="font-numeric mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540] placeholder:font-sans"
+                      />
+                    </div>
+                  </div>
+
                   <div>
-                    <label for="customer-name" class="block text-xs font-bold text-[#0A2540]">
-                      Họ và tên <span class="text-[#047857]">*</span>
+                    <label for="customer-company" class="block text-xs font-bold text-[#0A2540]">
+                      Tên công ty / Hộ kinh doanh
                     </label>
                     <input
-                      id="customer-name"
-                      name="name"
+                      id="customer-company"
+                      name="company"
                       type="text"
-                      required
-                      autocomplete="name"
-                      placeholder="Nguyễn Văn A"
+                      autocomplete="organization"
+                      placeholder="Công ty TNHH ... (không bắt buộc)"
                       class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
                     />
-                    <p id="error-name" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
                   </div>
 
                   <div>
-                    <label for="customer-phone" class="block text-xs font-bold text-[#0A2540]">
-                      Số điện thoại / Zalo <span class="text-[#047857]">*</span>
+                    <label for="customer-note" class="block text-xs font-bold text-[#0A2540]">
+                      Ghi chú thêm (nếu có)
                     </label>
-                    <input
-                      id="customer-phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      autocomplete="tel"
-                      placeholder="09xx xxx xxx"
-                      class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
-                    />
-                    <p id="error-phone" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
+                    <textarea
+                      id="customer-note"
+                      name="note"
+                      rows="3"
+                      placeholder="Ví dụ: Cần gia hạn gấp hôm nay, gửi báo giá PDF qua Zalo..."
+                      class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-3.5 text-sm text-[#0A2540]"
+                    ></textarea>
                   </div>
 
-                  <div>
-                    <label for="customer-email" class="block text-xs font-bold text-[#0A2540]">
-                      Email nhận báo giá &amp; hóa đơn
-                    </label>
-                    <input
-                      id="customer-email"
-                      name="email"
-                      type="email"
-                      autocomplete="email"
-                      placeholder="ketoan@congty.vn"
-                      class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
-                    />
-                    <p id="error-email" class="mt-1 hidden text-xs font-medium text-red-600" role="alert"></p>
+                  <div
+                    id="form-feedback"
+                    class="hidden rounded-xl border p-4 text-sm"
+                    role="status"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <div class="mt-auto pt-5">
+                  <div class="flex flex-col gap-2.5 sm:flex-row">
+                    <button
+                      id="quote-submit-btn"
+                      type="submit"
+                      class="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-lg bg-[#047857] px-5 text-sm font-bold text-white transition-colors hover:bg-[#065F46] disabled:opacity-60"
+                    >
+                      <span id="quote-submit-label">Nhận báo giá chính thức</span>
+                    </button>
+                    <a
+                      id="mailto-direct-btn"
+                      href="mailto:info@SignTax.com.vn"
+                      class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-[#0A2540] transition-colors hover:border-[#0A2540]"
+                    >
+                      Gửi qua Email
+                    </a>
                   </div>
-
-                  <div>
-                    <label for="customer-mst" class="block text-xs font-bold text-[#0A2540]">
-                      Mã số thuế đơn vị (xuất hóa đơn)
-                    </label>
-                    <input
-                      id="customer-mst"
-                      name="mst"
-                      type="text"
-                      inputmode="numeric"
-                      placeholder="MST 10 số / CCCD 12 số"
-                      class="font-numeric mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540] placeholder:font-sans"
-                    />
-                  </div>
-                </div>
-
-                <div class="mt-4">
-                  <label for="customer-company" class="block text-xs font-bold text-[#0A2540]">
-                    Tên công ty / Hộ kinh doanh
-                  </label>
-                  <input
-                    id="customer-company"
-                    name="company"
-                    type="text"
-                    autocomplete="organization"
-                    placeholder="Công ty TNHH ... (không bắt buộc)"
-                    class="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0A2540]"
-                  />
-                </div>
-
-                <div class="mt-4">
-                  <label for="customer-note" class="block text-xs font-bold text-[#0A2540]">
-                    Ghi chú thêm (nếu có)
-                  </label>
-                  <textarea
-                    id="customer-note"
-                    name="note"
-                    rows="3"
-                    placeholder="Ví dụ: Cần gia hạn gấp hôm nay, gửi báo giá PDF qua Zalo..."
-                    class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-3.5 text-sm text-[#0A2540]"
-                  ></textarea>
-                </div>
-
-                <div
-                  id="form-feedback"
-                  class="mt-4 hidden rounded-xl border p-4 text-sm"
-                  role="status"
-                  aria-live="polite"
-                ></div>
-
-                <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                  <button
-                    id="quote-submit-btn"
-                    type="submit"
-                    class="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-lg bg-[#047857] px-5 text-sm font-bold text-white transition-colors hover:bg-[#065F46] disabled:opacity-60"
-                  >
-                    <span id="quote-submit-label">Nhận báo giá chính thức</span>
-                  </button>
-                  <a
-                    id="mailto-direct-btn"
-                    href="mailto:info@SignTax.com.vn"
-                    class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-[#0A2540] transition-colors hover:border-[#0A2540]"
-                  >
-                    Gửi qua Email
-                  </a>
                 </div>
               </form>
             </div>
