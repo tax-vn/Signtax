@@ -107,12 +107,12 @@ const QUICK_CATALOG_ITEMS = {
   "fastca-rs-new-2": { id: "fastca-rs-new-2", category: "cks", name: "FastCA Remote Signing 2 Năm (Cấp mới)", price: 1350000 },
   "fastca-rs-new-3": { id: "fastca-rs-new-3", category: "cks", name: "FastCA Remote Signing 3 Năm (Cấp mới)", price: 1690000 },
   // FastCA Doanh nghiệp — Gia hạn
-  "fastca-usb-renew-1": { id: "fastca-usb-renew-1", category: "cks", name: "Gia hạn FastCA USB Token 1 Năm", price: 950000 },
-  "fastca-usb-renew-2": { id: "fastca-usb-renew-2", category: "cks", name: "Gia hạn FastCA USB Token 2 Năm", price: 1150000 },
-  "fastca-usb-renew-3": { id: "fastca-usb-renew-3", category: "cks", name: "Gia hạn FastCA USB Token 3 Năm", price: 1290000 },
-  "fastca-rs-renew-1": { id: "fastca-rs-renew-1", category: "cks", name: "Gia hạn FastCA Remote Signing 1 Năm", price: 750000 },
-  "fastca-rs-renew-2": { id: "fastca-rs-renew-2", category: "cks", name: "Gia hạn FastCA Remote Signing 2 Năm", price: 1150000 },
-  "fastca-rs-renew-3": { id: "fastca-rs-renew-3", category: "cks", name: "Gia hạn FastCA Remote Signing 3 Năm", price: 1450000 },
+  "fastca-usb-renew-1": { id: "fastca-usb-renew-1", category: "cks", name: "Gia hạn FastCA USB Token 1 Năm", price: 990000 },
+  "fastca-usb-renew-2": { id: "fastca-usb-renew-2", category: "cks", name: "Gia hạn FastCA USB Token 2 Năm", price: 1290000 },
+  "fastca-usb-renew-3": { id: "fastca-usb-renew-3", category: "cks", name: "Gia hạn FastCA USB Token 3 Năm", price: 1590000 },
+  "fastca-rs-renew-1": { id: "fastca-rs-renew-1", category: "cks", name: "Gia hạn FastCA Remote Signing 1 Năm", price: 990000 },
+  "fastca-rs-renew-2": { id: "fastca-rs-renew-2", category: "cks", name: "Gia hạn FastCA Remote Signing 2 Năm", price: 1290000 },
+  "fastca-rs-renew-3": { id: "fastca-rs-renew-3", category: "cks", name: "Gia hạn FastCA Remote Signing 3 Năm", price: 1590000 },
   // FastCA Cá nhân & Cá nhân trong Tổ chức
   "fastca-ind-new-1": { id: "fastca-ind-new-1", category: "cks", name: "FastCA Cá nhân USB Token 1 Năm (Cấp mới)", price: 650000 },
   "fastca-ind-new-3": { id: "fastca-ind-new-3", category: "cks", name: "FastCA Cá nhân USB Token 3 Năm (Cấp mới)", price: 1250000 },
@@ -222,7 +222,7 @@ const SEGMENT_RECOMMENDATIONS = {
     desc: "Cộng dồn 100% thời hạn cũ, gia hạn online qua UltraViewer trong 15 phút mà không cần đổi USB Token.",
     primaryId: "fastca-usb-renew-3",
     altId: "fastca-rs-renew-3",
-    altLabel: "Dùng không cần USB: Remote Signing 3N (1.450.000 đ)",
+    altLabel: "Dùng không cần USB: Remote Signing 3N (1.590.000 đ)",
   },
   "hkd-pos": {
     kicker: "Khuyến nghị · Hộ kinh doanh & Quán ăn POS",
