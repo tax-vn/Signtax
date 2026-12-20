@@ -12,6 +12,11 @@ const SIGNTAX_CONFIG = {
   address: "104/2 Lê Văn Duyệt, Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam",
   bankAccount: "50366237",
   bankName: "Ngân hàng TMCP Á Châu (ACB)",
+  bankBin: "ACB",
+  bankAccountName: "HO KINH DOANH DICH VU KASPER",
+  vietqrTemplate: "compact2",
+  noelExpiryIso: "2026-12-31T23:59:59+07:00",
+  noelDisabledKey: "signtax_noel_disabled",
   email: "info@SignTax.com.vn",
   hotline: "0787778066",
   hotlineDisplay: "078 7778 066",
@@ -177,6 +182,62 @@ function formatVnd(amount) {
   return `${vndFormatter.format(Math.round(amount))} đ`;
 }
 
+function toAsciiSafe(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .replace(/[^a-zA-Z0-9\s\-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildVietQrUrl(amount, addInfo) {
+  const safeAmount = Math.max(0, Math.round(Number(amount) || 0));
+  const safeInfo = toAsciiSafe(addInfo || "SignTax thanh toan").slice(0, 50);
+  const params = new URLSearchParams();
+  if (safeAmount > 0) params.set("amount", String(safeAmount));
+  if (safeInfo) params.set("addInfo", safeInfo);
+  params.set("accountName", SIGNTAX_CONFIG.bankAccountName);
+  return `https://img.vietqr.io/image/${SIGNTAX_CONFIG.bankBin}-${SIGNTAX_CONFIG.bankAccount}-${SIGNTAX_CONFIG.vietqrTemplate}.png?${params.toString()}`;
+}
+
+const SEGMENT_RECOMMENDATIONS = {
+  "dn-moi": {
+    kicker: "Khuyến nghị · Doanh nghiệp mới thành lập",
+    title: "COMBO26 — FastCA 3N cấp mới + xBill-500",
+    desc: "Trọn gói chữ ký số & hóa đơn điện tử dùng ngay cho doanh nghiệp mới, giá ưu đãi cố định Q4/2026.",
+    primaryId: "combo-26",
+    altId: "combo-24",
+    altLabel: "Gói gọn hơn: COMBO24 (1.290.000 đ)",
+  },
+  "gia-han": {
+    kicker: "Khuyến nghị · Gia hạn chữ ký số doanh nghiệp",
+    title: "Gia hạn FastCA USB Token 3 Năm (Ưu đãi KM70)",
+    desc: "Cộng dồn 100% thời hạn cũ, gia hạn online qua UltraViewer trong 15 phút mà không cần đổi USB Token.",
+    primaryId: "fastca-usb-renew-3",
+    altId: "fastca-rs-renew-3",
+    altLabel: "Dùng không cần USB: Remote Signing 3N (1.450.000 đ)",
+  },
+  "hkd-pos": {
+    kicker: "Khuyến nghị · Hộ kinh doanh & Quán ăn POS",
+    title: "Combo XF2 — FinOne 1N + xBill-MTT-1K + HSM 1N",
+    desc: "Đủ phần mềm bán hàng, hóa đơn máy tính tiền chuẩn NĐ 70 và ký số HSM tự động xuất bill tức thì.",
+    primaryId: "pos-xf2",
+    altId: "pos-xf1",
+    altLabel: "Đã có CKS: Chọn XF1 (890.000 đ)",
+  },
+  "ke-toan": {
+    kicker: "Khuyến nghị · Kế toán & Quản lý hóa đơn",
+    title: "COMBO38 — xBooks-ST-1Y + HĐ đầu vào xBill 300",
+    desc: "Tự động đồng bộ hóa đơn đầu vào vào sổ sách kế toán trực tuyến, tiết kiệm tối đa thời gian đối chiếu thuế.",
+    primaryId: "combo-38",
+    altId: "combo-28",
+    altLabel: "Trọn gói 3 năm + Care: COMBO28 (2.890.000 đ)",
+  },
+};
+
 function normalizeVietnamPhone(raw) {
   const digits = String(raw || "").replace(/[\s.\-()]/g, "");
   if (digits.startsWith("+84")) return "0" + digits.slice(3);
@@ -225,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toastApi = initToast();
   const pricingApi = initPricingCatalog();
   const quoteHubApi = initUnifiedQuoteHub(toastApi);
+  initSegmentRecommender(quoteHubApi);
   initCatalogPickButtons(quoteHubApi);
   initAudienceJumpCards(pricingApi);
   initCrossTabLinks(pricingApi);
@@ -594,8 +656,27 @@ function initUnifiedQuoteHub(toastApi) {
   const discountEl = document.getElementById("quote-discount");
   const totalEl = document.getElementById("quote-total");
 
+  const copyStkBtn = document.getElementById("quote-copy-stk-btn");
   const copyZaloBtn = document.getElementById("quote-copy-zalo-btn");
   const printBtn = document.getElementById("quote-print-btn");
+
+  const printAmountEl = document.getElementById("print-transfer-amount");
+  const printNoteEl = document.getElementById("print-transfer-note");
+  const printQrWrapEl = document.getElementById("print-vietqr-wrap");
+  const printQrImgEl = document.getElementById("print-vietqr-img");
+  let printQrFailed = false;
+  if (printQrImgEl) {
+    printQrImgEl.addEventListener("error", () => {
+      printQrFailed = true;
+      if (printQrWrapEl) {
+        printQrWrapEl.classList.add("hidden");
+        printQrWrapEl.classList.remove("flex");
+      }
+    });
+    printQrImgEl.addEventListener("load", () => {
+      printQrFailed = false;
+    });
+  }
 
   const form = document.getElementById("quote-form");
   const nameInput = document.getElementById("customer-name");
@@ -704,6 +785,40 @@ function initUnifiedQuoteHub(toastApi) {
         ? `[SignTax] Yêu cầu báo phí (${summary.itemCount} gói — ${formatVnd(summary.total)})`
         : "[SignTax] Yêu cầu báo phí FastCA & xCyber";
     return `mailto:${SIGNTAX_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildPlainText())}`;
+  }
+
+  function buildTransferNote(refCode = "", overrideData = null) {
+    const data = overrideData || getFormData();
+    const idPart = toAsciiSafe(data.mst || data.company || "");
+    const phonePart = toAsciiSafe(data.phone || "");
+    const parts = [refCode ? toAsciiSafe(refCode) : "", idPart, phonePart].filter(Boolean);
+    if (parts.length > 0) return parts.join(" ").slice(0, 50);
+    return "SignTax bao phi";
+  }
+
+  function syncPrintPayment(summary) {
+    const data = getFormData();
+    const transferNote = buildTransferNote("", data);
+    if (printAmountEl) printAmountEl.textContent = formatVnd(summary.total);
+    if (printNoteEl) printNoteEl.textContent = transferNote;
+
+    if (printQrWrapEl && printQrImgEl) {
+      if (summary.total > 0) {
+        const nextUrl = buildVietQrUrl(summary.total, transferNote);
+        if (printQrImgEl.getAttribute("src") !== nextUrl) {
+          printQrFailed = false;
+          printQrImgEl.setAttribute("src", nextUrl);
+        }
+        if (!printQrFailed) {
+          printQrWrapEl.classList.remove("hidden");
+          printQrWrapEl.classList.add("flex");
+        }
+      } else {
+        printQrWrapEl.classList.add("hidden");
+        printQrWrapEl.classList.remove("flex");
+        printQrImgEl.removeAttribute("src");
+      }
+    }
   }
 
   function syncMailto() {
@@ -817,6 +932,7 @@ function initUnifiedQuoteHub(toastApi) {
     if (discountEl) discountEl.textContent = `-${formatVnd(summary.discount)}`;
     if (totalEl) totalEl.textContent = formatVnd(summary.total);
 
+    syncPrintPayment(summary);
     syncMailto();
   }
 
@@ -867,6 +983,17 @@ function initUnifiedQuoteHub(toastApi) {
     });
   });
 
+  if (copyStkBtn) {
+    copyStkBtn.addEventListener("click", async () => {
+      const ok = await copyTextToClipboard(SIGNTAX_CONFIG.bankAccount);
+      toastApi.show(
+        ok
+          ? `Đã sao chép STK ACB: ${SIGNTAX_CONFIG.bankAccount}`
+          : `STK ACB: ${SIGNTAX_CONFIG.bankAccount}`
+      );
+    });
+  }
+
   if (copyZaloBtn) {
     copyZaloBtn.addEventListener("click", async () => {
       const ok = await copyTextToClipboard(buildPlainText());
@@ -880,6 +1007,7 @@ function initUnifiedQuoteHub(toastApi) {
 
   if (printBtn) {
     printBtn.addEventListener("click", () => {
+      syncPrintPayment(computeSummary());
       window.print();
     });
   }
@@ -901,7 +1029,7 @@ function initUnifiedQuoteHub(toastApi) {
     }
   }
 
-  function showFeedback(variant, title, message, includeActions = false) {
+  function showFeedback(variant, title, message, includeActions = false, paymentInfo = null) {
     if (!feedbackEl) return;
     feedbackEl.classList.remove(
       "hidden",
@@ -933,6 +1061,87 @@ function initUnifiedQuoteHub(toastApi) {
     p2.textContent = message;
     feedbackEl.appendChild(p1);
     feedbackEl.appendChild(p2);
+
+    if (paymentInfo && paymentInfo.total > 0) {
+      const qrBox = document.createElement("div");
+      qrBox.className =
+        "mt-3 grid grid-cols-1 items-center gap-3 rounded-xl border border-emerald-200 bg-white p-3 text-xs text-[#0A2540] sm:grid-cols-[124px_1fr]";
+
+      const qrImgWrap = document.createElement("div");
+      qrImgWrap.className = "mx-auto flex flex-col items-center rounded-lg border border-slate-200 bg-white p-1.5";
+      const qrImg = document.createElement("img");
+      qrImg.src = buildVietQrUrl(paymentInfo.total, paymentInfo.note);
+      qrImg.alt = `Mã VietQR thanh toán ACB ${SIGNTAX_CONFIG.bankAccount}`;
+      qrImg.width = 112;
+      qrImg.height = 112;
+      qrImg.className = "h-[112px] w-[112px] object-contain";
+      qrImg.addEventListener("error", () => {
+        qrImgWrap.classList.add("hidden");
+        qrBox.classList.remove("sm:grid-cols-[124px_1fr]");
+      });
+      const qrCap = document.createElement("span");
+      qrCap.className = "mt-1 text-[10px] font-bold text-slate-600";
+      qrCap.textContent = "VietQR · ACB";
+      qrImgWrap.appendChild(qrImg);
+      qrImgWrap.appendChild(qrCap);
+
+      const details = document.createElement("div");
+      details.className = "min-w-0 space-y-1";
+
+      const hdr = document.createElement("p");
+      hdr.className = "text-[11px] font-bold uppercase tracking-wider text-[#047857]";
+      hdr.textContent = "Chuyển khoản nhanh để kích hoạt ngay";
+      details.appendChild(hdr);
+
+      const mkLine = (label, value, valueClass = "font-bold text-[#0A2540]") => {
+        const line = document.createElement("p");
+        const k = document.createElement("span");
+        k.className = "text-slate-500";
+        k.textContent = `${label}: `;
+        const v = document.createElement("span");
+        v.className = valueClass;
+        v.textContent = value;
+        line.appendChild(k);
+        line.appendChild(v);
+        return line;
+      };
+
+      details.appendChild(mkLine("Thụ hưởng", SIGNTAX_CONFIG.legalName));
+      details.appendChild(mkLine("STK ACB", SIGNTAX_CONFIG.bankAccount, "font-numeric font-extrabold text-[#047857]"));
+      details.appendChild(mkLine("Số tiền", formatVnd(paymentInfo.total), "font-numeric font-extrabold text-[#0A2540]"));
+      details.appendChild(mkLine("Nội dung CK", paymentInfo.note, "font-numeric font-semibold text-[#0A2540] break-words"));
+
+      const btnRow = document.createElement("div");
+      btnRow.className = "mt-2 flex flex-wrap gap-2 pt-1";
+
+      const btnCopyStk = document.createElement("button");
+      btnCopyStk.type = "button";
+      btnCopyStk.className =
+        "min-h-[34px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-[11px] font-bold text-[#0A2540] transition-colors hover:border-[#047857] hover:text-[#047857]";
+      btnCopyStk.textContent = "Sao chép STK";
+      btnCopyStk.addEventListener("click", async () => {
+        const ok = await copyTextToClipboard(SIGNTAX_CONFIG.bankAccount);
+        toastApi.show(ok ? `Đã sao chép STK ACB: ${SIGNTAX_CONFIG.bankAccount}` : `STK ACB: ${SIGNTAX_CONFIG.bankAccount}`);
+      });
+
+      const btnCopyNote = document.createElement("button");
+      btnCopyNote.type = "button";
+      btnCopyNote.className =
+        "min-h-[34px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-[11px] font-bold text-[#0A2540] transition-colors hover:border-[#0369A1] hover:text-[#0369A1]";
+      btnCopyNote.textContent = "Sao chép nội dung CK";
+      btnCopyNote.addEventListener("click", async () => {
+        const ok = await copyTextToClipboard(paymentInfo.note);
+        toastApi.show(ok ? "Đã sao chép nội dung chuyển khoản!" : paymentInfo.note);
+      });
+
+      btnRow.appendChild(btnCopyStk);
+      btnRow.appendChild(btnCopyNote);
+      details.appendChild(btnRow);
+
+      qrBox.appendChild(qrImgWrap);
+      qrBox.appendChild(details);
+      feedbackEl.appendChild(qrBox);
+    }
 
     if (includeActions) {
       const actionsRow = document.createElement("div");
@@ -993,6 +1202,7 @@ function initUnifiedQuoteHub(toastApi) {
   [nameInput, phoneInput, emailInput, mstInput, companyInput, noteInput].forEach((field) => {
     if (!field) return;
     field.addEventListener("input", () => {
+      syncPrintPayment(computeSummary());
       syncMailto();
       if (field === nameInput && nameInput.value.trim().length >= 2) setFieldError(nameInput, errorName, "");
       if (field === phoneInput && isValidVietnamPhone(phoneInput.value)) setFieldError(phoneInput, errorPhone, "");
@@ -1050,10 +1260,21 @@ function initUnifiedQuoteHub(toastApi) {
 
         const result = await res.json();
         if (res.ok && result.success) {
+          const paymentInfo =
+            summary.total > 0
+              ? {
+                  total: summary.total,
+                  note: buildTransferNote(refCode, data),
+                }
+              : null;
           showFeedback(
             "success",
             `Đã tiếp nhận yêu cầu báo phí! Mã: ${refCode}`,
-            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Sau khi quý khách thanh toán, chúng tôi xuất hóa đơn điện tử đầy đủ và tiến hành đăng ký dịch vụ ngay.`
+            paymentInfo
+              ? `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Bạn có thể quét mã VietQR bên dưới để thanh toán nhanh và kích hoạt dịch vụ ngay.`
+              : `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút để quý khách xác nhận và kích hoạt dịch vụ ngay.`,
+            false,
+            paymentInfo
           );
           form.reset();
           items = [];
@@ -1078,6 +1299,81 @@ function initUnifiedQuoteHub(toastApi) {
 
   render();
   return { addItem };
+}
+
+function initSegmentRecommender(quoteHubApi) {
+  const root = document.getElementById("segment-recommender");
+  if (!root) return;
+
+  const segBtns = Array.from(root.querySelectorAll("[data-segment-btn]"));
+  const kickerEl = document.getElementById("rec-kicker");
+  const titleEl = document.getElementById("rec-title");
+  const descEl = document.getElementById("rec-desc");
+  const priceEl = document.getElementById("rec-price");
+  const addBtn = document.getElementById("rec-add-btn");
+  const altBtn = document.getElementById("rec-alt-btn");
+
+  let activeKey = "dn-moi";
+
+  const applySegment = (key) => {
+    const seg = SEGMENT_RECOMMENDATIONS[key];
+    if (!seg) return;
+    const primaryItem = QUICK_CATALOG_ITEMS[seg.primaryId];
+    const altItem = QUICK_CATALOG_ITEMS[seg.altId];
+    if (!primaryItem) return;
+
+    activeKey = key;
+    segBtns.forEach((btn) => {
+      const selected = btn.getAttribute("data-segment-btn") === key;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.classList.toggle("border-[#0A2540]", selected);
+      btn.classList.toggle("bg-[#0A2540]", selected);
+      btn.classList.toggle("font-bold", selected);
+      btn.classList.toggle("text-white", selected);
+      btn.classList.toggle("border-slate-300", !selected);
+      btn.classList.toggle("bg-white", !selected);
+      btn.classList.toggle("font-semibold", !selected);
+      btn.classList.toggle("text-slate-700", !selected);
+    });
+
+    if (kickerEl) kickerEl.textContent = seg.kicker;
+    if (titleEl) titleEl.textContent = seg.title;
+    if (descEl) descEl.textContent = seg.desc;
+    if (priceEl) priceEl.textContent = formatVnd(primaryItem.price);
+    if (altBtn) {
+      if (altItem) {
+        altBtn.textContent = seg.altLabel;
+        altBtn.classList.remove("hidden");
+      } else {
+        altBtn.classList.add("hidden");
+      }
+    }
+  };
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-segment-btn");
+      if (key) applySegment(key);
+    });
+  });
+
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      const seg = SEGMENT_RECOMMENDATIONS[activeKey];
+      const item = seg ? QUICK_CATALOG_ITEMS[seg.primaryId] : null;
+      if (item) quoteHubApi.addItem(item, false);
+    });
+  }
+
+  if (altBtn) {
+    altBtn.addEventListener("click", () => {
+      const seg = SEGMENT_RECOMMENDATIONS[activeKey];
+      const item = seg ? QUICK_CATALOG_ITEMS[seg.altId] : null;
+      if (item) quoteHubApi.addItem(item, false);
+    });
+  }
+
+  applySegment(activeKey);
 }
 
 function initCatalogPickButtons(quoteHubApi) {
@@ -1238,22 +1534,80 @@ function initSupportAppsModal() {
 }
 
 /* ==========================================================================
-   10. Seasonal Noel Neon String Lights & Canvas Snowfall
+   10. Seasonal Noel Neon String Lights & Canvas Snowfall (Auto-expires 31/12/2026)
    ========================================================================== */
 function initNoelEffects() {
-  initNoelLights();
-  initNoelSnowfall();
+  const bar = document.getElementById("noel-lights-bar");
+  const canvas = document.getElementById("snowfall-canvas");
+  const toggleBtn = document.getElementById("noel-toggle-btn");
+
+  const expiryMs = Date.parse(SIGNTAX_CONFIG.noelExpiryIso);
+  const isSeasonActive = Number.isFinite(expiryMs) && Date.now() <= expiryMs;
+
+  if (!isSeasonActive) {
+    if (bar) bar.classList.add("hidden");
+    if (canvas) canvas.classList.add("hidden");
+    if (toggleBtn) toggleBtn.classList.add("hidden");
+    return;
+  }
+
+  let disabled = false;
+  try {
+    disabled = localStorage.getItem(SIGNTAX_CONFIG.noelDisabledKey) === "1";
+  } catch (_err) {
+    disabled = false;
+  }
+
+  const lightsCtrl = initNoelLights();
+  const snowCtrl = initNoelSnowfall(() => !disabled);
+
+  const applyState = (isDisabled) => {
+    disabled = isDisabled;
+    if (bar) bar.classList.toggle("hidden", disabled);
+    if (canvas) canvas.classList.toggle("hidden", disabled);
+    if (snowCtrl) {
+      if (disabled) snowCtrl.stop();
+      else snowCtrl.start();
+    }
+    if (lightsCtrl && !disabled) {
+      lightsCtrl.rebuild();
+    }
+    if (toggleBtn) {
+      const enabled = !disabled;
+      toggleBtn.classList.remove("hidden");
+      toggleBtn.classList.add("inline-flex");
+      toggleBtn.setAttribute("aria-pressed", String(enabled));
+      const label = enabled ? "Tắt hiệu ứng Noel" : "Bật hiệu ứng Noel";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const nextDisabled = !disabled;
+      try {
+        localStorage.setItem(SIGNTAX_CONFIG.noelDisabledKey, nextDisabled ? "1" : "0");
+      } catch (_err) {
+        // Ignore storage errors
+      }
+      applyState(nextDisabled);
+    });
+  }
+
+  applyState(disabled);
 }
 
 function initNoelLights() {
   const bar = document.getElementById("noel-lights-bar");
-  if (!bar) return;
+  if (!bar) return null;
 
   const colors = ["gold", "ruby", "emerald", "cyan"];
   const drops = [6, 9, 11, 9, 6]; // Mirrors the gentle SVG wire scallop curve
 
   const buildLights = () => {
     const width = bar.clientWidth || window.innerWidth;
+    if (width <= 0) return;
     const spacing = width < 640 ? 38 : 48;
     const count = Math.max(8, Math.floor(width / spacing));
 
@@ -1281,24 +1635,26 @@ function initNoelLights() {
     },
     { passive: true }
   );
+
+  return { rebuild: buildLights };
 }
 
-function initNoelSnowfall() {
+function initNoelSnowfall(isEnabledFn) {
   const canvas = document.getElementById("snowfall-canvas");
-  if (!canvas || !canvas.getContext) return;
+  if (!canvas || !canvas.getContext) return null;
 
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) return;
+  if (prefersReduced) return null;
 
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return null;
 
   let width = 0;
   let height = 0;
   let flakes = [];
   let rafId = null;
-  let running = true;
+  let running = false;
 
   const createFlake = (randomY = true) => {
     const radius = 1.6 + Math.random() * 3.1;
@@ -1388,28 +1744,41 @@ function initNoelSnowfall() {
     rafId = window.requestAnimationFrame(tick);
   };
 
-  resize();
-  tick();
+  const stop = () => {
+    running = false;
+    if (rafId !== null) window.cancelAnimationFrame(rafId);
+    rafId = null;
+    ctx.clearRect(0, 0, width, height);
+  };
+
+  const start = () => {
+    if (running || document.hidden) return;
+    if (!isEnabledFn()) return;
+    resize();
+    running = true;
+    tick();
+  };
 
   let resizeTimer = null;
   window.addEventListener(
     "resize",
     () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resize, 150);
+      resizeTimer = window.setTimeout(() => {
+        if (running) resize();
+      }, 150);
     },
     { passive: true }
   );
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      running = false;
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-      rafId = null;
-    } else if (!running) {
-      running = true;
-      tick();
+      stop();
+    } else if (isEnabledFn()) {
+      start();
     }
   });
+
+  return { start, stop };
 }
 
