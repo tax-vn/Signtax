@@ -29,16 +29,22 @@ const SIGNTAX_CONFIG = {
  */
 const SUPPORT_APP_LINKS = [
   {
-    name: "FastCA Token Manager",
-    desc: "Trình quản lý thiết bị USB Token chữ ký số FastCA (Windows / macOS)",
+    name: "FastCA Token Manager & Driver",
+    desc: "Trình quản lý thiết bị USB Token chữ ký số FastCA (đổi mã PIN, kiểm tra hạn chứng thư)",
     actionLabel: "Tải bộ cài",
-    url: "https://fastca.vn/",
+    url: "https://fastca.vn/tai-ve#phan-mem",
   },
   {
     name: "FastCA Plugin ký trình duyệt",
-    desc: "Công cụ ký số trực tuyến trên cổng Thuế điện tử, Hải quan, BHXH",
+    desc: "Công cụ ký số trực tuyến trên cổng Thuế điện tử, Hải quan, BHXH và Dịch vụ công",
     actionLabel: "Tải Plugin",
-    url: "https://fastca.vn/",
+    url: "https://fastca.vn/tai-ve#phan-mem",
+  },
+  {
+    name: "Ứng dụng ký số FastCA Desktop / Remote Signing",
+    desc: "Bộ cài ứng dụng ký số trên máy tính và hỗ trợ ký số từ xa của FastCA",
+    actionLabel: "Tải ngay",
+    url: "https://fastca.vn/tai-ve#phan-mem",
   },
   {
     name: "UltraViewer",
@@ -59,10 +65,22 @@ const SUPPORT_APP_LINKS = [
     url: "https://www.teamviewer.com/vi/download/",
   },
   {
-    name: "Cổng Thuế điện tử (eTax / HTKK / iTaxViewer)",
-    desc: "Trang tải HTKK, eSigner Java và phần mềm đọc tờ khai XML chính thức",
+    name: "Cổng Thuế điện tử (eTax / eSigner / HTKK / iTaxViewer)",
+    desc: "Trang tải eSigner Java, HTKK và phần mềm đọc tờ khai XML chính thức của Tổng cục Thuế",
     actionLabel: "Mở trang",
     url: "https://thuedientu.gdt.gov.vn/",
+  },
+  {
+    name: "Cổng Dịch vụ công BHXH Việt Nam",
+    desc: "Mục Tài liệu & ứng dụng: tải Extension ký số và công cụ nền kê khai BHXH điện tử",
+    actionLabel: "Mở trang",
+    url: "https://dichvucong.baohiemxahoi.gov.vn/",
+  },
+  {
+    name: "Hệ thống Quản lý người sử dụng Hải quan",
+    desc: "Cổng cập nhật và quản lý chữ ký số doanh nghiệp trên hệ thống Hải quan điện tử",
+    actionLabel: "Mở trang",
+    url: "https://dksd.customs.gov.vn/client/external",
   },
   {
     name: "Hóa đơn điện tử xCyber Bill",
