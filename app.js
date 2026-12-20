@@ -232,6 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initSupportAppsModal();
   initScrollReveal();
+  initNoelEffects();
 });
 
 /* ==========================================================================
@@ -1236,3 +1237,180 @@ function initSupportAppsModal() {
     }
   });
 }
+
+/* ==========================================================================
+   10. Seasonal Noel Neon String Lights & Canvas Snowfall
+   ========================================================================== */
+function initNoelEffects() {
+  initNoelLights();
+  initNoelSnowfall();
+}
+
+function initNoelLights() {
+  const bar = document.getElementById("noel-lights-bar");
+  if (!bar) return;
+
+  const colors = ["gold", "ruby", "emerald", "cyan"];
+  const drops = [6, 9, 11, 9, 6]; // Mirrors the gentle SVG wire scallop curve
+
+  const buildLights = () => {
+    const width = bar.clientWidth || window.innerWidth;
+    const spacing = width < 640 ? 38 : 48;
+    const count = Math.max(8, Math.floor(width / spacing));
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i += 1) {
+      const bulb = document.createElement("span");
+      const color = colors[i % colors.length];
+      bulb.className = `noel-bulb noel-bulb--${color}`;
+      bulb.style.setProperty("--drop", `${drops[i % drops.length]}px`);
+      bulb.style.setProperty("--twinkle-dur", `${(1.8 + (i % 4) * 0.35).toFixed(2)}s`);
+      bulb.style.setProperty("--twinkle-delay", `${((i % 5) * 0.28).toFixed(2)}s`);
+      frag.appendChild(bulb);
+    }
+    bar.textContent = "";
+    bar.appendChild(frag);
+  };
+
+  buildLights();
+  let resizeTimer = null;
+  window.addEventListener(
+    "resize",
+    () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(buildLights, 180);
+    },
+    { passive: true }
+  );
+}
+
+function initNoelSnowfall() {
+  const canvas = document.getElementById("snowfall-canvas");
+  if (!canvas || !canvas.getContext) return;
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let rafId = null;
+  let running = true;
+
+  const createFlake = (randomY = true) => {
+    const radius = 1.6 + Math.random() * 3.1;
+    const isStar = radius > 3.5 && Math.random() > 0.45;
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -12,
+      radius,
+      speedY: 0.45 + Math.random() * 0.85,
+      driftAmp: 0.25 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: 0.008 + Math.random() * 0.016,
+      alpha: 0.45 + Math.random() * 0.45,
+      isStar,
+      rotation: Math.random() * Math.PI,
+      rotSpeed: (Math.random() - 0.5) * 0.02,
+    };
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = width < 640 ? 34 : width < 1024 ? 50 : 68;
+    if (flakes.length !== targetCount) {
+      flakes = Array.from({ length: targetCount }, () => createFlake(true));
+    }
+  };
+
+  const drawStarFlake = (f) => {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rotation);
+    ctx.strokeStyle = `rgba(186, 230, 253, ${f.alpha})`;
+    ctx.lineWidth = 1.1;
+    ctx.lineCap = "round";
+    for (let arm = 0; arm < 3; arm += 1) {
+      ctx.beginPath();
+      ctx.moveTo(-f.radius * 1.15, 0);
+      ctx.lineTo(f.radius * 1.15, 0);
+      ctx.stroke();
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.15)})`;
+    ctx.beginPath();
+    ctx.arc(0, 0, f.radius * 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
+  const tick = () => {
+    if (!running) return;
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < flakes.length; i += 1) {
+      const f = flakes[i];
+      f.phase += f.phaseSpeed;
+      f.y += f.speedY;
+      f.x += Math.sin(f.phase) * f.driftAmp;
+      f.rotation += f.rotSpeed;
+
+      if (f.y > height + 14) {
+        flakes[i] = createFlake(false);
+        continue;
+      }
+      if (f.x < -12) f.x = width + 10;
+      else if (f.x > width + 12) f.x = -10;
+
+      if (f.isStar) {
+        drawStarFlake(f);
+      } else {
+        // Soft ice-blue rim so flakes remain visible on both dark navy & white backgrounds
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = `rgba(125, 211, 252, ${f.alpha * 0.58})`;
+        ctx.stroke();
+      }
+    }
+
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  resize();
+  tick();
+
+  let resizeTimer = null;
+  window.addEventListener(
+    "resize",
+    () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      running = false;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!running) {
+      running = true;
+      tick();
+    }
+  });
+}
+

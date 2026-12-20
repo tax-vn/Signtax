@@ -346,6 +346,115 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* ==========================================================================
+   Seasonal Noel Neon String Lights Garland above Header Menu
+   ========================================================================== */
+.noel-lights-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #04111f 0%, #0a2540 100%);
+  border-bottom: 1px solid rgba(245, 196, 81, 0.22);
+}
+
+/* Subtle festoon wire scallops repeating across full width */
+.noel-lights-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 2 Q30 13 60 2 T120 2' fill='none' stroke='%23334155' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: 120px 24px;
+  pointer-events: none;
+}
+
+.noel-bulb {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  margin-top: var(--drop, 7px);
+  background: var(--bulb-color, #f5c451);
+  box-shadow:
+    0 0 5px var(--bulb-color, #f5c451),
+    0 0 11px var(--bulb-glow, rgba(245, 196, 81, 0.85)),
+    0 0 18px var(--bulb-glow, rgba(245, 196, 81, 0.55));
+  animation: noel-twinkle var(--twinkle-dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.noel-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 1px 1px 0 0;
+  background: #1e293b;
+}
+
+.noel-bulb::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 2.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.noel-bulb--gold {
+  --bulb-color: #ffd966;
+  --bulb-glow: rgba(245, 196, 81, 0.9);
+}
+
+.noel-bulb--ruby {
+  --bulb-color: #ff4d79;
+  --bulb-glow: rgba(255, 59, 107, 0.9);
+}
+
+.noel-bulb--emerald {
+  --bulb-color: #26f0a5;
+  --bulb-glow: rgba(16, 232, 154, 0.88);
+}
+
+.noel-bulb--cyan {
+  --bulb-color: #5ee3ff;
+  --bulb-glow: rgba(56, 217, 255, 0.88);
+}
+
+@keyframes noel-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snowfall-canvas {
+    display: none !important;
+  }
+  .noel-bulb {
+    animation: none !important;
+  }
+}
+
 /* Clean A4 PDF print layout for the Unified Fee Quotation Card */
 @media print {
   .no-print {
