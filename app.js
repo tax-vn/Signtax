@@ -18,8 +18,7 @@ const SIGNTAX_CONFIG = {
   zaloDisplay: "0938 188 682",
   zaloUrl: "https://zalo.me/0938188682",
   web3formsEndpoint: "https://api.web3forms.com/submit",
-  // Bước cấu hình: Truy cập https://web3forms.com, nhập info@SignTax.com.vn để nhận Access Key miễn phí và dán vào đây
-  web3formsAccessKey: "YOUR_ACCESS_KEY",
+  web3formsAccessKey: "f816f480-88bb-4cc4-9018-a1367c7b4cfc",
   storageKey: "signtax_fee_quote_v3",
 };
 
