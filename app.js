@@ -16,7 +16,11 @@ const SIGNTAX_CONFIG = {
   bankAccountName: "HO KINH DOANH DICH VU KASPER",
   vietqrTemplate: "compact2",
   noelExpiryIso: "2026-12-31T23:59:59+07:00",
+  newYearStartIso: "2027-01-01T00:00:00+07:00",
+  newYearExpiryIso: "2027-01-31T23:59:59+07:00",
   noelDisabledKey: "signtax_noel_disabled",
+  seasonDisabledKey: "signtax_season_disabled",
+  seasonModeKey: "signtax_season_mode",
   email: "info@SignTax.com.vn",
   hotline: "0787778066",
   hotlineDisplay: "078 7778 066",
@@ -293,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initSupportAppsModal();
   initScrollReveal();
-  initNoelEffects();
+  initNoelEffects(toastApi);
 });
 
 /* ==========================================================================
@@ -1298,6 +1302,29 @@ function initUnifiedQuoteHub(toastApi) {
   }
 
   render();
+
+  // Support deep-links from dedicated SEO sub-pages (e.g. ./?add=combo-26#bao-gia)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const addId = params.get("add");
+    if (addId && QUICK_CATALOG_ITEMS[addId]) {
+      const targetItem = QUICK_CATALOG_ITEMS[addId];
+      addItem(targetItem, false);
+      params.delete("add");
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`;
+      window.history.replaceState({}, "", nextUrl);
+      if (feeCardEl) {
+        feeCardEl.classList.remove("is-highlighted");
+        void feeCardEl.offsetWidth;
+        feeCardEl.classList.add("is-highlighted");
+      }
+      toastApi.show(`Đã chọn "${targetItem.name}" vào bảng báo phí`);
+    }
+  } catch (_err) {
+    // Ignore malformed query strings
+  }
+
   return { addItem };
 }
 
@@ -1534,68 +1561,151 @@ function initSupportAppsModal() {
 }
 
 /* ==========================================================================
-   10. Seasonal Noel Neon String Lights & Canvas Snowfall (Auto-expires 31/12/2026)
+   10. Seasonal Effects: Noel (to 31/12/2026) -> New Year 2027 (01/01 - 31/01/2027)
+   Supports ?season=2027 or ?season=noel preview query params.
    ========================================================================== */
-function initNoelEffects() {
-  const bar = document.getElementById("noel-lights-bar");
+function detectActiveSeason() {
+  try {
+    const qs = new URLSearchParams(window.location.search).get("season");
+    if (qs === "2027") return "2027";
+    if (qs === "noel") return "noel";
+    if (qs === "off") return null;
+  } catch (_err) {
+    // Ignore query parse issues
+  }
+
+  const now = Date.now();
+  const noelEnd = Date.parse(SIGNTAX_CONFIG.noelExpiryIso);
+  const nyStart = Date.parse(SIGNTAX_CONFIG.newYearStartIso);
+  const nyEnd = Date.parse(SIGNTAX_CONFIG.newYearExpiryIso);
+
+  if (Number.isFinite(noelEnd) && now <= noelEnd) return "noel";
+  if (Number.isFinite(nyStart) && Number.isFinite(nyEnd) && now >= nyStart && now <= nyEnd) {
+    return "2027";
+  }
+  return null;
+}
+
+function getSeasonToggleIcon(season) {
+  if (season === "2027") {
+    return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.1 6.2L20.5 10l-6.4 1.8L12 18l-2.1-6.2L3.5 10l6.4-1.8L12 2z" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>`;
+  }
+  return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" /><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.5L7 12l-2.5 2.5M19.5 9.5L17 12l2.5 2.5" /></svg>`;
+}
+
+function initNoelEffects(toastApi) {
+  const lightsBar = document.getElementById("noel-lights-bar");
+  const nyBanner = document.getElementById("newyear-banner");
   const canvas = document.getElementById("snowfall-canvas");
   const toggleBtn = document.getElementById("noel-toggle-btn");
 
-  const expiryMs = Date.parse(SIGNTAX_CONFIG.noelExpiryIso);
-  const isSeasonActive = Number.isFinite(expiryMs) && Date.now() <= expiryMs;
+  const defaultSeason = detectActiveSeason();
 
-  if (!isSeasonActive) {
-    if (bar) bar.classList.add("hidden");
+  if (!defaultSeason) {
+    if (lightsBar) lightsBar.classList.add("hidden");
+    if (nyBanner) {
+      nyBanner.classList.add("hidden");
+      nyBanner.classList.remove("flex");
+    }
     if (canvas) canvas.classList.add("hidden");
     if (toggleBtn) toggleBtn.classList.add("hidden");
     return;
   }
 
-  let disabled = false;
+  const now = Date.now();
+  const noelEnd = Date.parse(SIGNTAX_CONFIG.noelExpiryIso);
+  const canPreview2027 = Number.isFinite(noelEnd) && now <= noelEnd;
+  const modes = canPreview2027 ? ["noel", "2027", "off"] : ["2027", "off"];
+
+  let currentMode = defaultSeason;
   try {
-    disabled = localStorage.getItem(SIGNTAX_CONFIG.noelDisabledKey) === "1";
+    const forced = new URLSearchParams(window.location.search).get("season");
+    if (forced === "2027" || forced === "noel" || forced === "off") {
+      currentMode = forced;
+    } else {
+      const saved = localStorage.getItem(SIGNTAX_CONFIG.seasonModeKey);
+      if (saved && modes.includes(saved)) {
+        currentMode = saved;
+      } else if (localStorage.getItem(SIGNTAX_CONFIG.noelDisabledKey) === "1" && defaultSeason === "noel") {
+        currentMode = "off";
+      } else if (localStorage.getItem(SIGNTAX_CONFIG.seasonDisabledKey) === "1" && defaultSeason === "2027") {
+        currentMode = "off";
+      }
+    }
   } catch (_err) {
-    disabled = false;
+    currentMode = defaultSeason;
   }
 
-  const lightsCtrl = initNoelLights();
-  const snowCtrl = initNoelSnowfall(() => !disabled);
+  const lightsCtrl = canPreview2027 ? initNoelLights() : null;
+  const snowCtrl = canPreview2027 ? initNoelSnowfall(() => currentMode === "noel") : null;
+  const fireworksCtrl = initNewYearFireworks(() => currentMode === "2027");
 
-  const applyState = (isDisabled) => {
-    disabled = isDisabled;
-    if (bar) bar.classList.toggle("hidden", disabled);
-    if (canvas) canvas.classList.toggle("hidden", disabled);
-    if (snowCtrl) {
-      if (disabled) snowCtrl.stop();
-      else snowCtrl.start();
+  const applyMode = (mode, announce = false) => {
+    currentMode = mode;
+
+    // Stop inactive animations first so frames never overlap
+    if (snowCtrl && mode !== "noel") snowCtrl.stop();
+    if (fireworksCtrl && mode !== "2027") fireworksCtrl.stop();
+
+    if (lightsBar) {
+      const showLights = mode === "noel";
+      lightsBar.classList.toggle("hidden", !showLights);
+      if (showLights && lightsCtrl) lightsCtrl.rebuild();
     }
-    if (lightsCtrl && !disabled) {
-      lightsCtrl.rebuild();
+
+    if (nyBanner) {
+      const showNy = mode === "2027";
+      nyBanner.classList.toggle("hidden", !showNy);
+      nyBanner.classList.toggle("flex", showNy);
     }
+
+    if (canvas) {
+      canvas.classList.toggle("hidden", mode === "off");
+    }
+
+    if (mode === "noel" && snowCtrl) snowCtrl.start();
+    if (mode === "2027" && fireworksCtrl) fireworksCtrl.start();
+
     if (toggleBtn) {
-      const enabled = !disabled;
+      const active = mode !== "off";
       toggleBtn.classList.remove("hidden");
       toggleBtn.classList.add("inline-flex");
-      toggleBtn.setAttribute("aria-pressed", String(enabled));
-      const label = enabled ? "Tắt hiệu ứng Noel" : "Bật hiệu ứng Noel";
+      toggleBtn.setAttribute("data-season", mode === "2027" ? "2027" : "noel");
+      toggleBtn.setAttribute("aria-pressed", String(active));
+      toggleBtn.innerHTML = getSeasonToggleIcon(mode === "2027" ? "2027" : "noel");
+
+      const nextMode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      const labelMap = {
+        noel: "Chuyển sang hiệu ứng Noel",
+        "2027": "Xem trước hiệu ứng Năm mới 2027",
+        off: "Tắt hiệu ứng theo mùa",
+      };
+      const label = labelMap[nextMode] || "Chuyển hiệu ứng theo mùa";
       toggleBtn.setAttribute("aria-label", label);
       toggleBtn.setAttribute("title", label);
+    }
+
+    if (announce && toastApi && typeof toastApi.show === "function") {
+      if (mode === "2027") toastApi.show("Đang bật hiệu ứng Năm mới 2027");
+      else if (mode === "noel") toastApi.show("Đang bật hiệu ứng Noel");
+      else toastApi.show("Đã tắt hiệu ứng theo mùa");
     }
   };
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
-      const nextDisabled = !disabled;
+      const idx = modes.indexOf(currentMode);
+      const nextMode = modes[(idx + 1) % modes.length];
       try {
-        localStorage.setItem(SIGNTAX_CONFIG.noelDisabledKey, nextDisabled ? "1" : "0");
+        localStorage.setItem(SIGNTAX_CONFIG.seasonModeKey, nextMode);
       } catch (_err) {
         // Ignore storage errors
       }
-      applyState(nextDisabled);
+      applyMode(nextMode, true);
     });
   }
 
-  applyState(disabled);
+  applyMode(currentMode, false);
 }
 
 function initNoelLights() {
@@ -1756,6 +1866,191 @@ function initNoelSnowfall(isEnabledFn) {
     if (!isEnabledFn()) return;
     resize();
     running = true;
+    tick();
+  };
+
+  let resizeTimer = null;
+  window.addEventListener(
+    "resize",
+    () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (running) resize();
+      }, 150);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stop();
+    } else if (isEnabledFn()) {
+      start();
+    }
+  });
+
+  return { start, stop };
+}
+
+function initNewYearFireworks(isEnabledFn) {
+  const canvas = document.getElementById("snowfall-canvas");
+  if (!canvas || !canvas.getContext) return null;
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return null;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const palettes = [
+    ["#F5C451", "#FFE08A", "#D49A1A"], // Royal Gold
+    ["#10B981", "#6EE7B7", "#F5C451"], // Emerald + Gold
+    ["#38BDF8", "#BAE6FD", "#F5C451"], // Ocean Cyan + Gold
+    ["#FB7185", "#FDA4AF", "#FFE08A"], // Ruby Rose + Gold
+  ];
+
+  let width = 0;
+  let height = 0;
+  let sparks = [];
+  let confetti = [];
+  let rafId = null;
+  let launchTimer = null;
+  let running = false;
+
+  const createConfetti = (randomY = true) => {
+    const colorSet = palettes[Math.floor(Math.random() * palettes.length)];
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -14,
+      w: 3 + Math.random() * 4,
+      h: 2 + Math.random() * 2.5,
+      vy: 0.45 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.4,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.05,
+      color: colorSet[0],
+      alpha: 0.42 + Math.random() * 0.35,
+    };
+  };
+
+  const spawnBurst = (cx, cy) => {
+    const colors = palettes[Math.floor(Math.random() * palettes.length)];
+    const count = width < 640 ? 18 : 26;
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const speed = 1.2 + Math.random() * 2.4;
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.014 + Math.random() * 0.012,
+        radius: 1.5 + Math.random() * 1.4,
+        color: colors[i % colors.length],
+      });
+    }
+    if (sparks.length > 160) sparks = sparks.slice(-160);
+  };
+
+  const scheduleBurst = () => {
+    if (!running) return;
+    // Keep bursts softly near left/right/upper margins so center text stays easy to read
+    const sideLeft = Math.random() > 0.5;
+    const cx = sideLeft
+      ? width * (0.08 + Math.random() * 0.22)
+      : width * (0.7 + Math.random() * 0.22);
+    const cy = height * (0.12 + Math.random() * 0.26);
+    spawnBurst(cx, cy);
+    const nextMs = 1500 + Math.random() * 1700;
+    launchTimer = window.setTimeout(scheduleBurst, nextMs);
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const target = width < 640 ? 18 : 30;
+    if (confetti.length !== target) {
+      confetti = Array.from({ length: target }, () => createConfetti(true));
+    }
+  };
+
+  const tick = () => {
+    if (!running) return;
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw subtle falling golden confetti sparkles
+    for (let i = 0; i < confetti.length; i += 1) {
+      const c = confetti[i];
+      c.phase += 0.02;
+      c.y += c.vy;
+      c.x += c.vx + Math.sin(c.phase) * 0.25;
+      c.rot += c.vrot;
+      if (c.y > height + 16) {
+        confetti[i] = createConfetti(false);
+        continue;
+      }
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.globalAlpha = c.alpha;
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    }
+
+    // Draw firework burst sparks
+    for (let i = sparks.length - 1; i >= 0; i -= 1) {
+      const s = sparks[i];
+      s.vx *= 0.975;
+      s.vy = s.vy * 0.975 + 0.04;
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= s.decay;
+      if (s.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = s.life * 0.9;
+      ctx.fillStyle = s.color;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.radius * s.life + 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  const stop = () => {
+    running = false;
+    if (rafId !== null) window.cancelAnimationFrame(rafId);
+    if (launchTimer !== null) window.clearTimeout(launchTimer);
+    rafId = null;
+    launchTimer = null;
+    sparks = [];
+    ctx.clearRect(0, 0, width, height);
+  };
+
+  const start = () => {
+    if (running || document.hidden) return;
+    if (!isEnabledFn()) return;
+    resize();
+    running = true;
+    // Kick off a gentle opening burst on both top corners
+    spawnBurst(width * 0.16, height * 0.22);
+    spawnBurst(width * 0.84, height * 0.19);
+    launchTimer = window.setTimeout(scheduleBurst, 1400);
     tick();
   };
 

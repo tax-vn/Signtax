@@ -446,9 +446,73 @@
   }
 }
 
+/* ==========================================================================
+   Seasonal New Year 2027 Top Banner (Ocean Navy + Royal Gold)
+   ========================================================================== */
+.newyear-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 30px;
+  padding: 0.25rem 0.75rem;
+  overflow: hidden;
+  background: linear-gradient(90deg, #06182c 0%, #0a2540 50%, #06182c 100%);
+  border-bottom: 1px solid rgba(245, 196, 81, 0.35);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.newyear-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(245, 196, 81, 0.14) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: newyear-shimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.newyear-banner-year {
+  color: #f5c451;
+  font-weight: 800;
+}
+
+@keyframes newyear-shimmer {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.noel-lights-bar.hidden,
+.newyear-banner.hidden,
+#snowfall-canvas.hidden {
+  display: none !important;
+}
+
+.noel-toggle-btn[data-season="2027"][aria-pressed="true"] {
+  color: #b47d10;
+  border-color: #f5c451;
+  background-color: #fffbeb;
+}
+
 .noel-toggle-btn[aria-pressed="false"] {
   color: #94a3b8;
   border-color: #e2e8f0;
+  background-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -456,7 +520,8 @@
   #noel-toggle-btn {
     display: none !important;
   }
-  .noel-bulb {
+  .noel-bulb,
+  .newyear-banner::after {
     animation: none !important;
   }
 }

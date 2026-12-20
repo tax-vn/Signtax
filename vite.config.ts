@@ -40,6 +40,18 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          fastca: path.resolve(__dirname, 'chu-ky-so-fastca.html'),
+          renew: path.resolve(__dirname, 'gia-han-chu-ky-so.html'),
+          invoice: path.resolve(__dirname, 'hoa-don-dien-tu-xcyber.html'),
+          posCombo: path.resolve(__dirname, 'phan-mem-pos-combo.html'),
+          guide: path.resolve(__dirname, 'huong-dan-ky-thue.html'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
