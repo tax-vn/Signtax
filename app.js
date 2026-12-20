@@ -660,7 +660,6 @@ function initUnifiedQuoteHub(toastApi) {
   const discountEl = document.getElementById("quote-discount");
   const totalEl = document.getElementById("quote-total");
 
-  const copyStkBtn = document.getElementById("quote-copy-stk-btn");
   const copyZaloBtn = document.getElementById("quote-copy-zalo-btn");
   const printBtn = document.getElementById("quote-print-btn");
 
@@ -987,17 +986,6 @@ function initUnifiedQuoteHub(toastApi) {
     });
   });
 
-  if (copyStkBtn) {
-    copyStkBtn.addEventListener("click", async () => {
-      const ok = await copyTextToClipboard(SIGNTAX_CONFIG.bankAccount);
-      toastApi.show(
-        ok
-          ? `Đã sao chép STK ACB: ${SIGNTAX_CONFIG.bankAccount}`
-          : `STK ACB: ${SIGNTAX_CONFIG.bankAccount}`
-      );
-    });
-  }
-
   if (copyZaloBtn) {
     copyZaloBtn.addEventListener("click", async () => {
       const ok = await copyTextToClipboard(buildPlainText());
@@ -1033,7 +1021,7 @@ function initUnifiedQuoteHub(toastApi) {
     }
   }
 
-  function showFeedback(variant, title, message, includeActions = false, paymentInfo = null) {
+  function showFeedback(variant, title, message, includeActions = false) {
     if (!feedbackEl) return;
     feedbackEl.classList.remove(
       "hidden",
@@ -1065,87 +1053,6 @@ function initUnifiedQuoteHub(toastApi) {
     p2.textContent = message;
     feedbackEl.appendChild(p1);
     feedbackEl.appendChild(p2);
-
-    if (paymentInfo && paymentInfo.total > 0) {
-      const qrBox = document.createElement("div");
-      qrBox.className =
-        "mt-3 grid grid-cols-1 items-center gap-3 rounded-xl border border-emerald-200 bg-white p-3 text-xs text-[#0A2540] sm:grid-cols-[124px_1fr]";
-
-      const qrImgWrap = document.createElement("div");
-      qrImgWrap.className = "mx-auto flex flex-col items-center rounded-lg border border-slate-200 bg-white p-1.5";
-      const qrImg = document.createElement("img");
-      qrImg.src = buildVietQrUrl(paymentInfo.total, paymentInfo.note);
-      qrImg.alt = `Mã VietQR thanh toán ACB ${SIGNTAX_CONFIG.bankAccount}`;
-      qrImg.width = 112;
-      qrImg.height = 112;
-      qrImg.className = "h-[112px] w-[112px] object-contain";
-      qrImg.addEventListener("error", () => {
-        qrImgWrap.classList.add("hidden");
-        qrBox.classList.remove("sm:grid-cols-[124px_1fr]");
-      });
-      const qrCap = document.createElement("span");
-      qrCap.className = "mt-1 text-[10px] font-bold text-slate-600";
-      qrCap.textContent = "VietQR · ACB";
-      qrImgWrap.appendChild(qrImg);
-      qrImgWrap.appendChild(qrCap);
-
-      const details = document.createElement("div");
-      details.className = "min-w-0 space-y-1";
-
-      const hdr = document.createElement("p");
-      hdr.className = "text-[11px] font-bold uppercase tracking-wider text-[#047857]";
-      hdr.textContent = "Chuyển khoản nhanh để kích hoạt ngay";
-      details.appendChild(hdr);
-
-      const mkLine = (label, value, valueClass = "font-bold text-[#0A2540]") => {
-        const line = document.createElement("p");
-        const k = document.createElement("span");
-        k.className = "text-slate-500";
-        k.textContent = `${label}: `;
-        const v = document.createElement("span");
-        v.className = valueClass;
-        v.textContent = value;
-        line.appendChild(k);
-        line.appendChild(v);
-        return line;
-      };
-
-      details.appendChild(mkLine("Thụ hưởng", SIGNTAX_CONFIG.legalName));
-      details.appendChild(mkLine("STK ACB", SIGNTAX_CONFIG.bankAccount, "font-numeric font-extrabold text-[#047857]"));
-      details.appendChild(mkLine("Số tiền", formatVnd(paymentInfo.total), "font-numeric font-extrabold text-[#0A2540]"));
-      details.appendChild(mkLine("Nội dung CK", paymentInfo.note, "font-numeric font-semibold text-[#0A2540] break-words"));
-
-      const btnRow = document.createElement("div");
-      btnRow.className = "mt-2 flex flex-wrap gap-2 pt-1";
-
-      const btnCopyStk = document.createElement("button");
-      btnCopyStk.type = "button";
-      btnCopyStk.className =
-        "min-h-[34px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-[11px] font-bold text-[#0A2540] transition-colors hover:border-[#047857] hover:text-[#047857]";
-      btnCopyStk.textContent = "Sao chép STK";
-      btnCopyStk.addEventListener("click", async () => {
-        const ok = await copyTextToClipboard(SIGNTAX_CONFIG.bankAccount);
-        toastApi.show(ok ? `Đã sao chép STK ACB: ${SIGNTAX_CONFIG.bankAccount}` : `STK ACB: ${SIGNTAX_CONFIG.bankAccount}`);
-      });
-
-      const btnCopyNote = document.createElement("button");
-      btnCopyNote.type = "button";
-      btnCopyNote.className =
-        "min-h-[34px] rounded-lg border border-slate-300 bg-[#F7F9FC] px-3 text-[11px] font-bold text-[#0A2540] transition-colors hover:border-[#0369A1] hover:text-[#0369A1]";
-      btnCopyNote.textContent = "Sao chép nội dung CK";
-      btnCopyNote.addEventListener("click", async () => {
-        const ok = await copyTextToClipboard(paymentInfo.note);
-        toastApi.show(ok ? "Đã sao chép nội dung chuyển khoản!" : paymentInfo.note);
-      });
-
-      btnRow.appendChild(btnCopyStk);
-      btnRow.appendChild(btnCopyNote);
-      details.appendChild(btnRow);
-
-      qrBox.appendChild(qrImgWrap);
-      qrBox.appendChild(details);
-      feedbackEl.appendChild(qrBox);
-    }
 
     if (includeActions) {
       const actionsRow = document.createElement("div");
@@ -1264,21 +1171,11 @@ function initUnifiedQuoteHub(toastApi) {
 
         const result = await res.json();
         if (res.ok && result.success) {
-          const paymentInfo =
-            summary.total > 0
-              ? {
-                  total: summary.total,
-                  note: buildTransferNote(refCode, data),
-                }
-              : null;
           showFeedback(
             "success",
             `Đã tiếp nhận yêu cầu báo phí! Mã: ${refCode}`,
-            paymentInfo
-              ? `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút. Bạn có thể quét mã VietQR bên dưới để thanh toán nhanh và kích hoạt dịch vụ ngay.`
-              : `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút để quý khách xác nhận và kích hoạt dịch vụ ngay.`,
-            false,
-            paymentInfo
+            `SignTax sẽ gửi bảng báo giá chính thức qua Zalo/Email trong 10 phút để quý khách xác nhận và kích hoạt dịch vụ ngay.`,
+            false
           );
           form.reset();
           items = [];
